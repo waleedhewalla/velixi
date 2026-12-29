@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/i18n/config";
+import { defaultLocale, isLocale, LOCALE_COOKIE, offerArabic, type Locale } from "@/i18n/config";
 import { updateSession } from "@/lib/supabase/middleware";
 
 function preferredLocale(request: NextRequest): Locale {
+  if (!offerArabic) return defaultLocale;
   const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
   if (isLocale(cookie)) return cookie;
   const accept = request.headers.get("accept-language") ?? "";

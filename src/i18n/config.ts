@@ -6,6 +6,13 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 
+/**
+ * Arabic is temporarily not offered to visitors: English pages hide the language
+ * switch and every new visit lands on English. Arabic pages still exist and keep
+ * their "English" link, so nobody gets stuck. Set to true to bring Arabic back.
+ */
+export const offerArabic = false;
+
 export function isLocale(value: string | undefined | null): value is Locale {
   return !!value && (locales as readonly string[]).includes(value);
 }

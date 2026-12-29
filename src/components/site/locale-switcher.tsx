@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Languages } from "lucide-react";
-import { LOCALE_COOKIE, type Locale } from "@/i18n/config";
+import { LOCALE_COOKIE, offerArabic, type Locale } from "@/i18n/config";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { saveLocaleScroll } from "./locale-scroll";
 
 export function LocaleSwitcher({ locale, label, className }: { locale: Locale; label: string; className?: string }) {
   const pathname = usePathname() ?? `/${locale}`;
+  if (!offerArabic && locale === "en") return null;
   const other: Locale = locale === "ar" ? "en" : "ar";
   const target = pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${other}`);
   return (
