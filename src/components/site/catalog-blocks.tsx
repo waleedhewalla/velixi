@@ -57,7 +57,7 @@ export function PackagesSection({ offering: o, locale, dict }: { offering: Offer
               key={p.id}
               className={cn(
                 "relative flex flex-col rounded-xl border bg-card p-7 shadow-sm",
-                p.recommended && "border-2 border-brand-orange shadow-md",
+                p.recommended && "signal-edge overflow-hidden border-white/20 shadow-md",
               )}
             >
               {p.recommended ? (

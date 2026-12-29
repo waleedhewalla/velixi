@@ -24,8 +24,7 @@ export function DepartmentCard({ department: d, locale }: { department: Departme
   return (
     <article
       className={cn(
-        "group relative flex flex-col rounded-xl border-t-4 bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
-        c.border,
+        "group relative flex flex-col rounded-xl bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md border border-white/[0.08] signal-edge overflow-hidden",
       )}
     >
       <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl", c.softBg, c.text)}>

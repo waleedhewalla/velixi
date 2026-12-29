@@ -207,7 +207,10 @@ export function LivePlanBoard({ locale }: { locale: Locale }) {
                     width: `calc(${j.len * 10}% - 4px)`,
                   }}
                 >
-                  <span className="truncate"><span className="hidden sm:inline">J-</span>{j.id.slice(2)}</span>
+                  <span className="truncate">
+                    <span className="hidden sm:inline">J-</span>
+                    {j.id.slice(2)}
+                  </span>
                 </div>
               ))}
             </div>

@@ -72,8 +72,9 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
       />
 
       {/* HERO */}
-      <section className="hero-bg relative overflow-hidden text-white">
-        <div className="grid-pattern absolute inset-0" aria-hidden />
+      <section className="hero-bg relative isolate overflow-hidden text-white">
+        <div className="hero-home__spot absolute inset-0 -z-10" aria-hidden />
+        <div className="plan-grid absolute inset-0 -z-10" aria-hidden />
         <div className="container relative py-14 md:py-20">
           <Breadcrumbs
             locale={locale}
@@ -324,7 +325,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
                 <Link
                   key={id}
                   href={href(locale, `/services#${id}`)}
-                  className={cn("w-full rounded-xl border-t-4 bg-card p-6 shadow-sm hover:shadow-md md:w-80", mc.border)}
+                  className="w-full rounded-xl bg-card p-6 shadow-sm hover:shadow-md md:w-80 border border-white/[0.08] signal-edge overflow-hidden"
                 >
                   <span className="flex items-center gap-2 text-lg font-bold text-brand-navy">
                     <Icon name={m.icon} className={cn("h-5 w-5", mc.text)} />

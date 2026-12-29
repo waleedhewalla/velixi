@@ -124,8 +124,7 @@ export function DepartmentPicker({
                 <Link
                   href={o.href}
                   className={cn(
-                    "group block rounded-xl border-s-4 bg-background p-4 shadow-sm hover:shadow-md",
-                    accentClasses[d.accent].border,
+                    "group block rounded-xl border border-white/[0.08] border-s-2 border-s-[#F7923A] bg-background p-4 shadow-sm hover:shadow-md",
                   )}
                 >
                   <span className="flex flex-wrap items-center gap-2">

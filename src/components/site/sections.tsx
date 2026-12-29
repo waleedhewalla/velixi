@@ -30,7 +30,7 @@ export function SectionHeading({
   eyebrow,
   title,
   lead,
-  align = "center",
+  align = "start",
   className,
   as: As = "h2",
 }: {
@@ -45,7 +45,6 @@ export function SectionHeading({
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <As className={cn("h-section text-brand-navy", eyebrow ? "mt-4" : "mt-0")}>{title}</As>
-      <span className={cn("title-rule", align === "center" && "mx-auto")} aria-hidden />
       {lead ? <p className="mt-5 text-lg text-muted-foreground">{lead}</p> : null}
     </div>
   );
@@ -72,7 +71,9 @@ export function OfferingCard({
     <article
       className={cn(
         "group relative flex w-full flex-col rounded-xl border p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg",
-        featured ? "border-brand-navy bg-brand-navy text-white" : cn("border-s-4 bg-card", c.border),
+        featured
+          ? "border-brand-navy bg-brand-navy text-white signal-edge overflow-hidden"
+          : "border-white/[0.08] border-s-2 border-s-white/25 bg-card hover:border-s-[#F7923A]",
       )}
     >
       <div className="flex items-start gap-3">
@@ -154,7 +155,7 @@ export function ServiceModelCard({
 }) {
   const c = accentClasses[m.accent];
   return (
-    <article className={cn("flex flex-col rounded-xl border-t-4 bg-card p-7 shadow-sm", c.border)}>
+    <article className="flex flex-col rounded-xl bg-card p-7 shadow-sm border border-white/[0.08] signal-edge overflow-hidden">
       <div className="flex items-center justify-between">
         <span className={cn("flex h-12 w-12 items-center justify-center rounded-xl", c.softBg, c.text)}>
           <Icon name={m.icon} className="h-6 w-6" />
@@ -422,15 +423,16 @@ export function PageHero({
 }) {
   const text = (
     <>
-      {eyebrow ? <p className="mt-6 text-sm font-semibold text-brand-teal-light">{eyebrow}</p> : null}
+      {eyebrow ? <p className="eyebrow mt-6">{eyebrow}</p> : null}
       <h1 className={cn("mt-3 max-w-4xl", art ? "h-display-sm" : "h-display")}>{title}</h1>
       {lead ? <p className="mt-5 max-w-2xl text-lg text-white/80 md:text-xl">{lead}</p> : null}
       {children}
     </>
   );
   return (
-    <section className="hero-bg relative overflow-hidden text-white">
-      <div className="grid-pattern absolute inset-0" aria-hidden />
+    <section className="hero-bg relative isolate overflow-hidden text-white">
+      <div className="hero-home__spot absolute inset-0 -z-10" aria-hidden />
+      <div className="plan-grid absolute inset-0 -z-10" aria-hidden />
       <div className="container relative py-16 md:py-20">
         {breadcrumbs}
         {art && locale ? (

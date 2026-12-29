@@ -85,9 +85,13 @@ export default function AboutPage({ params }: { params: { locale: Locale } }) {
         }
       />
       <section className="section">
-        <div className="container max-w-3xl text-center">
-          <p className="eyebrow">{copy.missionTitle[locale]}</p>
-          <p className="mt-4 text-2xl font-semibold leading-relaxed text-brand-navy md:text-3xl">{copy.mission[locale]}</p>
+        <div className="container">
+          <div className="card-dark signal-edge relative overflow-hidden p-7 md:p-10">
+            <p className="eyebrow">{copy.missionTitle[locale]}</p>
+            <p className="mt-4 max-w-4xl font-display text-2xl font-semibold leading-relaxed text-brand-navy md:text-3xl">
+              {copy.mission[locale]}
+            </p>
+          </div>
         </div>
       </section>
       <section className="section bg-surface-subtle">

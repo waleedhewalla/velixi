@@ -117,7 +117,7 @@ export default function PricingPage({ params }: { params: { locale: Locale } }) 
                     href={href(locale, `/solutions/${o.slug}#packages`)}
                     className={cn(
                       "flex flex-col rounded-xl border bg-background p-6 hover:shadow-md",
-                      p.recommended && "border-2 border-brand-orange",
+                      p.recommended && "signal-edge overflow-hidden border-white/20",
                     )}
                   >
                     <p className="font-bold text-brand-navy">{p.name[locale]}</p>
