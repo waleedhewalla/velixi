@@ -11,11 +11,25 @@ const tone: Record<Maturity, { light: string; dark: string; dot: string }> = {
 };
 
 /** Live / Pilot / Assessment / Service – shown on every offering so buyers know what exists today. */
-export function MaturityBadge({ maturity, dict, dark = false, className }: { maturity: Maturity; dict: Dictionary; dark?: boolean; className?: string }) {
+export function MaturityBadge({
+  maturity,
+  dict,
+  dark = false,
+  className,
+}: {
+  maturity: Maturity;
+  dict: Dictionary;
+  dark?: boolean;
+  className?: string;
+}) {
   const t = tone[maturity];
   return (
     <span
-      className={cn("inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 text-[11px] font-bold", dark ? t.dark : t.light, className)}
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 text-[11px] font-bold",
+        dark ? t.dark : t.light,
+        className,
+      )}
       title={dict.common.maturity[maturity].body}
     >
       <span className={cn("h-1.5 w-1.5 rounded-full", dark ? t.dot : "bg-current")} aria-hidden />

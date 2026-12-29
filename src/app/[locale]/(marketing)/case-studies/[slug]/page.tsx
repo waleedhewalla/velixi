@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs, FinalCta, MetricsBar, PageHero, TestimonialBlock } from "@/components/site/sections";
 import { DownloadButton } from "@/components/site/download-button";
+import { caseArt } from "@/content/art";
 import { TrackedLink } from "@/components/site/tracked-link";
 
 export const dynamicParams = false;
@@ -61,6 +62,8 @@ export default function CaseStudyPage({ params }: { params: { locale: Locale; sl
     <>
       <JsonLd data={caseStudySchema(cs, locale)} />
       <PageHero
+        art={caseArt[cs.slug]}
+        locale={locale}
         eyebrow={`${locale === "ar" ? cs.clientAr : cs.client} · ${cs.industry[locale]} · ${cs.location[locale]}`}
         title={cs.title[locale]}
         lead={cs.summary[locale]}

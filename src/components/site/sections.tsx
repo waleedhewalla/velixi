@@ -22,6 +22,8 @@ import { CtaLabel } from "@/components/experiments/cta-label";
 import { TrackedAnchor, TrackedLink } from "./tracked-link";
 import { ProposalCta, proposalHref } from "./proposal-cta";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ctaArt, type Art } from "@/content/art";
+import { HeroArt } from "@/components/site/art-image";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export function SectionHeading({
@@ -239,7 +241,13 @@ export function MetricsBar({
       className={cn(
         "grid grid-cols-2 gap-px overflow-hidden rounded-2xl",
         // Columns follow the number of figures, so no empty cell shows.
-        shown.length >= 4 ? "md:grid-cols-4" : shown.length === 3 ? "md:grid-cols-3" : shown.length === 2 ? "grid-cols-2" : "grid-cols-1",
+        shown.length >= 4
+          ? "md:grid-cols-4"
+          : shown.length === 3
+            ? "md:grid-cols-3"
+            : shown.length === 2
+              ? "grid-cols-2"
+              : "grid-cols-1",
         tone === "dark" ? "bg-white/10" : "border bg-border",
         className,
       )}
@@ -303,6 +311,7 @@ export function FinalCta({
         <div className="hero-bg relative overflow-hidden rounded-3xl border border-white/[0.07] px-6 py-14 text-center text-white md:px-12 md:py-20">
           <div className="grid-pattern absolute inset-0" aria-hidden />
           <div className="relative">
+            <HeroArt a={ctaArt} locale={locale} className="mx-auto -mt-6 mb-2 w-full max-w-xs md:-mt-10 md:max-w-sm" />
             <h2 className="mx-auto max-w-3xl text-3xl font-bold md:text-5xl">{title}</h2>
             <span className="title-rule mx-auto" aria-hidden />
             {body ? <p className="mx-auto mt-6 max-w-2xl text-lg text-white/75">{body}</p> : null}
@@ -380,22 +389,39 @@ export function PageHero({
   lead,
   children,
   breadcrumbs,
+  art,
+  locale,
 }: {
   eyebrow?: string;
   title: string;
   lead?: string;
   children?: React.ReactNode;
   breadcrumbs?: React.ReactNode;
+  /** Optional 3D artwork beside the text (needs locale for its alt text). */
+  art?: Art;
+  locale?: Locale;
 }) {
+  const text = (
+    <>
+      {eyebrow ? <p className="mt-6 text-sm font-semibold text-brand-teal-light">{eyebrow}</p> : null}
+      <h1 className={cn("mt-3 max-w-4xl", art ? "h-display-sm" : "h-display")}>{title}</h1>
+      {lead ? <p className="mt-5 max-w-2xl text-lg text-white/80 md:text-xl">{lead}</p> : null}
+      {children}
+    </>
+  );
   return (
     <section className="hero-bg relative overflow-hidden text-white">
       <div className="grid-pattern absolute inset-0" aria-hidden />
       <div className="container relative py-16 md:py-20">
         {breadcrumbs}
-        {eyebrow ? <p className="mt-6 text-sm font-semibold text-brand-teal-light">{eyebrow}</p> : null}
-        <h1 className="h-display mt-3 max-w-4xl">{title}</h1>
-        {lead ? <p className="mt-5 max-w-2xl text-lg text-white/80 md:text-xl">{lead}</p> : null}
-        {children}
+        {art && locale ? (
+          <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+            <div>{text}</div>
+            <HeroArt a={art} locale={locale} className="mx-auto w-full max-w-md lg:max-w-none" />
+          </div>
+        ) : (
+          text
+        )}
       </div>
     </section>
   );

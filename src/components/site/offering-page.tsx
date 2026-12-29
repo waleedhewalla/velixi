@@ -33,6 +33,8 @@ import { CtaLabel } from "@/components/experiments/cta-label";
 import { DownloadButton } from "./download-button";
 import { RoiCalculator } from "./roi-calculator";
 import { ProposalCta, proposalHref } from "./proposal-cta";
+import { offeringArt } from "@/content/art";
+import { HeroArt } from "@/components/site/art-image";
 import { CommitmentBlock, FundingBlock, ModelChoiceBlock, PackagesSection } from "./catalog-blocks";
 
 /**
@@ -49,12 +51,15 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
   const primaryModel = o.serviceModels[0];
   const demoHref = href(locale, "/demo") + `?area=${o.slug}&interest=${primaryModel}`;
   const caps = capabilitiesForOffering(o);
-  const siblings = listOfferings({ category: o.category }).filter((x) => x.slug !== o.slug).slice(0, 3);
+  const siblings = listOfferings({ category: o.category })
+    .filter((x) => x.slug !== o.slug)
+    .slice(0, 3);
   const relatedPosts = (await getPosts()).filter((p) => p.related.offerings.includes(o.slug)).slice(0, 2);
   const caseStudy = o.caseStudy ? getCaseStudy(o.caseStudy) : undefined;
   const downloadFile = o.download && publicAssetExists(o.download.path) ? o.download.path : null;
   const displayName = o.brand ?? o.title[locale];
   const proven = isProven(o);
+  const heroArt = offeringArt[o.slug];
   const ctaHref = proven ? demoHref : proposalHref(locale, o.slug);
 
   return (
@@ -78,62 +83,78 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
               { name: o.title[locale], path: `/solutions/${o.slug}` },
             ]}
           />
-          <div className="mt-8 max-w-3xl">
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="glass">
-                <span className={cn("h-2 w-2 rounded-full", o.accent === "navy" ? "bg-brand-teal" : c.bg)} />
-                {category.title[locale]}
-              </Badge>
-              {o.brand ? (
+          <div className={cn("mt-8", heroArt ? "grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12" : "")}>
+            <div className="max-w-3xl">
+              <div className="flex flex-wrap gap-2">
                 <Badge variant="glass">
-                  <span className="ltr-run">{o.brand}</span>
+                  <span className={cn("h-2 w-2 rounded-full", o.accent === "navy" ? "bg-brand-teal" : c.bg)} />
+                  {category.title[locale]}
                 </Badge>
-              ) : null}
-              <MaturityBadge maturity={maturityOf(o)} dict={dict} dark className="rounded-full px-3 py-1 text-xs" />
-            </div>
-            <h1 className="h-display mt-5">{o.title[locale]}</h1>
-            <p className="mt-5 text-lg text-white/80 md:text-xl">{o.lead[locale]}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className={o.accent === "teal" ? c.button : undefined}>
-                {/* Proven products: the plant review (service model travels as ?interest=).
+                {o.brand ? (
+                  <Badge variant="glass">
+                    <span className="ltr-run">{o.brand}</span>
+                  </Badge>
+                ) : null}
+                <MaturityBadge maturity={maturityOf(o)} dict={dict} dark className="rounded-full px-3 py-1 text-xs" />
+              </div>
+              <h1 className={cn("mt-5", heroArt ? "h-display-sm" : "h-display")}>{o.title[locale]}</h1>
+              <p className="mt-5 text-lg text-white/80 md:text-xl">{o.lead[locale]}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button asChild size="lg" className={o.accent === "teal" ? c.button : undefined}>
+                  {/* Proven products: the plant review (service model travels as ?interest=).
                     Solutions scoped per client: the custom-proposal request. */}
-                {proven ? (
-                  <TrackedLink
-                    href={demoHref}
-                    event={{ name: "cta_click", params: { cta: "book_demo", location: "offering_hero", solution: o.slug, interest: primaryModel } }}
-                  >
-                    <CtaLabel locale={locale} />
-                    <ArrowRight className="btn-icon" />
-                  </TrackedLink>
-                ) : (
-                  <TrackedLink href={ctaHref} event={{ name: "cta_click", params: { cta: "custom_proposal", location: "offering_hero", solution: o.slug } }}>
-                    {dict.proposal.cta}
-                    <ArrowRight className="btn-icon" />
-                  </TrackedLink>
-                )}
-              </Button>
-              {(o.media?.length || o.video) && !o.demo ? (
-                <Button asChild size="lg" variant="inverse">
-                  <a href="#product">{dict.common.seeTheProduct}</a>
+                  {proven ? (
+                    <TrackedLink
+                      href={demoHref}
+                      event={{
+                        name: "cta_click",
+                        params: { cta: "book_demo", location: "offering_hero", solution: o.slug, interest: primaryModel },
+                      }}
+                    >
+                      <CtaLabel locale={locale} />
+                      <ArrowRight className="btn-icon" />
+                    </TrackedLink>
+                  ) : (
+                    <TrackedLink
+                      href={ctaHref}
+                      event={{
+                        name: "cta_click",
+                        params: { cta: "custom_proposal", location: "offering_hero", solution: o.slug },
+                      }}
+                    >
+                      {dict.proposal.cta}
+                      <ArrowRight className="btn-icon" />
+                    </TrackedLink>
+                  )}
                 </Button>
-              ) : o.demo ? (
-                <Button asChild size="lg" variant="inverse">
-                  <a href="#try">{o.demo === "roi-calculator" ? dict.sections.roiTitle : dict.common.tryIt}</a>
-                </Button>
-              ) : o.download ? (
-                downloadFile ? (
-                  <DownloadButton file={downloadFile} label={o.download.label[locale]} event={{ name: "tech_brief_download", params: { solution: o.slug } }} />
-                ) : (
+                {(o.media?.length || o.video) && !o.demo ? (
                   <Button asChild size="lg" variant="inverse">
-                    <Link href={`${demoHref}&intent=brief`}>{o.download.label[locale]}</Link>
+                    <a href="#product">{dict.common.seeTheProduct}</a>
                   </Button>
-                )
-              ) : o.packages?.length ? (
-                <Button asChild size="lg" variant="inverse">
-                  <a href="#packages">{dict.sections.packages}</a>
-                </Button>
-              ) : null}
+                ) : o.demo ? (
+                  <Button asChild size="lg" variant="inverse">
+                    <a href="#try">{o.demo === "roi-calculator" ? dict.sections.roiTitle : dict.common.tryIt}</a>
+                  </Button>
+                ) : o.download ? (
+                  downloadFile ? (
+                    <DownloadButton
+                      file={downloadFile}
+                      label={o.download.label[locale]}
+                      event={{ name: "tech_brief_download", params: { solution: o.slug } }}
+                    />
+                  ) : (
+                    <Button asChild size="lg" variant="inverse">
+                      <Link href={`${demoHref}&intent=brief`}>{o.download.label[locale]}</Link>
+                    </Button>
+                  )
+                ) : o.packages?.length ? (
+                  <Button asChild size="lg" variant="inverse">
+                    <a href="#packages">{dict.sections.packages}</a>
+                  </Button>
+                ) : null}
+              </div>
             </div>
+            <HeroArt a={heroArt} locale={locale} className="mx-auto w-full max-w-md lg:max-w-none" />
           </div>
           {o.metrics ? <MetricsBar metrics={o.metrics} locale={locale} tone="dark" className="mt-12" /> : null}
         </div>
@@ -166,9 +187,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
       {/* OPTIONAL INTERACTIVE DEMO – registry of widgets keyed by `offering.demo`. */}
       {o.demo ? (
         <section id="try" className="section scroll-mt-20">
-          <div className="container">
-            {o.demo === "roi-calculator" ? <RoiCalculator locale={locale} dict={dict} /> : null}
-          </div>
+          <div className="container">{o.demo === "roi-calculator" ? <RoiCalculator locale={locale} dict={dict} /> : null}</div>
         </section>
       ) : null}
 
@@ -195,7 +214,9 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
             <ol className="mt-12 grid gap-6 md:grid-cols-3">
               {o.steps.map((s, i) => (
                 <li key={i} className="rounded-2xl border p-7">
-                  <span className={cn("flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold", c.bg, c.onBg)}>{i + 1}</span>
+                  <span className={cn("flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold", c.bg, c.onBg)}>
+                    {i + 1}
+                  </span>
                   <h3 className="mt-4 text-xl font-bold text-brand-navy">{s.title[locale]}</h3>
                   <p className="mt-2 text-muted-foreground">{s.body[locale]}</p>
                 </li>
@@ -300,7 +321,11 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
               const m = getServiceModel(id);
               const mc = accentClasses[m.accent];
               return (
-                <Link key={id} href={href(locale, `/services#${id}`)} className={cn("w-full rounded-2xl border-t-4 bg-card p-6 shadow-sm hover:shadow-md md:w-80", mc.border)}>
+                <Link
+                  key={id}
+                  href={href(locale, `/services#${id}`)}
+                  className={cn("w-full rounded-2xl border-t-4 bg-card p-6 shadow-sm hover:shadow-md md:w-80", mc.border)}
+                >
                   <span className="flex items-center gap-2 text-lg font-bold text-brand-navy">
                     <Icon name={m.icon} className={cn("h-5 w-5", mc.text)} />
                     {m.title[locale]}
@@ -334,7 +359,9 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
             <div className="rounded-3xl bg-brand-navy p-8 text-white md:p-12">
               <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-center">
                 <div>
-                  <p className="text-sm font-semibold text-brand-teal-light">{locale === "ar" ? caseStudy.clientAr : caseStudy.client}</p>
+                  <p className="text-sm font-semibold text-brand-teal-light">
+                    {locale === "ar" ? caseStudy.clientAr : caseStudy.client}
+                  </p>
                   <p className="mt-3 text-2xl font-bold">{caseStudy.title[locale]}</p>
                   <Button asChild variant="ghost" className="mt-5 text-brand-teal-light">
                     <Link href={href(locale, `/case-studies/${caseStudy.slug}`)}>
@@ -442,7 +469,14 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
         location={`offering_${o.slug}_final`}
         proposal={!proven}
       />
-      <StickyCta label={displayName} text={o.summary[locale]} cta={proven ? dict.nav.bookDemo : dict.proposal.cta} href={ctaHref} solution={o.slug} ctaId={proven ? "book_demo" : "custom_proposal"} />
+      <StickyCta
+        label={displayName}
+        text={o.summary[locale]}
+        cta={proven ? dict.nav.bookDemo : dict.proposal.cta}
+        href={ctaHref}
+        solution={o.slug}
+        ctaId={proven ? "book_demo" : "custom_proposal"}
+      />
     </>
   );
 }

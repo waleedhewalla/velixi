@@ -58,7 +58,12 @@ export function ProposalCta({
   }
 
   return (
-    <div className={cn("relative overflow-hidden rounded-2xl border border-brand-orange/25 bg-gradient-to-br from-brand-orange/[0.06] via-background to-brand-teal/[0.06] p-6 md:p-8", className)}>
+    <div
+      className={cn(
+        "relative overflow-hidden rounded-2xl border border-brand-orange/25 bg-gradient-to-br from-brand-orange/[0.06] via-background to-brand-teal/[0.06] p-6 md:p-8",
+        className,
+      )}
+    >
       <div className="grid items-center gap-6 md:grid-cols-[1fr_auto] md:gap-10">
         <div className="flex gap-4">
           <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-orange/10 text-brand-orange-dark sm:flex">

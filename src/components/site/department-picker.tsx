@@ -35,7 +35,15 @@ export function DepartmentPicker({
   labels,
 }: {
   departments: PickerDepartment[];
-  labels: { pains: string; solutions: string; seeAll: string; book: string; tablist: string; proposal: string; proposalCta: string };
+  labels: {
+    pains: string;
+    solutions: string;
+    seeAll: string;
+    book: string;
+    tablist: string;
+    proposal: string;
+    proposalCta: string;
+  };
 }) {
   const [active, setActive] = useState(0);
   const d = departments[active];
@@ -76,7 +84,12 @@ export function DepartmentPicker({
         ))}
       </div>
 
-      <div id="dept-panel" role="tabpanel" aria-labelledby={`dept-tab-${d.slug}`} className="mt-8 grid gap-6 rounded-3xl border bg-surface-subtle p-6 md:p-8 lg:grid-cols-[1fr_1.6fr]">
+      <div
+        id="dept-panel"
+        role="tabpanel"
+        aria-labelledby={`dept-tab-${d.slug}`}
+        className="mt-8 grid gap-6 rounded-3xl border bg-surface-subtle p-6 md:p-8 lg:grid-cols-[1fr_1.6fr]"
+      >
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{d.owner}</p>
           <h3 className="mt-2 text-2xl font-bold text-brand-navy">{d.title}</h3>
@@ -90,7 +103,10 @@ export function DepartmentPicker({
           </ul>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
             <Button asChild>
-              <TrackedLink href={d.bookHref} event={{ name: "cta_click", params: { cta: "book_demo", location: "home_picker", solution: d.slug } }}>
+              <TrackedLink
+                href={d.bookHref}
+                event={{ name: "cta_click", params: { cta: "book_demo", location: "home_picker", solution: d.slug } }}
+              >
                 {labels.book}
                 <ArrowRight className="btn-icon" />
               </TrackedLink>
@@ -105,7 +121,13 @@ export function DepartmentPicker({
           <ul className="mt-3 grid gap-3">
             {d.offerings.map((o) => (
               <li key={o.slug}>
-                <Link href={o.href} className={cn("group block rounded-2xl border-s-4 bg-background p-4 shadow-sm hover:shadow-md", accentClasses[d.accent].border)}>
+                <Link
+                  href={o.href}
+                  className={cn(
+                    "group block rounded-2xl border-s-4 bg-background p-4 shadow-sm hover:shadow-md",
+                    accentClasses[d.accent].border,
+                  )}
+                >
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="font-bold text-brand-navy group-hover:underline">{o.title}</span>
                     <span className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-bold text-foreground/80">{o.badge}</span>

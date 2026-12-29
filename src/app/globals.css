@@ -99,6 +99,10 @@
   .h-display {
     @apply text-4xl font-bold uppercase leading-[1.08] md:text-5xl lg:text-[4.25rem];
   }
+  /* Display title sharing the hero with artwork: a step smaller so it fits its column. */
+  .h-display-sm {
+    @apply text-4xl font-bold uppercase leading-[1.08] md:text-5xl lg:text-[3.5rem];
+  }
   /* Home hero statement: one line on desktop, shrinking just enough to fit the
      viewport (25.6em = measured width of the uppercase English line plus a
      margin). The h1 spans the full viewport width (see .hero-title). */

@@ -50,7 +50,13 @@ export function DemoBooking({
       ) : url ? (
         <CalendlyEmbed url={url} locale={locale} interest={interest} area={area} />
       ) : null}
-      <div className={proposal ? "rounded-2xl border border-t-4 border-t-brand-orange bg-card p-6 md:p-8" : "rounded-2xl border bg-card p-6 md:p-8"}>
+      <div
+        className={
+          proposal
+            ? "rounded-2xl border border-t-4 border-t-brand-orange bg-card p-6 md:p-8"
+            : "rounded-2xl border bg-card p-6 md:p-8"
+        }
+      >
         <h2 className="flex items-center gap-2 text-xl font-bold text-brand-navy">
           {proposal ? <FileSignature className="h-5 w-5 text-brand-orange-dark" aria-hidden /> : null}
           {proposal ? dict.proposal.title : dict.demoForm.title}

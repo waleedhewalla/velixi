@@ -10,10 +10,28 @@ import { Variant } from "@/components/experiments/variant";
 
 export type ChecklistData = { groups: { title: string; items: { id: string; text: string }[] }[] };
 
-type Labels = { ready: string; gaps: string; allSet: string; book: string; print: string; whatsapp: string; levels: [string, string, string] };
+type Labels = {
+  ready: string;
+  gaps: string;
+  allSet: string;
+  book: string;
+  print: string;
+  whatsapp: string;
+  levels: [string, string, string];
+};
 
 /** CBAM readiness checklist – client-side only; shows open gaps and a readiness level. */
-export function CbamChecklist({ data, labels, bookHref, whatsappNumber }: { data: ChecklistData; labels: Labels; bookHref: string; whatsappNumber: string }) {
+export function CbamChecklist({
+  data,
+  labels,
+  bookHref,
+  whatsappNumber,
+}: {
+  data: ChecklistData;
+  labels: Labels;
+  bookHref: string;
+  whatsappNumber: string;
+}) {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const tracked = useRef(false);
   const all = data.groups.flatMap((g) => g.items);
@@ -40,7 +58,12 @@ export function CbamChecklist({ data, labels, bookHref, whatsappNumber }: { data
               {g.items.map((i) => (
                 <li key={i.id}>
                   <label className="flex cursor-pointer items-start gap-3 rounded-lg p-2 text-sm hover:bg-muted">
-                    <input type="checkbox" checked={!!checked[i.id]} onChange={() => toggle(i.id)} className="mt-0.5 h-4 w-4 accent-[#1F7D7B]" />
+                    <input
+                      type="checkbox"
+                      checked={!!checked[i.id]}
+                      onChange={() => toggle(i.id)}
+                      className="mt-0.5 h-4 w-4 accent-[#1F7D7B]"
+                    />
                     {i.text}
                   </label>
                 </li>
@@ -61,7 +84,11 @@ export function CbamChecklist({ data, labels, bookHref, whatsappNumber }: { data
           <p className="mt-3 font-semibold">{level}</p>
           <p className="mt-6 text-sm font-semibold text-brand-teal-light">{labels.gaps}</p>
           {gaps.length ? (
-            <ul tabIndex={0} aria-label={labels.gaps} className="mt-2 max-h-72 space-y-2 overflow-auto text-sm text-white/85 print:max-h-none">
+            <ul
+              tabIndex={0}
+              aria-label={labels.gaps}
+              className="mt-2 max-h-72 space-y-2 overflow-auto text-sm text-white/85 print:max-h-none"
+            >
               {gaps.map((g) => (
                 <li key={g.id} className="rounded-lg bg-white/10 p-2">
                   {g.text}
@@ -75,7 +102,10 @@ export function CbamChecklist({ data, labels, bookHref, whatsappNumber }: { data
             {/* A/B test "toolcta": B sends the result to an expert on WhatsApp. */}
             <Variant exp="toolcta" v="a" as="div">
               <Button asChild className="w-full">
-                <TrackedLink href={bookHref} event={{ name: "cta_click", params: { cta: "book_demo", location: "tool_cbam_checklist" } }}>
+                <TrackedLink
+                  href={bookHref}
+                  event={{ name: "cta_click", params: { cta: "book_demo", location: "tool_cbam_checklist" } }}
+                >
                   {labels.book}
                   <ArrowRight className="btn-icon" />
                 </TrackedLink>

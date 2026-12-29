@@ -123,14 +123,20 @@ export function Header({ locale, dict, nav }: { locale: Locale; dict: Dictionary
                     <ul className="mt-3 space-y-1">
                       {nav.solutions.map((group) => (
                         <li key={group.href}>
-                          <Link href={group.href} className="flex items-center justify-between gap-2 rounded-md p-2 text-sm font-medium hover:bg-muted">
+                          <Link
+                            href={group.href}
+                            className="flex items-center justify-between gap-2 rounded-md p-2 text-sm font-medium hover:bg-muted"
+                          >
                             {group.title}
                             <span className="rounded-full bg-muted px-2 text-xs text-muted-foreground">{group.total}</span>
                           </Link>
                         </li>
                       ))}
                       <li>
-                        <Link href={href(locale, "/solutions")} className="mt-1 block px-2 text-xs font-semibold text-brand-teal-dark hover:underline">
+                        <Link
+                          href={href(locale, "/solutions")}
+                          className="mt-1 block px-2 text-xs font-semibold text-brand-teal-dark hover:underline"
+                        >
                           {dict.nav.allSolutions}
                         </Link>
                       </li>
@@ -207,7 +213,10 @@ export function Header({ locale, dict, nav }: { locale: Locale; dict: Dictionary
             <LocaleSwitcher locale={locale} label={dict.locale.switchTo} />
             {/* Mobile keeps the primary CTA in view (assessment Track 1 #3). */}
             <Button asChild size="sm" className="hidden px-3 min-[380px]:inline-flex">
-              <TrackedLink href={href(locale, "/demo")} event={{ name: "cta_click", params: { cta: "book_demo", location: "header_mobile" } }}>
+              <TrackedLink
+                href={href(locale, "/demo")}
+                event={{ name: "cta_click", params: { cta: "book_demo", location: "header_mobile" } }}
+              >
                 {locale === "ar" ? "احجز" : "Book"}
               </TrackedLink>
             </Button>

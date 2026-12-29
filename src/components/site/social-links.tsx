@@ -28,7 +28,15 @@ const label = (name: string, locale: Locale) => (locale === "ar" ? `VELIXI عل�
  * Company social profiles. `icons`: a row of round buttons (footer, team
  * section). `cards`: a labelled grid with handles (contact page).
  */
-export function SocialLinks({ locale, variant = "icons", className }: { locale: Locale; variant?: "icons" | "cards"; className?: string }) {
+export function SocialLinks({
+  locale,
+  variant = "icons",
+  className,
+}: {
+  locale: Locale;
+  variant?: "icons" | "cards";
+  className?: string;
+}) {
   const profiles = socialProfiles();
   if (variant === "cards") {
     return (
@@ -44,7 +52,12 @@ export function SocialLinks({ locale, variant = "icons", className }: { locale: 
                 aria-label={label(p.name, locale)}
                 className="group flex items-center gap-2.5 rounded-xl border bg-background p-3 transition-colors hover:border-brand-teal hover:bg-brand-teal/5"
               >
-                <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/[0.03] text-white transition-colors", HOVER[p.network].replace(/hover:/g, "group-hover:"))}>
+                <span
+                  className={cn(
+                    "grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/[0.03] text-white transition-colors",
+                    HOVER[p.network].replace(/hover:/g, "group-hover:"),
+                  )}
+                >
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">

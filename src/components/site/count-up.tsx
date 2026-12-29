@@ -8,7 +8,17 @@ import type { Locale } from "@/i18n/config";
  * final value (correct without JS and for search engines); the animation only
  * runs for visitors who allow motion.
  */
-export function CountUp({ value, prefix = "", suffix = "", locale }: { value: number; prefix?: string; suffix?: string; locale: Locale }) {
+export function CountUp({
+  value,
+  prefix = "",
+  suffix = "",
+  locale,
+}: {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  locale: Locale;
+}) {
   const fmt = (n: number) => new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en-US", { maximumFractionDigits: 0 }).format(n);
   const [shown, setShown] = useState(value);
   const ref = useRef<HTMLSpanElement>(null);

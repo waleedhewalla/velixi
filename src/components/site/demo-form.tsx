@@ -68,7 +68,12 @@ export function DemoForm({
         setStatus("error");
         return;
       }
-      track("generate_lead", { form: proposal ? "proposal_request" : "demo_request", interest: payload.interest, area: payload.area, industry: payload.industry });
+      track("generate_lead", {
+        form: proposal ? "proposal_request" : "demo_request",
+        interest: payload.interest,
+        area: payload.area,
+        industry: payload.industry,
+      });
       if (json.mql) track("mql", { interest: payload.interest, area: payload.area, industry: payload.industry });
       setStatus("success");
     } catch {
@@ -168,7 +173,15 @@ export function DemoForm({
       {proposal ? (
         <div className="grid gap-2">
           <Label htmlFor="df-requirements">{p.requirements} *</Label>
-          <Textarea id="df-requirements" name="requirements" required minLength={10} maxLength={2000} rows={4} placeholder={p.requirementsHint} />
+          <Textarea
+            id="df-requirements"
+            name="requirements"
+            required
+            minLength={10}
+            maxLength={2000}
+            rows={4}
+            placeholder={p.requirementsHint}
+          />
         </div>
       ) : null}
       <input type="hidden" name="requestType" value={mode} />

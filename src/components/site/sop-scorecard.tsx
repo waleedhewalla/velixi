@@ -30,7 +30,17 @@ type Labels = {
  * S&OP maturity self-assessment. Pure client-side: answers never leave the
  * browser. Shows a maturity band and the two weakest areas with advice.
  */
-export function SopScorecard({ data, labels, bookHref, whatsappNumber }: { data: ScorecardData; labels: Labels; bookHref: string; whatsappNumber: string }) {
+export function SopScorecard({
+  data,
+  labels,
+  bookHref,
+  whatsappNumber,
+}: {
+  data: ScorecardData;
+  labels: Labels;
+  bookHref: string;
+  whatsappNumber: string;
+}) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const tracked = useRef(false);
   const done = Object.keys(answers).length === data.questions.length;
@@ -57,7 +67,9 @@ export function SopScorecard({ data, labels, bookHref, whatsappNumber }: { data:
           <li key={q.id} className="rounded-2xl border bg-card p-5">
             <fieldset>
               <legend className="font-bold text-brand-navy">
-                <span className="me-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-muted text-xs text-foreground/80">{i + 1}</span>
+                <span className="me-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-muted text-xs text-foreground/80">
+                  {i + 1}
+                </span>
                 {q.title}
               </legend>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -92,7 +104,10 @@ export function SopScorecard({ data, labels, bookHref, whatsappNumber }: { data:
             {labels.progress}: {answered}/{data.questions.length}
           </p>
           <div className="mt-2 h-2 rounded-full bg-white/15">
-            <div className="h-2 rounded-full bg-brand-teal-light transition-all" style={{ width: `${(answered / data.questions.length) * 100}%` }} />
+            <div
+              className="h-2 rounded-full bg-brand-teal-light transition-all"
+              style={{ width: `${(answered / data.questions.length) * 100}%` }}
+            />
           </div>
           {result ? (
             <div className="mt-6">
@@ -115,7 +130,10 @@ export function SopScorecard({ data, labels, bookHref, whatsappNumber }: { data:
                 {/* A/B test "toolcta": B sends the result to an expert on WhatsApp. */}
                 <Variant exp="toolcta" v="a" as="div">
                   <Button asChild className="w-full">
-                    <TrackedLink href={bookHref} event={{ name: "cta_click", params: { cta: "book_demo", location: "tool_sop_scorecard" } }}>
+                    <TrackedLink
+                      href={bookHref}
+                      event={{ name: "cta_click", params: { cta: "book_demo", location: "tool_sop_scorecard" } }}
+                    >
                       {labels.book}
                       <ArrowRight className="btn-icon" />
                     </TrackedLink>

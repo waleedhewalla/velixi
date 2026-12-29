@@ -22,7 +22,12 @@ export function DepartmentCard({ department: d, locale }: { department: Departme
   const c = accentClasses[d.accent];
   const count = offeringsForDepartment(d).length;
   return (
-    <article className={cn("group relative flex flex-col rounded-2xl border-t-4 bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md", c.border)}>
+    <article
+      className={cn(
+        "group relative flex flex-col rounded-2xl border-t-4 bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+        c.border,
+      )}
+    >
       <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl", c.softBg, c.text)}>
         <Icon name={d.icon} className="h-6 w-6" />
       </span>

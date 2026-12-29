@@ -27,7 +27,8 @@ export function BackToTop({ label }: { label: string }) {
       setVisible(window.scrollY > window.innerHeight * 1.5);
       let h = 0;
       document.querySelectorAll<HTMLElement>("[data-bottom-bar]").forEach((el) => {
-        if (el.getAttribute("aria-hidden") !== "true" && getComputedStyle(el).display !== "none") h = Math.max(h, el.offsetHeight);
+        if (el.getAttribute("aria-hidden") !== "true" && getComputedStyle(el).display !== "none")
+          h = Math.max(h, el.offsetHeight);
       });
       setLift(h);
     };
@@ -69,7 +70,18 @@ export function BackToTop({ label }: { label: string }) {
     >
       <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 48 48" aria-hidden>
         <circle cx="24" cy="24" r={R} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="2.5" />
-        <circle ref={ring} cx="24" cy="24" r={R} fill="none" stroke="#5CC8C6" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C} />
+        <circle
+          ref={ring}
+          cx="24"
+          cy="24"
+          r={R}
+          fill="none"
+          stroke="#5CC8C6"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray={C}
+          strokeDashoffset={C}
+        />
       </svg>
       <ArrowUp className="relative h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5" aria-hidden />
     </button>

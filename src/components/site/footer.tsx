@@ -58,10 +58,16 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <Logo />
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">{dict.footer.blurb}</p>
           <p className="mt-4 text-sm font-medium">{site.city[locale]}</p>
-          <a href={`mailto:${site.email}`} className="mt-2 inline-block text-sm text-muted-foreground hover:text-foreground" dir="ltr">
+          <a
+            href={`mailto:${site.email}`}
+            className="mt-2 inline-block text-sm text-muted-foreground hover:text-foreground"
+            dir="ltr"
+          >
             {site.email}
           </a>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange">{locale === "ar" ? "تابعنا" : "Follow us"}</p>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange">
+            {locale === "ar" ? "تابعنا" : "Follow us"}
+          </p>
           <SocialLinks locale={locale} className="mt-3" />
         </div>
         {columns.map((col) => (

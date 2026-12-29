@@ -19,3 +19,23 @@ export function CardArt({ a }: { a?: Art }) {
     </span>
   );
 }
+
+/** Side artwork for page heroes: faded edges, slow float (off with reduced motion). */
+export function HeroArt({ a, locale, className }: { a?: Art; locale: "en" | "ar"; className?: string }) {
+  if (!a) return null;
+  return (
+    <div className={`section-art ${className ?? ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={asset(a.src)}
+        srcSet={`${asset(artSmall(a.src))} 768w, ${asset(a.src)} 1536w`}
+        sizes="(min-width: 1024px) 520px, 100vw"
+        width={1536}
+        height={1024}
+        alt={a.alt[locale]}
+        decoding="async"
+        className="block h-auto w-full"
+      />
+    </div>
+  );
+}

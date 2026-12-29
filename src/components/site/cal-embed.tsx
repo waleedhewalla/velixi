@@ -102,7 +102,19 @@ function parseSlots(json: unknown): Slots | null {
  * the full Cal.com embed. Interest/area are passed as booking metadata and a
  * completed booking fires the `demo_booked` KPI.
  */
-export function CalEmbed({ url, locale, interest, area, title }: { url: string; locale: Locale; interest?: string; area?: string; title: string }) {
+export function CalEmbed({
+  url,
+  locale,
+  interest,
+  area,
+  title,
+}: {
+  url: string;
+  locale: Locale;
+  interest?: string;
+  area?: string;
+  title: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [slots, setSlots] = useState<Slots>({});
@@ -155,7 +167,10 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
       if (to < today) continue;
       setMonths((prev) => ({ ...prev, [key]: "loading" }));
       const q = new URLSearchParams({ ...target, start: ymd(from), end: ymd(to), timeZone: tz });
-      fetch(`https://api.cal.com/v2/slots?${q}`, { headers: { "cal-api-version": "2024-09-04" }, signal: AbortSignal.timeout(8000) })
+      fetch(`https://api.cal.com/v2/slots?${q}`, {
+        headers: { "cal-api-version": "2024-09-04" },
+        signal: AbortSignal.timeout(8000),
+      })
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
         .then((json) => {
           const parsed = parseSlots(json);
@@ -179,7 +194,9 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
   // First load: jump to the first open day. Later: keep a selected day inside the visible week.
   useEffect(() => {
     if (!ready) return;
-    const keys = Object.keys(slots).filter((k) => slots[k].length).sort();
+    const keys = Object.keys(slots)
+      .filter((k) => slots[k].length)
+      .sort();
     if (!autoPicked.current) {
       if (Object.values(months).includes("loading")) return;
       autoPicked.current = true;
@@ -202,7 +219,8 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
     const onMessage = (e: MessageEvent) => {
       if (!CAL_ORIGINS.includes(e.origin)) return;
       const data = e.data as { type?: string };
-      if (data?.type === "bookingSuccessful" || data?.type === "bookingSuccessfulV2") track("demo_booked", { source: "cal", interest, area });
+      if (data?.type === "bookingSuccessful" || data?.type === "bookingSuccessfulV2")
+        track("demo_booked", { source: "cal", interest, area });
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -228,18 +246,28 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
         {confirmed ? (
           <div className="flex items-center justify-between gap-3 border-b px-4 py-3 text-sm">
             <span className="font-semibold text-brand-navy">{slot ? fmtLong(slot, tag, h12) : null}</span>
-            <button type="button" className="font-semibold text-brand-teal-dark hover:underline" onClick={() => setConfirmed(false)}>
+            <button
+              type="button"
+              className="font-semibold text-brand-teal-dark hover:underline"
+              onClick={() => setConfirmed(false)}
+            >
               {s.change}
             </button>
           </div>
         ) : null}
-        <iframe src={iframeSrc(confirmed ? slot ?? undefined : undefined)} title={title} className="h-[640px] w-full" loading="lazy" allow="payment" />
+        <iframe
+          src={iframeSrc(confirmed ? (slot ?? undefined) : undefined)}
+          title={title}
+          className="h-[640px] w-full"
+          loading="lazy"
+          allow="payment"
+        />
       </div>
     );
   }
 
   const monthLabel = rangeLabel(shown[0], shown[shown.length - 1], tag);
-  const times = day ? slots[day] ?? [] : [];
+  const times = day ? (slots[day] ?? []) : [];
   const weekHasOpen = shown.some((d) => slots[ymd(d)]?.length);
   const weekError = shown.some((d) => months[monthKey(d)] === "error");
   const canPrev = start > today;
@@ -247,7 +275,13 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
   const goTo = (d: Date) => setStart(noon(d < today ? today : d > maxDate ? maxDate : d));
   const groups = [
     { label: s.morning, items: times.filter((x) => new Date(x).getHours() < 12) },
-    { label: s.afternoon, items: times.filter((x) => { const h = new Date(x).getHours(); return h >= 12 && h < 17; }) },
+    {
+      label: s.afternoon,
+      items: times.filter((x) => {
+        const h = new Date(x).getHours();
+        return h >= 12 && h < 17;
+      }),
+    },
     { label: s.evening, items: times.filter((x) => new Date(x).getHours() >= 17) },
   ].filter((g) => g.items.length);
   const PrevIcon = locale === "ar" ? ChevronRight : ChevronLeft;
@@ -261,7 +295,11 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
           <CalendarClock className="h-5 w-5 text-brand-teal-dark" aria-hidden />
           <h2 className="text-lg font-bold text-brand-navy">{title}</h2>
         </div>
-        <div className="inline-flex rounded-lg border bg-surface-subtle p-0.5 text-xs font-semibold" role="group" aria-label="12h / 24h">
+        <div
+          className="inline-flex rounded-lg border bg-surface-subtle p-0.5 text-xs font-semibold"
+          role="group"
+          aria-label="12h / 24h"
+        >
           {[true, false].map((v) => (
             <button
               key={String(v)}
@@ -280,10 +318,14 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
         <div className="mt-5 grid gap-3" role="status">
           <span className="sr-only">{s.loading}</span>
           <div className="grid grid-cols-7 gap-1.5">
-            {Array.from({ length: 7 }, (_, i) => <div key={i} className="h-16 animate-pulse rounded-xl bg-surface-muted" />)}
+            {Array.from({ length: 7 }, (_, i) => (
+              <div key={i} className="h-16 animate-pulse rounded-xl bg-surface-muted" />
+            ))}
           </div>
           <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
-            {Array.from({ length: 12 }, (_, i) => <div key={i} className="h-9 animate-pulse rounded-lg bg-surface-muted" />)}
+            {Array.from({ length: 12 }, (_, i) => (
+              <div key={i} className="h-9 animate-pulse rounded-lg bg-surface-muted" />
+            ))}
           </div>
         </div>
       ) : (
@@ -291,7 +333,9 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
           <div className="mt-5 flex items-center justify-between">
             <div className="relative flex items-center gap-1.5 text-sm">
               <span className="font-semibold text-foreground">{s.pick}</span>
-              <span className="text-muted-foreground" aria-hidden>·</span>
+              <span className="text-muted-foreground" aria-hidden>
+                ·
+              </span>
               <button
                 type="button"
                 aria-haspopup="dialog"
@@ -319,10 +363,22 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
               ) : null}
             </div>
             <div className="flex gap-1">
-              <button type="button" onClick={() => goTo(addDays(start, -PAGE))} disabled={!canPrev} aria-label={s.prev} className="rounded-lg border p-1.5 text-brand-navy transition-colors hover:bg-surface-subtle disabled:opacity-40">
+              <button
+                type="button"
+                onClick={() => goTo(addDays(start, -PAGE))}
+                disabled={!canPrev}
+                aria-label={s.prev}
+                className="rounded-lg border p-1.5 text-brand-navy transition-colors hover:bg-surface-subtle disabled:opacity-40"
+              >
                 <PrevIcon className="h-4 w-4" />
               </button>
-              <button type="button" onClick={() => goTo(addDays(start, PAGE))} disabled={!canNext} aria-label={s.next} className="rounded-lg border p-1.5 text-brand-navy transition-colors hover:bg-surface-subtle disabled:opacity-40">
+              <button
+                type="button"
+                onClick={() => goTo(addDays(start, PAGE))}
+                disabled={!canNext}
+                aria-label={s.next}
+                className="rounded-lg border p-1.5 text-brand-navy transition-colors hover:bg-surface-subtle disabled:opacity-40"
+              >
                 <NextIcon className="h-4 w-4" />
               </button>
             </div>
@@ -340,20 +396,31 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
                   disabled={!open}
                   aria-pressed={sel}
                   aria-label={new Intl.DateTimeFormat(tag, { weekday: "long", day: "numeric", month: "long" }).format(d)}
-                  onClick={() => { setDay(key); setSlot(null); setPeriod(0); }}
+                  onClick={() => {
+                    setDay(key);
+                    setSlot(null);
+                    setPeriod(0);
+                  }}
                   className={`flex flex-col items-center rounded-xl border py-2 transition-colors ${
                     pending
                       ? "animate-pulse border-transparent bg-surface-muted text-muted-foreground/70"
                       : sel
-                      ? "border-brand-navy bg-brand-navy text-white shadow-md"
-                      : open
-                        ? "bg-background text-brand-navy hover:border-brand-teal hover:bg-brand-teal/5"
-                        : "border-transparent bg-surface-subtle text-muted-foreground/70"
+                        ? "border-brand-navy bg-brand-navy text-white shadow-md"
+                        : open
+                          ? "bg-background text-brand-navy hover:border-brand-teal hover:bg-brand-teal/5"
+                          : "border-transparent bg-surface-subtle text-muted-foreground/70"
                   }`}
                 >
-                  <span className={`text-[11px] font-medium ${sel ? "text-white/80" : ""}`}>{new Intl.DateTimeFormat(tag, { weekday: "short" }).format(d)}</span>
-                  <span className="text-base font-bold leading-6">{new Intl.DateTimeFormat(tag, { day: "numeric" }).format(d)}</span>
-                  <span className={`h-1 w-1 rounded-full ${open ? (sel ? "bg-white" : "bg-brand-teal") : "bg-transparent"}`} aria-hidden />
+                  <span className={`text-[11px] font-medium ${sel ? "text-white/80" : ""}`}>
+                    {new Intl.DateTimeFormat(tag, { weekday: "short" }).format(d)}
+                  </span>
+                  <span className="text-base font-bold leading-6">
+                    {new Intl.DateTimeFormat(tag, { day: "numeric" }).format(d)}
+                  </span>
+                  <span
+                    className={`h-1 w-1 rounded-full ${open ? (sel ? "bg-white" : "bg-brand-teal") : "bg-transparent"}`}
+                    aria-hidden
+                  />
                 </button>
               );
             })}
@@ -361,7 +428,11 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
             {groups.length > 1 ? (
-              <div className="inline-flex rounded-lg border bg-surface-subtle p-0.5 text-xs font-semibold" role="group" aria-label={s.times}>
+              <div
+                className="inline-flex rounded-lg border bg-surface-subtle p-0.5 text-xs font-semibold"
+                role="group"
+                aria-label={s.times}
+              >
                 {groups.map((g, i) => (
                   <button
                     key={g.label}
@@ -391,7 +462,9 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
                   aria-pressed={slot === iso}
                   onClick={() => setSlot(iso)}
                   className={`rounded-lg border px-1 py-1.5 text-sm font-semibold tabular-nums transition-colors ${
-                    slot === iso ? "border-brand-teal-dark bg-brand-teal-dark text-ink shadow-sm" : "bg-background text-brand-navy hover:border-brand-teal hover:bg-brand-teal/5"
+                    slot === iso
+                      ? "border-brand-teal-dark bg-brand-teal-dark text-ink shadow-sm"
+                      : "bg-background text-brand-navy hover:border-brand-teal hover:bg-brand-teal/5"
                   }`}
                 >
                   {fmtTime(iso, tag, h12)}
@@ -401,7 +474,9 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
           ) : weekLoading ? (
             <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-6" role="status">
               <span className="sr-only">{s.loading}</span>
-              {Array.from({ length: 6 }, (_, i) => <div key={i} className="h-9 animate-pulse rounded-lg bg-surface-muted" />)}
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className="h-9 animate-pulse rounded-lg bg-surface-muted" />
+              ))}
             </div>
           ) : (
             <p className="mt-2 text-sm text-muted-foreground">{weekError ? s.loadError : weekHasOpen ? s.none : s.weekEmpty}</p>
@@ -423,11 +498,20 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
 }
 
 function fmtTime(iso: string, tag: string, h12: boolean) {
-  return new Intl.DateTimeFormat(tag, { hour: h12 ? "numeric" : "2-digit", minute: "2-digit", hour12: h12 }).format(new Date(iso));
+  return new Intl.DateTimeFormat(tag, { hour: h12 ? "numeric" : "2-digit", minute: "2-digit", hour12: h12 }).format(
+    new Date(iso),
+  );
 }
 
 function fmtLong(iso: string, tag: string, h12: boolean) {
-  return new Intl.DateTimeFormat(tag, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hour12: h12 }).format(new Date(iso));
+  return new Intl.DateTimeFormat(tag, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: h12,
+  }).format(new Date(iso));
 }
 
 function rangeLabel(a: Date, b: Date, tag: string) {
@@ -498,13 +582,25 @@ function MonthPicker({
       className="absolute start-0 top-full z-20 mt-2 w-64 rounded-xl border bg-card p-3 shadow-xl animate-fade-up [animation-duration:160ms]"
     >
       <div className="flex items-center justify-between">
-        <button type="button" onClick={() => setYear((y) => y - 1)} disabled={year <= min.getFullYear()} aria-label={labels.prevYear} className="rounded-md p-1.5 text-brand-navy hover:bg-surface-subtle disabled:opacity-30">
+        <button
+          type="button"
+          onClick={() => setYear((y) => y - 1)}
+          disabled={year <= min.getFullYear()}
+          aria-label={labels.prevYear}
+          className="rounded-md p-1.5 text-brand-navy hover:bg-surface-subtle disabled:opacity-30"
+        >
           <PrevIcon className="h-4 w-4" />
         </button>
         <span className="text-sm font-bold text-brand-navy" aria-live="polite">
           {yearFmt.format(new Date(year, 0, 1, 12))}
         </span>
-        <button type="button" onClick={() => setYear((y) => y + 1)} disabled={year >= max.getFullYear()} aria-label={labels.nextYear} className="rounded-md p-1.5 text-brand-navy hover:bg-surface-subtle disabled:opacity-30">
+        <button
+          type="button"
+          onClick={() => setYear((y) => y + 1)}
+          disabled={year >= max.getFullYear()}
+          aria-label={labels.nextYear}
+          className="rounded-md p-1.5 text-brand-navy hover:bg-surface-subtle disabled:opacity-30"
+        >
           <NextIcon className="h-4 w-4" />
         </button>
       </div>
@@ -535,7 +631,11 @@ function MonthPicker({
           );
         })}
       </div>
-      <button type="button" onClick={() => onPick(min)} className="mt-2 w-full rounded-lg py-1.5 text-xs font-semibold text-brand-teal-dark hover:bg-surface-subtle">
+      <button
+        type="button"
+        onClick={() => onPick(min)}
+        className="mt-2 w-full rounded-lg py-1.5 text-xs font-semibold text-brand-teal-dark hover:bg-surface-subtle"
+      >
         {labels.thisMonth}
       </button>
     </div>

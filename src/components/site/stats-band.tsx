@@ -19,7 +19,8 @@ export function StatsBand({ locale }: { locale: Locale }) {
     { key: "planning", value: 80, prefix: "−", suffix: "%", label: t.planning[locale] },
   ];
   if (customers >= MIN_CUSTOMERS_STAT) stats.splice(2, 0, { key: "customers", value: customers, label: t.customers[locale] });
-  if (signedPartners.length >= MIN_PARTNERS_STAT) stats.splice(3, 0, { key: "partners", value: signedPartners.length, label: t.partners[locale] });
+  if (signedPartners.length >= MIN_PARTNERS_STAT)
+    stats.splice(3, 0, { key: "partners", value: signedPartners.length, label: t.partners[locale] });
   return (
     <section aria-labelledby="stats-title" className="border-b bg-brand-navy-deep text-white">
       <div className="container py-10">

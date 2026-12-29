@@ -14,7 +14,17 @@ const small = (src: string) => src.replace(/\.webp$/, "-640.webp");
  * Real product screenshots with thumbnails. Images are plain <img> (static
  * export friendly), lazy below the fold, with explicit size to avoid layout shift.
  */
-export function ProductGallery({ media, locale, note, eager = false }: { media: Media[]; locale: Locale; note: string; eager?: boolean }) {
+export function ProductGallery({
+  media,
+  locale,
+  note,
+  eager = false,
+}: {
+  media: Media[];
+  locale: Locale;
+  note: string;
+  eager?: boolean;
+}) {
   const [i, setI] = useState(0);
   const m = media[i];
   return (
@@ -54,10 +64,20 @@ export function ProductGallery({ media, locale, note, eager = false }: { media: 
               onClick={() => setI(n)}
               aria-label={x.caption?.[locale] ?? x.alt[locale]}
               aria-pressed={n === i}
-              className={cn("w-28 overflow-hidden rounded-lg border-2 transition", n === i ? "border-brand-orange-dark" : "border-transparent opacity-70 hover:opacity-100")}
+              className={cn(
+                "w-28 overflow-hidden rounded-lg border-2 transition",
+                n === i ? "border-brand-orange-dark" : "border-transparent opacity-70 hover:opacity-100",
+              )}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(small(x.src))} width={x.width} height={x.height} alt="" loading="lazy" className="block h-auto w-full" />
+              <img
+                src={asset(small(x.src))}
+                width={x.width}
+                height={x.height}
+                alt=""
+                loading="lazy"
+                className="block h-auto w-full"
+              />
             </button>
           ))}
         </div>

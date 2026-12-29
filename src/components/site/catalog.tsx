@@ -54,7 +54,10 @@ export function CategorySection({
           </div>
         </div>
         {limit && total > limit ? (
-          <Link href={href(locale, category.href)} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-dark hover:underline">
+          <Link
+            href={href(locale, category.href)}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-dark hover:underline"
+          >
             {dict.common.viewAll} ({total})
             <ArrowRight className="btn-icon h-4 w-4" aria-hidden />
           </Link>
@@ -73,7 +76,17 @@ export function CategorySection({
 }
 
 /** All categories stacked – the core of /solutions and the homepage. */
-export function CatalogShowcase({ locale, dict, limit, headingLevel }: { locale: Locale; dict: Dictionary; limit?: number; headingLevel?: "h2" | "h3" }) {
+export function CatalogShowcase({
+  locale,
+  dict,
+  limit,
+  headingLevel,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  limit?: number;
+  headingLevel?: "h2" | "h3";
+}) {
   return (
     <div className="grid gap-16">
       {listCategories().map((cat) => (

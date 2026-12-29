@@ -80,6 +80,54 @@ export const categoryArt: Record<string, Art> = {
   ),
 };
 
+const named = (name: string, en: string, ar: string): Art => ({ src: `/images/art/${name}.webp`, alt: { en, ar } });
+
+/** Hero artwork per department page (keyed by department slug). */
+export const departmentArt: Record<string, Art> = {
+  production: named(
+    "production-capacity",
+    "3D illustration of a production line whose machines show their capacity, under a live schedule grid",
+    "رسم ثلاثي الأبعاد لخط إنتاج تظهر فيه طاقة كل ماكينة أسفل شبكة جدول مباشر",
+  ),
+  sop: categoryArt["S&OP"],
+  quality: art.quality,
+  maintenance: art.maintenance,
+  "supply-chain": categoryArt["Supply Chain"],
+  "finance-costing": categoryArt["Finance & Costing"],
+  "sales-marketing": named(
+    "capacity-quoting",
+    "3D illustration of a quote with a delivery date, linked to the factory line that will make it",
+    "رسم ثلاثي الأبعاد لعرض سعر بموعد تسليم مرتبط بخط الإنتاج الذي سيصنعه",
+  ),
+  hr: categoryArt["HR & Workforce"],
+  executive: named(
+    "executive-dashboard",
+    "3D illustration of a boardroom dashboard fed by data from the plant, warehouse and finance",
+    "رسم ثلاثي الأبعاد للوحة مؤشرات في قاعة الإدارة تغذيها بيانات المصنع والمخازن والمالية",
+  ),
+};
+
+/** Hero artwork for solution pages (keyed by offering slug). */
+export const offeringArt: Record<string, Art> = {
+  "ai-production-scheduling": named(
+    "ipe-replanning",
+    "3D illustration of a planning console whose holographic schedule re-plans instantly above the machines",
+    "رسم ثلاثي الأبعاد لوحدة تخطيط يعاد فيها ترتيب الجدول فوق الماكينات فوراً",
+  ),
+};
+
+/** Hero artwork for case studies (keyed by case-study slug). */
+export const caseArt: Record<string, Art> = {
+  "star-trans": art.transformerPlant,
+};
+
+/** Artwork in the closing "book a plant review" panel. */
+export const ctaArt: Art = named(
+  "plant-review",
+  "3D illustration of a factory seen through a magnifying lens, beside a calendar with one day highlighted",
+  "رسم ثلاثي الأبعاد لمصنع تحت عدسة مكبرة بجوار تقويم تظهر فيه مواعيد محددة",
+);
+
 /** Per-article covers that override the category cover (keyed by slug). */
 export const postArt: Record<string, Art> = {
   "egypt-pdpl-where-your-ai-runs": cover(

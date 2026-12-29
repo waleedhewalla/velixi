@@ -23,6 +23,7 @@ import { Breadcrumbs, CapabilityCard, FinalCta, OfferingCard, PageHero, SectionH
 import { ProposalCta } from "@/components/site/proposal-cta";
 import { MaturityLegend } from "@/components/site/maturity-badge";
 import { Icon } from "@/components/site/icons";
+import { departmentArt } from "@/content/art";
 import { departmentCopy } from "@/components/site/department-card";
 
 // One static page per department in catalog/departments.ts.
@@ -87,6 +88,8 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
     <>
       <JsonLd data={departmentSchema(d, locale)} />
       <PageHero
+        art={departmentArt[d.slug]}
+        locale={locale}
         eyebrow={d.owner[locale]}
         title={d.title[locale]}
         lead={d.summary[locale]}

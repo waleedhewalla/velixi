@@ -61,7 +61,9 @@ export function PackagesSection({ offering: o, locale, dict }: { offering: Offer
               )}
             >
               {p.recommended ? (
-                <span className="absolute -top-3 start-6 rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold text-ink">{s.recommended}</span>
+                <span className="absolute -top-3 start-6 rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold text-ink">
+                  {s.recommended}
+                </span>
               ) : null}
               <h3 className="text-xl font-bold text-brand-navy">{p.name[locale]}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.scope[locale]}</p>
@@ -98,10 +100,17 @@ export function PackagesSection({ offering: o, locale, dict }: { offering: Offer
 }
 
 /** Gap 2 – the Pilot-to-Production commitment (from commitment.ts). */
-export function CommitmentBlock({ locale, dict, tone = "light" }: { locale: Locale; dict: Dictionary; tone?: "light" | "subtle" }) {
+export function CommitmentBlock({
+  locale,
+  dict,
+  tone = "light",
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  tone?: "light" | "subtle";
+}) {
   const s = dict.sections;
-  const fee =
-    commitment.feeAtRiskPercent !== null ? `${commitment.feeAtRiskPercent}% ${s.feeAtRisk}` : s.feeAtRiskGeneric;
+  const fee = commitment.feeAtRiskPercent !== null ? `${commitment.feeAtRiskPercent}% ${s.feeAtRisk}` : s.feeAtRiskGeneric;
   return (
     <section className={cn("section", tone === "subtle" && "bg-surface-subtle")} id="commitment">
       <div className="container">
@@ -126,7 +135,9 @@ export function CommitmentBlock({ locale, dict, tone = "light" }: { locale: Loca
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {commitment.steps.map((st, i) => (
               <li key={st.title.en} className="rounded-2xl bg-surface-subtle p-5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-teal-dark text-sm font-bold text-ink">{i + 1}</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-teal-dark text-sm font-bold text-ink">
+                  {i + 1}
+                </span>
                 <p className="mt-3 font-bold text-brand-navy">{st.title[locale]}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{st.body[locale]}</p>
               </li>
@@ -190,7 +201,10 @@ export function ModelChoiceBlock({ locale, dict }: { locale: Locale; dict: Dicti
                 </li>
               ))}
             </ul>
-            <Link href={href(locale, "/trust")} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-dark hover:underline">
+            <Link
+              href={href(locale, "/trust")}
+              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-dark hover:underline"
+            >
               {dict.nav.trust} <ArrowRight className="btn-icon h-4 w-4" aria-hidden />
             </Link>
           </div>
@@ -214,7 +228,12 @@ export function FundingBlock({ ids, locale, dict }: { ids: string[]; locale: Loc
             <div key={r.id} className="flex flex-col rounded-2xl border bg-card p-6">
               <h3 className="font-bold text-brand-navy">{r.name[locale]}</h3>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{r.body[locale]}</p>
-              <a href={r.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-dark hover:underline">
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-dark hover:underline"
+              >
                 {s.officialSite} <ExternalLink className="h-3.5 w-3.5" aria-hidden />
               </a>
             </div>
@@ -235,8 +254,14 @@ export function ComplianceBand({ locale, dict }: { locale: Locale; dict: Diction
         <h2 className="mt-2 text-3xl font-bold md:text-4xl">{s.complianceTitle}</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {complianceItems.map((c) => (
-            <Link key={c.id} href={href(locale, c.href)} className="group flex flex-col rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10">
-              <span className="w-fit rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold text-ink">{c.when[locale]}</span>
+            <Link
+              key={c.id}
+              href={href(locale, c.href)}
+              className="group flex flex-col rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10"
+            >
+              <span className="w-fit rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold text-ink">
+                {c.when[locale]}
+              </span>
               <h3 className="mt-4 text-lg font-bold">{c.title[locale]}</h3>
               <p className="mt-2 flex-1 text-sm text-white/75">{c.body[locale]}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-light group-hover:underline">
@@ -256,10 +281,26 @@ export function ComparisonSection({ locale, dict }: { locale: Locale; dict: Dict
   // CONFIGURABLE: ranges for global suites come from public third-party sources (see research report).
   const rows: { key: keyof typeof s.comparisonRow; them: { en: string; ar: string }; us: { en: string; ar: string } }[] = [
     { key: "time", them: { en: "3–24 months", ar: "3–24 شهراً" }, us: { en: "4–8 weeks", ar: "4–8 أسابيع" } },
-    { key: "price", them: { en: "Six figures, USD per year", ar: "مئات الآلاف من الدولارات سنوياً" }, us: { en: "Fixed-price packages in EGP", ar: "باقات بسعر ثابت بالجنيه" } },
-    { key: "arabic", them: { en: "Translated UI at best", ar: "واجهة مترجمة في أحسن الأحوال" }, us: { en: "Arabic-first screens, reports and AI", ar: "شاشات وتقارير وذكاء بالعربية أولاً" } },
-    { key: "team", them: { en: "Remote vendor + integrator", ar: "مورد عن بُعد + شريك تنفيذ" }, us: { en: "One accountable Cairo team", ar: "فريق واحد مسؤول في القاهرة" } },
-    { key: "erp", them: { en: "Often replaces planning modules", ar: "غالباً يستبدل وحدات التخطيط" }, us: { en: "Works inside SAP, Oracle, Dynamics, Odoo", ar: "يعمل داخل SAP وOracle وDynamics وOdoo" } },
+    {
+      key: "price",
+      them: { en: "Six figures, USD per year", ar: "مئات الآلاف من الدولارات سنوياً" },
+      us: { en: "Fixed-price packages in EGP", ar: "باقات بسعر ثابت بالجنيه" },
+    },
+    {
+      key: "arabic",
+      them: { en: "Translated UI at best", ar: "واجهة مترجمة في أحسن الأحوال" },
+      us: { en: "Arabic-first screens, reports and AI", ar: "شاشات وتقارير وذكاء بالعربية أولاً" },
+    },
+    {
+      key: "team",
+      them: { en: "Remote vendor + integrator", ar: "مورد عن بُعد + شريك تنفيذ" },
+      us: { en: "One accountable Cairo team", ar: "فريق واحد مسؤول في القاهرة" },
+    },
+    {
+      key: "erp",
+      them: { en: "Often replaces planning modules", ar: "غالباً يستبدل وحدات التخطيط" },
+      us: { en: "Works inside SAP, Oracle, Dynamics, Odoo", ar: "يعمل داخل SAP وOracle وDynamics وOdoo" },
+    },
   ];
   return (
     <section className="section bg-surface-subtle" id="comparison">

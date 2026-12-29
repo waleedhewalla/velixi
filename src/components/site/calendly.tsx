@@ -8,7 +8,17 @@ import type { Locale } from "@/i18n/config";
  * Calendly inline embed. The widget script loads only when the embed scrolls
  * into view, keeping the demo page fast. Bookings fire the `demo_booked` KPI.
  */
-export function CalendlyEmbed({ url, locale, interest, area }: { url: string; locale: Locale; interest?: string; area?: string }) {
+export function CalendlyEmbed({
+  url,
+  locale,
+  interest,
+  area,
+}: {
+  url: string;
+  locale: Locale;
+  interest?: string;
+  area?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState(false);
 
