@@ -52,7 +52,7 @@ export default function CapabilityPage({ params }: { params: { locale: Locale; s
   const others = listCapabilities().filter((x) => x.slug !== cap.slug);
 
   const column = (title: string, items: string[], icon: React.ReactNode) => (
-    <div className="rounded-2xl border bg-background p-6">
+    <div className="rounded-xl border bg-background p-6">
       <h3 className="flex items-center gap-2 font-bold text-brand-navy">
         {icon}
         {title}
@@ -92,7 +92,7 @@ export default function CapabilityPage({ params }: { params: { locale: Locale; s
           <SectionHeading eyebrow={cap.title[locale]} title={dict.common.symptoms} />
           <ul className="mt-10 flex flex-wrap justify-center gap-4">
             {cap.symptoms[locale].map((s) => (
-              <li key={s} className="flex w-full gap-3 rounded-2xl border bg-surface-subtle p-6 md:w-80">
+              <li key={s} className="flex w-full gap-3 rounded-xl border bg-surface-subtle p-6 md:w-80">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" aria-hidden />
                 <span className="font-medium text-brand-navy">{s}</span>
               </li>
@@ -142,7 +142,7 @@ export default function CapabilityPage({ params }: { params: { locale: Locale; s
                   key={id}
                   href={href(locale, "/demo") + `?interest=${id}&area=${cap.slug}`}
                   className={cn(
-                    "w-full rounded-2xl border-t-4 bg-card p-6 shadow-sm hover:shadow-md md:w-80",
+                    "w-full rounded-xl border-t-4 bg-card p-6 shadow-sm hover:shadow-md md:w-80",
                     accentClasses[m.accent].border,
                   )}
                 >
@@ -170,7 +170,7 @@ export default function CapabilityPage({ params }: { params: { locale: Locale; s
                 <Link
                   key={cs.slug}
                   href={href(locale, `/case-studies/${cs.slug}`)}
-                  className="rounded-2xl border bg-background p-6 hover:shadow-md"
+                  className="rounded-xl border bg-background p-6 hover:shadow-md"
                 >
                   <p className="text-sm font-semibold text-brand-teal-dark">{locale === "ar" ? cs.clientAr : cs.client}</p>
                   <p className="mt-1 text-lg font-bold text-brand-navy">{cs.title[locale]}</p>

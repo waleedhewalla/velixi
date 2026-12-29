@@ -116,7 +116,7 @@ export default function PricingPage({ params }: { params: { locale: Locale } }) 
                     key={p.id}
                     href={href(locale, `/solutions/${o.slug}#packages`)}
                     className={cn(
-                      "flex flex-col rounded-2xl border bg-background p-6 hover:shadow-md",
+                      "flex flex-col rounded-xl border bg-background p-6 hover:shadow-md",
                       p.recommended && "border-2 border-brand-orange",
                     )}
                   >

@@ -64,7 +64,7 @@ export function SopScorecard({
     <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
       <ol className="space-y-5">
         {data.questions.map((q, i) => (
-          <li key={q.id} className="rounded-2xl border bg-card p-5">
+          <li key={q.id} className="rounded-xl border bg-card p-5">
             <fieldset>
               <legend className="font-bold text-brand-navy">
                 <span className="me-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-muted text-xs text-foreground/80">
@@ -99,7 +99,7 @@ export function SopScorecard({
       </ol>
 
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="rounded-3xl bg-brand-navy p-6 text-white" aria-live="polite">
+        <div className="rounded-xl bg-brand-navy p-6 text-white" aria-live="polite">
           <p className="text-sm text-white/70">
             {labels.progress}: {answered}/{data.questions.length}
           </p>

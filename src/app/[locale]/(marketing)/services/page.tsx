@@ -76,7 +76,7 @@ export default function ServicesPage({ params }: { params: { locale: Locale } })
             <div className="container">
               <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
                 <div>
-                  <span className={cn("flex h-14 w-14 items-center justify-center rounded-2xl", c.softBg, c.text)}>
+                  <span className={cn("flex h-14 w-14 items-center justify-center rounded-xl", c.softBg, c.text)}>
                     <Icon name={m.icon} className="h-7 w-7" />
                   </span>
                   <h2 className="mt-5 text-3xl font-bold text-brand-navy md:text-4xl">{m.title[locale]}</h2>
@@ -95,7 +95,7 @@ export default function ServicesPage({ params }: { params: { locale: Locale } })
                     </TrackedLink>
                   </Button>
                 </div>
-                <div className="rounded-2xl border bg-background p-6">
+                <div className="rounded-xl border bg-background p-6">
                   <h3 className="font-bold text-brand-navy">{dict.common.deliverables}</h3>
                   <ul className="mt-4 space-y-3">
                     {m.deliverables[locale].map((d) => (
@@ -111,7 +111,7 @@ export default function ServicesPage({ params }: { params: { locale: Locale } })
               <h3 className="mt-14 text-lg font-bold text-brand-navy">{dict.common.engagement}</h3>
               <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {m.steps.map((s, i) => (
-                  <li key={s.title.en} className="rounded-2xl border bg-background p-5">
+                  <li key={s.title.en} className="rounded-xl border bg-background p-5">
                     <span className={cn("flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold", c.bg, c.onBg)}>
                       {i + 1}
                     </span>

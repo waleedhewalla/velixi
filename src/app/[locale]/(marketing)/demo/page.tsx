@@ -82,7 +82,7 @@ export default function DemoPage({ params }: { params: { locale: Locale } }) {
           <IntentSwitch proposal={proposalIntro}>{reviewIntro}</IntentSwitch>
         </Suspense>
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-          <Suspense fallback={<div className="min-h-[700px] rounded-2xl border bg-background" />}>
+          <Suspense fallback={<div className="min-h-[700px] rounded-xl border bg-background" />}>
             <DemoBooking
               locale={locale}
               dict={dict}
@@ -97,7 +97,7 @@ export default function DemoPage({ params }: { params: { locale: Locale } }) {
               <IntentSwitch proposal={proposalSteps}>{reviewSteps}</IntentSwitch>
             </Suspense>
             {wa ? (
-              <div className="rounded-2xl border bg-background p-6">
+              <div className="rounded-xl border bg-background p-6">
                 <p className="font-semibold text-brand-navy">{copy.alt[locale]}</p>
                 <Button asChild variant="whatsapp" className="mt-4 w-full">
                   <TrackedAnchor
@@ -153,7 +153,7 @@ function Intro({
 
 function Steps({ title, items }: { title: string; items: readonly string[] }) {
   return (
-    <div className="rounded-2xl border bg-background p-6">
+    <div className="rounded-xl border bg-background p-6">
       <h2 className="text-lg font-bold text-brand-navy">{title}</h2>
       <ul className="mt-4 space-y-3">
         {items.map((pt) => (

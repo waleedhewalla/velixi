@@ -84,7 +84,7 @@ export function DemoForm({
 
   if (status === "success") {
     return (
-      <div role="status" className="flex flex-col items-center rounded-2xl border bg-brand-teal/5 p-8 text-center">
+      <div role="status" className="flex flex-col items-center rounded-xl border bg-brand-teal/5 p-8 text-center">
         <CheckCircle2 className="h-12 w-12 text-brand-teal-dark" aria-hidden />
         <p className="mt-4 text-lg font-semibold text-brand-navy">{proposal ? p.success : f.success}</p>
       </div>

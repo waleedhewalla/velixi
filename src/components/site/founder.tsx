@@ -22,7 +22,7 @@ export function TeamSection({ locale, dict }: { locale: Locale; dict: Dictionary
           <div
             role="img"
             aria-label={f.team[locale]}
-            className="relative flex aspect-[7/8] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl bg-brand-navy text-white shadow-lg"
+            className="relative flex aspect-[7/8] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-xl bg-brand-navy text-white shadow-lg"
           >
             <div className="grid-pattern absolute inset-0 opacity-60" aria-hidden />
             <span className="relative grid h-24 w-24 place-items-center rounded-full bg-white/10 ring-1 ring-white/20">

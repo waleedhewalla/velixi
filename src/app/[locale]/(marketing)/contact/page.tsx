@@ -51,7 +51,7 @@ export default function ContactPage({ params }: { params: { locale: Locale } }) 
       />
       <section className="section">
         <div className="container grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <div className="rounded-2xl border p-6 md:p-8">
+          <div className="rounded-xl border p-6 md:p-8">
             <h2 className="text-xl font-bold text-brand-navy">{dict.demoForm.title}</h2>
             <p className="mt-1 text-sm text-muted-foreground">{dict.demoForm.subtitle}</p>
             <div className="mt-6">

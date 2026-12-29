@@ -95,7 +95,7 @@ export default function AboutPage({ params }: { params: { locale: Locale } }) {
           <SectionHeading title={copy.principlesTitle[locale]} />
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {copy.principles.map((p) => (
-              <div key={p.t.en} className="rounded-2xl border bg-background p-7">
+              <div key={p.t.en} className="rounded-xl border bg-background p-7">
                 <h3 className="text-xl font-bold text-brand-navy">{p.t[locale]}</h3>
                 <p className="mt-2 text-muted-foreground">{p.b[locale]}</p>
               </div>

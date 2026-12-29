@@ -16,8 +16,20 @@ export const home = {
       ar: "استشارات وأدوات ذكاء اصطناعي جاهزة ونماذج مخصصة وتكامل مع ERP للمصانع – تخطيط الإنتاج والتنبؤ والجودة وسلاسل الإمداد. بالعربية أولاً. احجز مكالمة مدتها 30 دقيقة.",
     },
     keywords: {
-      en: ["AI manufacturing software Egypt", "AI consulting manufacturing", "ERP AI integration", "production planning AI", "AI quality control"],
-      ar: ["برنامج ذكاء اصطناعي للصناعة المصرية", "استشارات الذكاء الاصطناعي للتصنيع", "تكامل الذكاء الاصطناعي مع ERP", "تخطيط الإنتاج بالذكاء الاصطناعي", "ضبط الجودة بالذكاء الاصطناعي"],
+      en: [
+        "AI manufacturing software Egypt",
+        "AI consulting manufacturing",
+        "ERP AI integration",
+        "production planning AI",
+        "AI quality control",
+      ],
+      ar: [
+        "برنامج ذكاء اصطناعي للصناعة المصرية",
+        "استشارات الذكاء الاصطناعي للتصنيع",
+        "تكامل الذكاء الاصطناعي مع ERP",
+        "تخطيط الإنتاج بالذكاء الاصطناعي",
+        "ضبط الجودة بالذكاء الاصطناعي",
+      ],
     },
   },
   badges: {
@@ -64,9 +76,9 @@ export const home = {
     /** Capability slugs whose `problem` line is shown as a pain card (CONFIGURABLE). */
     capabilities: ["production-scheduling", "quality-control", "supply-chain-optimization"],
   },
-  /** "The problem we solve" – text beside a product screen (home, section 2). */
+  /** Section 2 – the planning week, before and after (paragraphs reused as the story). */
   problemSolve: {
-    title: { en: "The problem we solve", ar: "المشكلة التي نحلها" },
+    title: { en: "Same plant. Same team. A different week.", ar: "المصنع نفسه، والفريق نفسه، وأسبوع مختلف." },
     paras: {
       en: [
         "Most plants in Egypt and the Gulf still plan production in Excel. The weekly schedule takes two to three days to build, is out of date by the time it is shared, and every late material, stopped machine or urgent order starts the cycle again.",
@@ -80,33 +92,58 @@ export const home = {
       ],
     } as L10n<string[]>,
   },
+  /** Week comparison rows (section 2): blocks on a Sunday–Thursday axis, in days. */
+  week: {
+    today: { en: "Today · Excel", ar: "اليوم · Excel" },
+    ipe: { en: "With IPE", ar: "مع IPE" },
+    days: { en: ["Sun", "Mon", "Tue", "Wed", "Thu"], ar: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس"] } as L10n<
+      string[]
+    >,
+    todayBlocks: [
+      { start: 0, len: 1, tone: "muted", label: { en: "Collect orders & stock", ar: "جمع الطلبات والمخزون" } },
+      { start: 1, len: 1.6, tone: "muted", label: { en: "Build the schedule by hand", ar: "بناء الجدول يدوياً" } },
+      { start: 2.6, len: 0.6, tone: "muted", label: { en: "Share", ar: "النشر" } },
+      { start: 3.2, len: 1.8, tone: "alert", label: { en: "A machine stops – start again", ar: "توقفت ماكينة – ابدأ من جديد" } },
+    ],
+    ipeBlocks: [
+      { start: 0, len: 0.4, tone: "hot", label: { en: "Schedule", ar: "الجدول" } },
+      { start: 0.4, len: 2.8, tone: "calm", label: { en: "Planners manage exceptions", ar: "المخططون يديرون الاستثناءات" } },
+      { start: 3.2, len: 0.4, tone: "hot", label: { en: "Re-plan", ar: "إعادة" } },
+      { start: 3.6, len: 1.4, tone: "calm", label: { en: "Back to decisions", ar: "العودة للقرارات" } },
+    ],
+    legend: {
+      en: "Illustrative week. Two to three days to build in Excel versus a schedule in under a minute with IPE.",
+      ar: "أسبوع توضيحي: يومان إلى ثلاثة لبناء الجدول على Excel مقابل جدول في أقل من دقيقة مع IPE.",
+    },
+  },
   /** The core platform block (home, section 3). */
   platform: {
-    eyebrow: { en: "Production planning engine", ar: "محرك تخطيط الإنتاج" },
+    eyebrow: { en: "The planning engine", ar: "محرك التخطيط" },
     title: { en: "IPE", ar: "IPE" },
     intro: {
       en: "VELIXI's core platform: a constraint-based planning engine that sits on top of your ERP and shop-floor data to build, check and re-plan production schedules in real time – in Arabic and English.",
       ar: "المنصة الأساسية لدى VELIXI: محرك تخطيط قائم على القيود يعمل فوق بيانات نظام ERP وأرض المصنع ليبني جداول الإنتاج ويتحقق منها ويعيد تخطيطها لحظياً – بالعربية والإنجليزية.",
     },
-    integrates: {
-      en: "Integrates with SAP, Oracle, Microsoft Dynamics, Odoo and Excel.",
-      ar: "يتكامل مع SAP وOracle وMicrosoft Dynamics وOdoo وExcel.",
-    },
     cta: { en: "Explore IPE", ar: "اكتشف IPE" },
   },
-  /** Proof numbers (home, section 4): two-tone title + two groups of figures. */
+  /** Proof (home): the Star Trans story as a timeline, plus the team's track record. */
   proofNumbers: {
-    title: {
-      en: ["Built on enterprise experience.", "Proven on the factory floor."],
-      ar: ["مبني على خبرة مؤسسية.", "مُثبت على أرض المصنع."],
-    } as L10n<string[]>,
+    eyebrow: { en: "Proof from a running plant", ar: "دليل من مصنع يعمل" },
+    start: { en: "Before", ar: "قبل" },
+    startBody: {
+      en: "The weekly schedule was built by hand in Excel over two to three days.",
+      ar: "كان الجدول الأسبوعي يُبنى يدوياً على Excel خلال يومين إلى ثلاثة أيام.",
+    },
+    golive: { en: "Week 8", ar: "الأسبوع 8" },
+    goliveBody: { en: "IPE live on the plant's real constraints.", ar: "IPE يعمل على القيود الفعلية للمصنع." },
+    read: { en: "Read the full story", ar: "اقرأ القصة كاملة" },
     team: { en: "Track record", ar: "سجل الإنجاز" },
     plant: { en: "IPE at Star Trans", ar: "IPE في ستار ترانس" },
     schedule: { en: "To generate a full schedule", ar: "لإنتاج جدول كامل" },
   },
   /** Department "suites" (home, section 5). */
   suites: {
-    title: { en: "Solutions by department", ar: "الحلول حسب الإدارة" },
+    title: { en: "Start where it hurts", ar: "ابدأ من حيث تكمن المشكلة" },
     lead: {
       en: "One plant, nine departments. Each starts from the problem that team faces every week – and the solution that answers it.",
       ar: "مصنع واحد وتسع إدارات. تبدأ كل منها من المشكلة التي يواجهها فريقها كل أسبوع – والحل الذي يجيب عنها.",
@@ -114,7 +151,7 @@ export const home = {
   },
   /** Case studies and insights (home, section 6). */
   cases: {
-    title: { en: "Case studies & insights", ar: "دراسات حالة ورؤى" },
+    title: { en: "Notes from the factory floor", ar: "ملاحظات من أرض المصنع" },
     lead: { en: "What better planning is worth in a real plant.", ar: "قيمة التخطيط الأفضل في مصنع حقيقي." },
     tag: { en: "Case study", ar: "دراسة حالة" },
     cta: { en: "Explore case studies", ar: "استكشف دراسات الحالة" },
@@ -123,7 +160,7 @@ export const home = {
     en: "3D illustration of a smart factory whose machines are connected to a glowing AI planning core",
     ar: "رسم ثلاثي الأبعاد لمصنع ذكي ترتبط ماكيناته بنواة تخطيط مضيئة تعمل بالذكاء الاصطناعي",
   },
-  integratesLabel: { en: "Works with your systems", ar: "يعمل مع أنظمتك" },
+  integratesLabel: { en: "Connects to", ar: "يتصل بـ" },
   picker: {
     tablist: { en: "Choose your department", ar: "اختر إدارتك" },
     pains: { en: "Sound familiar?", ar: "هل يبدو هذا مألوفاً؟" },
@@ -209,7 +246,12 @@ export const home = {
   founder: {
     eyebrow: { en: "Who you call if something goes wrong", ar: "من تتصل به إذا حدثت مشكلة" },
     creds: {
-      en: ["24 years of enterprise transformation", "55+ SAP projects delivered", "PMP-certified project leadership", "SAP Activate methodology"],
+      en: [
+        "24 years of enterprise transformation",
+        "55+ SAP projects delivered",
+        "PMP-certified project leadership",
+        "SAP Activate methodology",
+      ],
       ar: ["24 عاماً من التحول المؤسسي", "أكثر من 55 مشروع SAP منفّذ", "قيادة مشاريع معتمدة PMP", "منهجية SAP Activate"],
     } as L10n<string[]>,
     quote: {

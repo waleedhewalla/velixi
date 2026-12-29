@@ -166,7 +166,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
           <div className="container max-w-5xl">
             <SectionHeading eyebrow={o.brand ?? o.title[locale]} title={dict.common.seeTheProduct} />
             {o.video ? (
-              <div className="mt-10 aspect-video max-w-full overflow-hidden rounded-2xl border shadow-xl">
+              <div className="mt-10 aspect-video max-w-full overflow-hidden rounded-xl border shadow-xl">
                 <iframe
                   src={o.video.embedUrl}
                   title={o.video.title[locale]}
@@ -197,7 +197,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
           <SectionHeading eyebrow={dict.common.symptoms} title={dict.common.problemsWeSolve} />
           <ul className="mt-10 flex flex-wrap justify-center gap-4">
             {o.problems[locale].map((p) => (
-              <li key={p} className="flex w-full gap-3 rounded-2xl border bg-surface-subtle p-6 md:w-80">
+              <li key={p} className="flex w-full gap-3 rounded-xl border bg-surface-subtle p-6 md:w-80">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" aria-hidden />
                 <span className="font-medium text-brand-navy">{p}</span>
               </li>
@@ -213,7 +213,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
             <SectionHeading eyebrow={dict.common.howItWorks} title={o.summary[locale]} />
             <ol className="mt-12 grid gap-6 md:grid-cols-3">
               {o.steps.map((s, i) => (
-                <li key={i} className="rounded-2xl border p-7">
+                <li key={i} className="rounded-xl border p-7">
                   <span className={cn("flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold", c.bg, c.onBg)}>
                     {i + 1}
                   </span>
@@ -232,7 +232,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
           <SectionHeading title={dict.common.whatYouGet} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {o.features.map((f) => (
-              <div key={f.title.en} className="rounded-2xl border bg-background p-6">
+              <div key={f.title.en} className="rounded-xl border bg-background p-6">
                 <span className={cn("flex h-11 w-11 items-center justify-center rounded-xl", c.softBg, c.text)}>
                   <Icon name={f.icon} className="h-5 w-5" />
                 </span>
@@ -261,7 +261,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
         <section className="section">
           <div className="container">
             <SectionHeading title={o.roi.title[locale]} />
-            <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border bg-background">
+            <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-xl border bg-background">
               <table className="w-full text-start text-sm md:text-base">
                 <thead className="bg-brand-navy text-white">
                   <tr>
@@ -324,7 +324,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
                 <Link
                   key={id}
                   href={href(locale, `/services#${id}`)}
-                  className={cn("w-full rounded-2xl border-t-4 bg-card p-6 shadow-sm hover:shadow-md md:w-80", mc.border)}
+                  className={cn("w-full rounded-xl border-t-4 bg-card p-6 shadow-sm hover:shadow-md md:w-80", mc.border)}
                 >
                   <span className="flex items-center gap-2 text-lg font-bold text-brand-navy">
                     <Icon name={m.icon} className={cn("h-5 w-5", mc.text)} />
@@ -356,7 +356,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
       {caseStudy ? (
         <section className="section">
           <div className="container">
-            <div className="rounded-3xl bg-brand-navy p-8 text-white md:p-12">
+            <div className="rounded-xl bg-brand-navy p-8 text-white md:p-12">
               <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:items-center">
                 <div>
                   <p className="text-sm font-semibold text-brand-teal-light">

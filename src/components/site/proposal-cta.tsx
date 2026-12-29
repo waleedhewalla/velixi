@@ -60,7 +60,7 @@ export function ProposalCta({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-brand-orange/25 bg-gradient-to-br from-brand-orange/[0.06] via-background to-brand-teal/[0.06] p-6 md:p-8",
+        "relative overflow-hidden rounded-xl border border-brand-orange/25 bg-gradient-to-br from-brand-orange/[0.06] via-background to-brand-teal/[0.06] p-6 md:p-8",
         className,
       )}
     >

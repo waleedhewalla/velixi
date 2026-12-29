@@ -116,7 +116,7 @@ export default function TrustPage({ params }: { params: { locale: Locale } }) {
             </h2>
             <ul className="mt-6 space-y-4">
               {complianceItems.map((c) => (
-                <li key={c.id} className="rounded-2xl border p-5">
+                <li key={c.id} className="rounded-xl border p-5">
                   <p className="flex items-center gap-2 text-xs font-bold text-brand-orange-dark">
                     <MapPin className="h-3.5 w-3.5" aria-hidden />
                     {c.when[locale]}
@@ -134,7 +134,7 @@ export default function TrustPage({ params }: { params: { locale: Locale } }) {
           <SectionHeading title={copy.certTitle[locale]} lead={copy.certLead[locale]} />
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {certifications.map((c) => (
-              <li key={c.id} className="rounded-2xl border bg-background p-6">
+              <li key={c.id} className="rounded-xl border bg-background p-6">
                 <p className="font-bold text-brand-navy" dir="ltr">
                   {c.name}
                 </p>
@@ -154,14 +154,14 @@ export default function TrustPage({ params }: { params: { locale: Locale } }) {
             <h2 className="text-2xl font-bold text-brand-navy">{copy.slaTitle[locale]}</h2>
             <dl className="mt-6 grid gap-4 sm:grid-cols-3">
               {serviceCommitments.map((c) => (
-                <div key={c.title.en} className="rounded-2xl border p-5">
+                <div key={c.title.en} className="rounded-xl border p-5">
                   <dt className="font-bold text-brand-navy">{c.title[locale]}</dt>
                   <dd className="mt-2 text-sm text-muted-foreground">{c.body[locale]}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <div className="rounded-2xl bg-brand-navy p-6 text-white">
+          <div className="rounded-xl bg-brand-navy p-6 text-white">
             <h2 className="text-xl font-bold">{copy.dpaTitle[locale]}</h2>
             <p className="mt-3 text-sm text-white/80">{copy.dpaBody[locale]}</p>
             <Button asChild variant="inverse" className="mt-6">

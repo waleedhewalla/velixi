@@ -71,7 +71,7 @@ export function OfferingCard({
   return (
     <article
       className={cn(
-        "group relative flex w-full flex-col rounded-2xl border p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg",
+        "group relative flex w-full flex-col rounded-xl border p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg",
         featured ? "border-brand-navy bg-brand-navy text-white" : cn("border-s-4 bg-card", c.border),
       )}
     >
@@ -154,7 +154,7 @@ export function ServiceModelCard({
 }) {
   const c = accentClasses[m.accent];
   return (
-    <article className={cn("flex flex-col rounded-2xl border-t-4 bg-card p-7 shadow-sm", c.border)}>
+    <article className={cn("flex flex-col rounded-xl border-t-4 bg-card p-7 shadow-sm", c.border)}>
       <div className="flex items-center justify-between">
         <span className={cn("flex h-12 w-12 items-center justify-center rounded-xl", c.softBg, c.text)}>
           <Icon name={m.icon} className="h-6 w-6" />
@@ -200,7 +200,7 @@ export function ServiceModelCard({
 export function CapabilityCard({ capability: cap, locale, dict }: { capability: Capability; locale: Locale; dict: Dictionary }) {
   const c = accentClasses[cap.accent];
   return (
-    <article className="lift group relative flex flex-col rounded-2xl border bg-card p-6">
+    <article className="lift group relative flex flex-col rounded-xl border bg-card p-6">
       <span className={cn("flex h-10 w-10 items-center justify-center rounded-lg", c.softBg, c.text)}>
         <Icon name={cap.icon} className="h-5 w-5" />
       </span>
@@ -239,7 +239,7 @@ export function MetricsBar({
   return (
     <dl
       className={cn(
-        "grid grid-cols-2 gap-px overflow-hidden rounded-2xl",
+        "grid grid-cols-2 gap-px overflow-hidden rounded-xl",
         // Columns follow the number of figures, so no empty cell shows.
         shown.length >= 4
           ? "md:grid-cols-4"
@@ -270,7 +270,7 @@ export function MetricsBar({
 export function TestimonialBlock({ testimonial, locale }: { testimonial: Testimonial; locale: Locale }) {
   if (!testimonial.approved || !testimonial.quote[locale]) return null;
   return (
-    <figure className="rounded-2xl border bg-card p-8">
+    <figure className="rounded-xl border bg-card p-8">
       <blockquote className="text-xl font-medium leading-relaxed text-brand-navy">“{testimonial.quote[locale]}”</blockquote>
       <figcaption className="mt-4 text-sm text-muted-foreground">
         <span className="font-semibold text-foreground">{testimonial.name[locale]}</span> · {testimonial.role[locale]}
@@ -278,6 +278,16 @@ export function TestimonialBlock({ testimonial, locale }: { testimonial: Testimo
     </figure>
   );
 }
+
+/** What happens after the visitor books (claims already made on /demo and /pricing). */
+const NEXT_STEPS = {
+  en: [
+    "Pick a 30-minute slot",
+    "Walk us through your plant and systems",
+    "Get a scoped next step and EGP price within two business days",
+  ],
+  ar: ["اختر موعداً لمدة 30 دقيقة", "اعرض علينا مصنعك وأنظمتك", "احصل على الخطوة التالية والسعر بالجنيه خلال يومي عمل"],
+} as const;
 
 export function FinalCta({
   locale,
@@ -307,52 +317,61 @@ export function FinalCta({
   return (
     <section className="section pt-0">
       <div className="container">
-        {/* Closing panel: rounded dark stage with an ember glow in one corner. */}
-        <div className="hero-bg relative overflow-hidden rounded-3xl border border-white/[0.07] px-6 py-14 text-center text-white md:px-12 md:py-20">
-          <div className="grid-pattern absolute inset-0" aria-hidden />
-          <div className="relative">
-            <HeroArt a={ctaArt} locale={locale} className="mx-auto -mt-6 mb-2 w-full max-w-xs md:-mt-10 md:max-w-sm" />
-            <h2 className="mx-auto max-w-3xl text-3xl font-bold md:text-5xl">{title}</h2>
-            <span className="title-rule mx-auto" aria-hidden />
-            {body ? <p className="mx-auto mt-6 max-w-2xl text-lg text-white/75">{body}</p> : null}
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                {proposal ? (
-                  <TrackedLink
-                    href={proposalHref(locale, query?.area)}
-                    event={{ name: "cta_click", params: { cta: "custom_proposal", location, solution: query?.area } }}
-                  >
-                    {dict.proposal.cta}
-                    <ArrowRight className="btn-icon" />
-                  </TrackedLink>
-                ) : (
-                  <TrackedLink
-                    href={href(locale, "/demo") + qs}
-                    event={{
-                      name: "cta_click",
-                      params: { cta: "book_demo", location, solution: query?.area, interest: query?.interest },
-                    }}
-                  >
-                    <CtaLabel locale={locale} />
-                    <ArrowRight className="btn-icon" />
-                  </TrackedLink>
-                )}
-              </Button>
-              {wa ? (
-                <Button asChild size="lg" variant="whatsapp" className="w-full sm:w-auto">
-                  <TrackedAnchor
-                    href={wa}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    event={{ name: "whatsapp_click", params: { location } }}
-                  >
-                    <WhatsAppIcon className="h-5 w-5" />
-                    {dict.cta.whatsapp}
-                  </TrackedAnchor>
+        {/* Closing panel: text and actions beside the artwork, then what happens next. */}
+        <div className="hero-bg signal-edge relative overflow-hidden rounded-xl border border-white/[0.08] text-white">
+          <div className="plan-grid absolute inset-0" aria-hidden />
+          <div className="relative grid items-center gap-6 px-6 pt-10 md:px-12 md:pt-14 lg:grid-cols-[1.2fr_0.8fr]">
+            <div>
+              <h2 className="h-section max-w-2xl">{title}</h2>
+              {body ? <p className="mt-5 max-w-xl text-lg text-white/75">{body}</p> : null}
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button asChild size="lg" className="w-full sm:w-auto">
+                  {proposal ? (
+                    <TrackedLink
+                      href={proposalHref(locale, query?.area)}
+                      event={{ name: "cta_click", params: { cta: "custom_proposal", location, solution: query?.area } }}
+                    >
+                      {dict.proposal.cta}
+                      <ArrowRight className="btn-icon" />
+                    </TrackedLink>
+                  ) : (
+                    <TrackedLink
+                      href={href(locale, "/demo") + qs}
+                      event={{
+                        name: "cta_click",
+                        params: { cta: "book_demo", location, solution: query?.area, interest: query?.interest },
+                      }}
+                    >
+                      <CtaLabel locale={locale} />
+                      <ArrowRight className="btn-icon" />
+                    </TrackedLink>
+                  )}
                 </Button>
-              ) : null}
+                {wa ? (
+                  <Button asChild size="lg" variant="whatsapp" className="w-full sm:w-auto">
+                    <TrackedAnchor
+                      href={wa}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      event={{ name: "whatsapp_click", params: { location } }}
+                    >
+                      <WhatsAppIcon className="h-5 w-5" />
+                      {dict.cta.whatsapp}
+                    </TrackedAnchor>
+                  </Button>
+                ) : null}
+              </div>
             </div>
+            <HeroArt a={ctaArt} locale={locale} className="mx-auto w-full max-w-xs lg:max-w-sm" />
           </div>
+          <ol className="relative mt-8 grid border-t border-white/[0.08] sm:grid-cols-3">
+            {NEXT_STEPS[locale].map((s, i) => (
+              <li key={s} className="flex items-start gap-3 border-white/[0.08] px-6 py-5 sm:border-e sm:last:border-e-0 md:px-8">
+                <span className="font-mono text-xs text-signal" dir="ltr">{`0${i + 1}`}</span>
+                <span className="text-sm text-white/85">{s}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

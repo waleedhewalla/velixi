@@ -146,7 +146,7 @@ export default function CaseStudyPage({ params }: { params: { locale: Locale; sl
               if (!o) return null;
               const c = accentClasses[o.accent];
               return (
-                <div key={s.offering} className={cn("rounded-2xl border-s-4 bg-surface-subtle p-6", c.border)}>
+                <div key={s.offering} className={cn("rounded-xl border-s-4 bg-surface-subtle p-6", c.border)}>
                   <h3 className={cn("text-lg font-bold", c.text)}>
                     <Link href={href(locale, `/solutions/${o.slug}`)} className="hover:underline">
                       {o.title[locale]}

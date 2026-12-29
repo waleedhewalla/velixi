@@ -52,7 +52,7 @@ export function CbamChecklist({
     <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
       <div className="space-y-6">
         {data.groups.map((g) => (
-          <fieldset key={g.title} className="rounded-2xl border bg-card p-5">
+          <fieldset key={g.title} className="rounded-xl border bg-card p-5">
             <legend className="px-1 text-lg font-bold text-brand-navy">{g.title}</legend>
             <ul className="mt-2 space-y-2">
               {g.items.map((i) => (
@@ -73,7 +73,7 @@ export function CbamChecklist({
         ))}
       </div>
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="rounded-3xl bg-brand-navy p-6 text-white" aria-live="polite">
+        <div className="rounded-xl bg-brand-navy p-6 text-white" aria-live="polite">
           <p className="text-sm text-white/70">{labels.ready}</p>
           <p className="mt-1 text-4xl font-bold" dir="ltr">
             {pct}%

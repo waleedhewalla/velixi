@@ -24,7 +24,7 @@ export function DepartmentCard({ department: d, locale }: { department: Departme
   return (
     <article
       className={cn(
-        "group relative flex flex-col rounded-2xl border-t-4 bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+        "group relative flex flex-col rounded-xl border-t-4 bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
         c.border,
       )}
     >

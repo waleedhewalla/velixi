@@ -42,7 +42,7 @@ export function MaturityBadge({
 export function MaturityLegend({ dict, className }: { dict: Dictionary; className?: string }) {
   const keys: Maturity[] = ["live", "pilot", "assessment", "service"];
   return (
-    <div className={cn("rounded-2xl border bg-surface-subtle p-5", className)}>
+    <div className={cn("rounded-xl border bg-surface-subtle p-5", className)}>
       <p className="text-sm font-bold text-brand-navy">{dict.common.maturity.title}</p>
       <dl className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {keys.map((k) => (

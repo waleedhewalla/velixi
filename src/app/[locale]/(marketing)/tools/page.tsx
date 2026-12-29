@@ -53,7 +53,7 @@ export default function ToolsPage({ params }: { params: { locale: Locale } }) {
             <Link
               key={c.href}
               href={c.href}
-              className="group flex flex-col rounded-2xl border bg-card p-6 shadow-sm hover:shadow-md"
+              className="group flex flex-col rounded-xl border bg-card p-6 shadow-sm hover:shadow-md"
             >
               <c.icon className="h-8 w-8 text-brand-teal-dark" aria-hidden />
               <h3 className="mt-4 text-lg font-bold text-brand-navy group-hover:underline">{c.title}</h3>

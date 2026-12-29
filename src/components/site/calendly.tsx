@@ -62,7 +62,7 @@ export function CalendlyEmbed({
   }${area ? `&utm_content=${encodeURIComponent(area)}` : ""}`;
 
   return (
-    <div ref={ref} className="min-h-[700px] overflow-hidden rounded-2xl border bg-background">
+    <div ref={ref} className="min-h-[700px] overflow-hidden rounded-xl border bg-background">
       {load ? (
         <div className="calendly-inline-widget h-[700px] w-full" data-url={src} />
       ) : (

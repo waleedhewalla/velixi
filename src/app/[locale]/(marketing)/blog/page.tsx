@@ -49,7 +49,7 @@ export default async function BlogIndex({ params }: { params: { locale: Locale }
       <section className="section">
         <div className="container grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
-            <article key={p.slug} className="card-dark lift group relative flex flex-col overflow-hidden rounded-2xl">
+            <article key={p.slug} className="card-dark lift group relative flex flex-col overflow-hidden rounded-xl">
               <CardArt a={postCover(p)} />
               <div className="flex flex-1 flex-col p-7">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">

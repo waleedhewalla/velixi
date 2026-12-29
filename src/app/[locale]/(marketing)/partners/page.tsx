@@ -52,7 +52,7 @@ export default function PartnersPage({ params }: { params: { locale: Locale } })
       <section className="section">
         <div className="container grid gap-6 md:grid-cols-2">
           {partnerTracks.map((t) => (
-            <article key={t.id} className="rounded-2xl border bg-card p-7">
+            <article key={t.id} className="rounded-xl border bg-card p-7">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-teal/10 text-brand-teal-dark">
                 <Icon name={t.icon} className="h-6 w-6" />
               </span>
@@ -93,7 +93,7 @@ export default function PartnersPage({ params }: { params: { locale: Locale } })
               <p className="mt-4 text-muted-foreground">{dict.sections.noPartnersYet}</p>
             )}
           </div>
-          <div className="rounded-2xl border bg-background p-6 md:p-8">
+          <div className="rounded-xl border bg-background p-6 md:p-8">
             <h2 className="text-xl font-bold text-brand-navy">{dict.sections.partnerForm.title}</h2>
             <div className="mt-6">
               <PartnerForm

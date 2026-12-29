@@ -35,7 +35,7 @@ export function RoiCalculator({ locale, dict }: { locale: Locale; dict: Dictiona
   const num = (setter: (n: number) => void) => (e: React.ChangeEvent<HTMLInputElement>) => setter(Number(e.target.value) || 0);
 
   return (
-    <div className="grid gap-8 rounded-3xl border bg-card p-6 shadow-sm md:p-8 lg:grid-cols-[1.2fr_1fr]">
+    <div className="grid gap-8 rounded-xl border bg-card p-6 shadow-sm md:p-8 lg:grid-cols-[1.2fr_1fr]">
       <div>
         <h3 className="text-xl font-bold text-brand-navy">{s.roiTitle}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{s.roiLead}</p>
@@ -69,7 +69,7 @@ export function RoiCalculator({ locale, dict }: { locale: Locale; dict: Dictiona
           </div>
         </div>
       </div>
-      <div className="flex flex-col justify-center gap-4 rounded-2xl bg-brand-navy p-6 text-white" aria-live="polite">
+      <div className="flex flex-col justify-center gap-4 rounded-xl bg-brand-navy p-6 text-white" aria-live="polite">
         <div>
           <p className="text-sm text-white/70">{s.roiHoursSaved}</p>
           <p className="text-4xl font-bold tabular-nums">{fmt.format(hoursSaved)}</p>

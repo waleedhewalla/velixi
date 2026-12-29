@@ -242,7 +242,7 @@ export function CalEmbed({
   // Fallback and details step both use Cal.com's own page.
   if (failed || confirmed) {
     return (
-      <div ref={ref} className="overflow-hidden rounded-2xl border bg-background">
+      <div ref={ref} className="overflow-hidden rounded-xl border bg-background">
         {confirmed ? (
           <div className="flex items-center justify-between gap-3 border-b px-4 py-3 text-sm">
             <span className="font-semibold text-brand-navy">{slot ? fmtLong(slot, tag, h12) : null}</span>
@@ -289,7 +289,7 @@ export function CalEmbed({
   const active = groups[Math.min(period, groups.length - 1)];
 
   return (
-    <div ref={ref} className="rounded-2xl border bg-card p-4 shadow-sm md:p-6" aria-busy={!ready || weekLoading}>
+    <div ref={ref} className="rounded-xl border bg-card p-4 shadow-sm md:p-6" aria-busy={!ready || weekLoading}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <CalendarClock className="h-5 w-5 text-brand-teal-dark" aria-hidden />

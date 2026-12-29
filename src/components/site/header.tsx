@@ -196,7 +196,7 @@ export function Header({ locale, dict, nav }: { locale: Locale; dict: Dictionary
                 {dict.nav.login}
               </Link>
             ) : null}
-            <Button asChild size="sm" className="px-5 text-xs uppercase tracking-[0.12em]">
+            <Button asChild size="sm" className="px-5">
               <TrackedLink
                 href={href(locale, "/demo")}
                 event={{

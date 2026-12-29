@@ -107,7 +107,7 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
 
       <section className="section">
         <div className="container grid gap-6 lg:grid-cols-3">
-          <div className="rounded-2xl border bg-background p-6">
+          <div className="rounded-xl border bg-background p-6">
             <h2 className="flex items-center gap-2 text-lg font-bold text-brand-navy">
               <AlertTriangle className="h-5 w-5 text-brand-red" aria-hidden />
               {t.pains[locale]}
@@ -120,7 +120,7 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border bg-background p-6">
+          <div className="rounded-xl border bg-background p-6">
             <h2 className="flex items-center gap-2 text-lg font-bold text-brand-navy">
               <Sparkles className={cn("h-5 w-5", c.text)} aria-hidden />
               {t.outcomes[locale]}
@@ -134,7 +134,7 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl bg-brand-navy p-6 text-white">
+          <div className="rounded-xl bg-brand-navy p-6 text-white">
             <h2 className="flex items-center gap-2 text-lg font-bold">
               <Gauge className="h-5 w-5 text-brand-teal-light" aria-hidden />
               {t.kpis[locale]}
@@ -155,7 +155,7 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
           <div className="container">
             <Link
               href={href(locale, `/tools/${tool.slug}`)}
-              className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-brand-teal-dark/30 bg-brand-teal/5 p-6 hover:shadow-md"
+              className="group flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-brand-teal-dark/30 bg-brand-teal/5 p-6 hover:shadow-md"
             >
               <span>
                 <span className="text-xs font-bold uppercase tracking-wide text-brand-teal-dark">{t.freeTool[locale]}</span>
@@ -188,7 +188,7 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
             <SectionHeading title={t.roadmap[locale]} lead={t.roadmapBody[locale]} />
             <div className="mt-10 flex flex-wrap justify-center gap-6">
               {d.roadmap.map((r) => (
-                <div key={r.title.en} className="w-full rounded-2xl border-2 border-dashed p-6 md:w-[26rem]">
+                <div key={r.title.en} className="w-full rounded-xl border-2 border-dashed p-6 md:w-[26rem]">
                   <p className="text-lg font-bold text-brand-navy">{r.title[locale]}</p>
                   <p className="mt-2 text-sm text-muted-foreground">{r.body[locale]}</p>
                   <ProposalCta
@@ -231,7 +231,7 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
                 <Link
                   key={cs.slug}
                   href={href(locale, `/case-studies/${cs.slug}`)}
-                  className="rounded-2xl border bg-background p-6 hover:shadow-md"
+                  className="rounded-xl border bg-background p-6 hover:shadow-md"
                 >
                   <p className="text-sm font-semibold text-brand-teal-dark">{locale === "ar" ? cs.clientAr : cs.client}</p>
                   <p className="mt-1 text-lg font-bold text-brand-navy">{cs.title[locale]}</p>
@@ -251,7 +251,7 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
                 <Link
                   key={p.slug}
                   href={href(locale, `/blog/${p.slug}`)}
-                  className="group rounded-2xl border p-6 hover:shadow-md"
+                  className="group rounded-xl border p-6 hover:shadow-md"
                 >
                   <p className="text-xs text-muted-foreground">
                     {p.category[locale]} · {formatDate(p.publishedAt, locale)}

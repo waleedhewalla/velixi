@@ -43,7 +43,7 @@ export function ProofStrip({ locale }: { locale: Locale }) {
             <h2 className="text-center text-2xl font-bold text-brand-navy">{t.voices[locale]}</h2>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {quotes.map((q) => (
-                <figure key={q.id} className="rounded-2xl border bg-surface-subtle p-6">
+                <figure key={q.id} className="rounded-xl border bg-surface-subtle p-6">
                   <blockquote className="text-lg font-medium text-brand-navy">“{q.quote[locale]}”</blockquote>
                   <figcaption className="mt-4 text-sm text-muted-foreground">
                     <span className="font-bold text-foreground">{q.name[locale]}</span> · {q.role[locale]}
@@ -51,7 +51,7 @@ export function ProofStrip({ locale }: { locale: Locale }) {
                 </figure>
               ))}
               {videos.map((v) => (
-                <figure key={v.id} className="overflow-hidden rounded-2xl border">
+                <figure key={v.id} className="overflow-hidden rounded-xl border">
                   <div className="aspect-video">
                     <iframe src={v.embedUrl} title={v.title[locale]} loading="lazy" allowFullScreen className="h-full w-full" />
                   </div>

@@ -88,7 +88,7 @@ export function DepartmentPicker({
         id="dept-panel"
         role="tabpanel"
         aria-labelledby={`dept-tab-${d.slug}`}
-        className="mt-8 grid gap-6 rounded-3xl border bg-surface-subtle p-6 md:p-8 lg:grid-cols-[1fr_1.6fr]"
+        className="mt-8 grid gap-6 rounded-xl border bg-surface-subtle p-6 md:p-8 lg:grid-cols-[1fr_1.6fr]"
       >
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{d.owner}</p>
@@ -124,7 +124,7 @@ export function DepartmentPicker({
                 <Link
                   href={o.href}
                   className={cn(
-                    "group block rounded-2xl border-s-4 bg-background p-4 shadow-sm hover:shadow-md",
+                    "group block rounded-xl border-s-4 bg-background p-4 shadow-sm hover:shadow-md",
                     accentClasses[d.accent].border,
                   )}
                 >

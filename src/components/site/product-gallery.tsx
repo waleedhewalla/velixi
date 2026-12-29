@@ -29,7 +29,7 @@ export function ProductGallery({
   const m = media[i];
   return (
     <figure>
-      <div className="overflow-hidden rounded-2xl border bg-surface-subtle shadow-xl ring-1 ring-black/5">
+      <div className="overflow-hidden rounded-xl border bg-surface-subtle shadow-xl ring-1 ring-black/5">
         {/* Browser chrome makes it read as a real app, not an illustration. */}
         <div className="flex items-center gap-1.5 border-b bg-background px-3 py-2" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />

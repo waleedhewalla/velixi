@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Readex_Pro } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Inter, Space_Grotesk } from "next/font/google";
 import { dir, htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
 import { metadataBase } from "@/lib/seo";
 import { Analytics } from "@/components/analytics/analytics";
@@ -12,8 +12,13 @@ import { ExperimentHead } from "@/components/experiments/experiment-head";
 import { MotionProvider } from "@/components/site/motion-provider";
 import "../globals.css";
 
-// One family for both scripts: Readex Pro has Latin and Arabic glyphs (variable weight).
-const readex = Readex_Pro({ subsets: ["latin", "arabic"], display: "swap", variable: "--font-readex" });
+// VELIXI type system: Space Grotesk for display (Latin), Inter for text, IBM Plex Sans
+// Arabic for Arabic script (it follows in each stack, so Arabic glyphs fall to it),
+// and IBM Plex Mono for data labels – the "planning console" voice.
+const display = Space_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-display" });
+const text = Inter({ subsets: ["latin"], display: "swap", variable: "--font-text" });
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-arabic" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-mono" });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -58,7 +63,7 @@ export default function LocaleLayout({ children, params }: { children: React.Rea
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
   return (
-    <html lang={htmlLang[locale]} dir={dir(locale)} className={readex.variable} suppressHydrationWarning>
+    <html lang={htmlLang[locale]} dir={dir(locale)} className={`${display.variable} ${text.variable} ${arabic.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <ExperimentHead />
       </head>

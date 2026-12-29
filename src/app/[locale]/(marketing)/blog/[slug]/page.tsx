@@ -61,7 +61,7 @@ function RenderBlock({ block, locale }: { block: Block; locale: Locale }) {
       const t = tools.find((x) => x.slug === block.tool);
       if (!t) return null;
       return (
-        <aside className="not-prose my-10 rounded-2xl border-2 border-brand-teal-dark/30 bg-brand-teal/5 p-6">
+        <aside className="not-prose my-10 rounded-xl border-2 border-brand-teal-dark/30 bg-brand-teal/5 p-6">
           <p className="text-xs font-bold uppercase tracking-wide text-brand-teal-dark">
             {locale === "ar" ? "أداة مجانية" : "Free tool"}
           </p>
@@ -81,7 +81,7 @@ function RenderBlock({ block, locale }: { block: Block; locale: Locale }) {
       const o = getOffering(block.offering);
       if (!o) return null;
       return (
-        <aside className="not-prose my-10 rounded-2xl bg-brand-navy p-7 text-white">
+        <aside className="not-prose my-10 rounded-xl bg-brand-navy p-7 text-white">
           <p className="text-sm font-semibold text-brand-teal-light">
             {o.brand ? <span className="ltr-run">{o.brand}</span> : o.title[locale]}
           </p>

@@ -55,7 +55,7 @@ export default function CaseStudiesPage({ params }: { params: { locale: Locale }
             <Link
               key={cs.slug}
               href={href(locale, `/case-studies/${cs.slug}`)}
-              className="group grid gap-8 rounded-3xl border p-8 transition-shadow hover:shadow-lg md:grid-cols-[1.4fr_1fr] md:p-10"
+              className="group grid gap-8 rounded-xl border p-8 transition-shadow hover:shadow-lg md:grid-cols-[1.4fr_1fr] md:p-10"
             >
               <div>
                 <p className="text-sm font-semibold text-brand-teal-dark">
@@ -81,7 +81,7 @@ export default function CaseStudiesPage({ params }: { params: { locale: Locale }
               </div>
               <dl className="grid grid-cols-2 gap-4 self-center">
                 {visibleMetrics(cs.metrics).map((m) => (
-                  <div key={m.id} className="flex flex-col-reverse rounded-2xl bg-surface-subtle p-5 text-center">
+                  <div key={m.id} className="flex flex-col-reverse rounded-xl bg-surface-subtle p-5 text-center">
                     <dt className="mt-1 text-xs text-muted-foreground">{m.label[locale]}</dt>
                     <dd className="text-3xl font-bold text-brand-navy">
                       <span className="ltr-run">{m.value}</span>

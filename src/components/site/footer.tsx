@@ -65,14 +65,14 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           >
             {site.email}
           </a>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange">
+          <p className="mt-6 font-mono text-xs font-medium uppercase tracking-[0.14em] text-signal">
             {locale === "ar" ? "تابعنا" : "Follow us"}
           </p>
           <SocialLinks locale={locale} className="mt-3" />
         </div>
         {columns.map((col) => (
           <div key={col.title}>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange">{col.title}</h2>
+            <h2 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-signal">{col.title}</h2>
             <ul className="mt-4 space-y-3">
               {col.links.map((l) => (
                 <li key={l.href}>

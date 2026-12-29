@@ -40,6 +40,8 @@ const config: Config = {
         },
         // Text on bright orange fills (buttons, badges, step numbers).
         ink: "#0A1220",
+        // Signal blue: data, labels and the "machine" side of the brand (orange = action).
+        signal: "#7FB2FF",
         // shadcn/ui semantic tokens
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -101,8 +103,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-readex)", "system-ui", "sans-serif"],
-        arabic: ["var(--font-readex)", "system-ui", "sans-serif"],
+        sans: ["var(--font-text)", "var(--font-arabic)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-arabic)", "system-ui", "sans-serif"],
+        arabic: ["var(--font-arabic)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "var(--font-arabic)", "ui-monospace", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",

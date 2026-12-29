@@ -56,7 +56,7 @@ export function PackagesSection({ offering: o, locale, dict }: { offering: Offer
             <article
               key={p.id}
               className={cn(
-                "relative flex flex-col rounded-2xl border bg-card p-7 shadow-sm",
+                "relative flex flex-col rounded-xl border bg-card p-7 shadow-sm",
                 p.recommended && "border-2 border-brand-orange shadow-md",
               )}
             >
@@ -114,7 +114,7 @@ export function CommitmentBlock({
   return (
     <section className={cn("section", tone === "subtle" && "bg-surface-subtle")} id="commitment">
       <div className="container">
-        <div className="rounded-3xl border-2 border-brand-teal/40 bg-background p-8 md:p-10">
+        <div className="rounded-xl border-2 border-brand-teal/40 bg-background p-8 md:p-10">
           <div className="flex flex-wrap items-start justify-between gap-6">
             <div className="max-w-2xl">
               <p className="flex items-center gap-2 text-sm font-semibold text-brand-teal-dark">
@@ -134,7 +134,7 @@ export function CommitmentBlock({
           </div>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {commitment.steps.map((st, i) => (
-              <li key={st.title.en} className="rounded-2xl bg-surface-subtle p-5">
+              <li key={st.title.en} className="rounded-xl bg-surface-subtle p-5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-teal-dark text-sm font-bold text-ink">
                   {i + 1}
                 </span>
@@ -170,7 +170,7 @@ export function ModelChoiceBlock({ locale, dict }: { locale: Locale; dict: Dicti
       <div className="container">
         <SectionHeading title={s.modelsTitle} lead={s.modelsLead} />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border bg-background p-6">
+          <div className="rounded-xl border bg-background p-6">
             <h3 className="font-bold text-brand-navy">{s.arabicModels}</h3>
             <ul className="mt-4 divide-y">
               {arabicModels.map((m) => (
@@ -188,7 +188,7 @@ export function ModelChoiceBlock({ locale, dict }: { locale: Locale; dict: Dicti
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border bg-background p-6">
+          <div className="rounded-xl border bg-background p-6">
             <h3 className="font-bold text-brand-navy">{s.hosting}</h3>
             <ul className="mt-4 divide-y">
               {hostingOptions.map((h) => (
@@ -225,7 +225,7 @@ export function FundingBlock({ ids, locale, dict }: { ids: string[]; locale: Loc
         <SectionHeading title={s.fundingTitle} lead={s.fundingLead} />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {routes.map((r) => (
-            <div key={r.id} className="flex flex-col rounded-2xl border bg-card p-6">
+            <div key={r.id} className="flex flex-col rounded-xl border bg-card p-6">
               <h3 className="font-bold text-brand-navy">{r.name[locale]}</h3>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{r.body[locale]}</p>
               <a
@@ -257,7 +257,7 @@ export function ComplianceBand({ locale, dict }: { locale: Locale; dict: Diction
             <Link
               key={c.id}
               href={href(locale, c.href)}
-              className="group flex flex-col rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10"
+              className="group flex flex-col rounded-xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10"
             >
               <span className="w-fit rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold text-ink">
                 {c.when[locale]}
@@ -306,7 +306,7 @@ export function ComparisonSection({ locale, dict }: { locale: Locale; dict: Dict
     <section className="section bg-surface-subtle" id="comparison">
       <div className="container">
         <SectionHeading title={s.comparisonTitle} lead={s.comparisonLead} />
-        <div className="mx-auto mt-10 max-w-4xl overflow-x-auto rounded-2xl border bg-background">
+        <div className="mx-auto mt-10 max-w-4xl overflow-x-auto rounded-xl border bg-background">
           <table className="w-full text-sm md:text-base">
             <thead className="bg-brand-navy text-white">
               <tr>

@@ -53,8 +53,8 @@ export function DemoBooking({
       <div
         className={
           proposal
-            ? "rounded-2xl border border-t-4 border-t-brand-orange bg-card p-6 md:p-8"
-            : "rounded-2xl border bg-card p-6 md:p-8"
+            ? "rounded-xl border border-t-4 border-t-brand-orange bg-card p-6 md:p-8"
+            : "rounded-xl border bg-card p-6 md:p-8"
         }
       >
         <h2 className="flex items-center gap-2 text-xl font-bold text-brand-navy">

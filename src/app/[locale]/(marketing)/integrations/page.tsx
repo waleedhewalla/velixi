@@ -61,7 +61,7 @@ export default function IntegrationsPage({ params }: { params: { locale: Locale 
       <section className="section">
         <div className="container grid gap-6 lg:grid-cols-2">
           {integrationGroups.map((g) => (
-            <div key={g.id} id={g.id} className="rounded-2xl border bg-card p-6">
+            <div key={g.id} id={g.id} className="rounded-xl border bg-card p-6">
               <h2 className="text-xl font-bold text-brand-navy">{g.title[locale]}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{g.summary[locale]}</p>
               <ul className="mt-4 divide-y">

@@ -9,5 +9,5 @@ import dynamic from "next/dynamic";
  */
 export const RoiCalculatorLazy = dynamic(() => import("./roi-calculator").then((m) => m.RoiCalculator), {
   ssr: false,
-  loading: () => <div className="min-h-[420px] rounded-3xl border bg-card" aria-hidden />,
+  loading: () => <div className="min-h-[420px] rounded-xl border bg-card" aria-hidden />,
 });

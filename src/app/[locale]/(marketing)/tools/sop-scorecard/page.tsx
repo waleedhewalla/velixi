@@ -75,7 +75,7 @@ export default function SopScorecardPage({ params }: { params: { locale: Locale 
             <h2 className="text-2xl font-bold text-brand-navy">{reviewCopy.title[locale]}</h2>
             <p className="mt-3 text-muted-foreground">{reviewCopy.body[locale]}</p>
           </div>
-          <div className="rounded-2xl border bg-card p-6">
+          <div className="rounded-xl border bg-card p-6">
             <DemoForm
               locale={locale}
               dict={dict}
