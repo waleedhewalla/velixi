@@ -24,6 +24,7 @@ import { ComplianceBand } from "@/components/site/catalog-blocks";
 import { Icon } from "@/components/site/icons";
 import { CountUp } from "@/components/site/count-up";
 import { asset } from "@/lib/utils";
+import { art, artSmall, categoryArt, type Art } from "@/content/art";
 import { ProductGallery } from "@/components/site/product-gallery";
 import { RoiCalculatorLazy } from "@/components/site/roi-calculator-lazy";
 import { ProofStrip } from "@/components/site/proof-strip";
@@ -145,21 +146,23 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
         </div>
       </section>
 
-      {/* 2 · THE PROBLEM WE SOLVE – product screen beside the story. */}
+      {/* 2 · THE PROBLEM WE SOLVE – 3D artwork (spreadsheet chaos → live schedule) beside the story. */}
       <section className="section">
         <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {ipe?.media?.[1] ? (
-            <div className="glow-frame overflow-hidden">
-              <Image
-                src={asset(ipe.media[1].src)}
-                alt={ipe.media[1].alt[locale]}
-                width={ipe.media[1].width}
-                height={ipe.media[1].height}
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-          ) : null}
+          <div className="section-art">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset(art.problem.src)}
+              srcSet={`${asset(artSmall(art.problem.src))} 768w, ${asset(art.problem.src)} 1536w`}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              width={1536}
+              height={1024}
+              alt={art.problem.alt[locale]}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+          </div>
           <div>
             <h2 className="h-section text-brand-navy">{home.problemSolve.title[locale]}</h2>
             <span className="title-rule" aria-hidden />
@@ -264,20 +267,12 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
         <div className="container">
           <SectionHeading title={home.cases.title[locale]} lead={home.cases.lead[locale]} />
           <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            {starTrans && ipe?.media?.[0] ? (
+            {starTrans ? (
               <Link
                 href={href(locale, `/case-studies/${starTrans.slug}`)}
                 className="card-dark lift group flex flex-col overflow-hidden rounded-2xl"
               >
-                <span className="relative block aspect-[16/10] overflow-hidden border-b border-white/[0.06]">
-                  <Image
-                    src={asset(ipe.media[0].src)}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 400px, 100vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </span>
+                <CardArt a={art.transformerPlant} />
                 <span className="flex flex-1 flex-col p-6">
                   <span className="eyebrow self-start">{home.cases.tag[locale]}</span>
                   <span className="mt-4 text-lg font-bold leading-snug text-brand-navy">{starTrans.title[locale]}</span>
@@ -291,15 +286,22 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
                 href={href(locale, `/blog/${p.slug}`)}
                 className="card-dark lift group flex flex-col overflow-hidden rounded-2xl"
               >
-                {/* Cover: ember glow on the grid pattern, so article cards sit level with the case card. */}
-                <span className="hero-bg relative block aspect-[16/10] overflow-hidden border-b border-white/[0.06]" aria-hidden>
-                  <span className="grid-pattern absolute inset-0" />
-                  <span className="absolute inset-0 grid place-items-center">
-                    <span className="grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-white/[0.04] text-brand-orange transition-transform duration-500 group-hover:scale-110">
-                      <FileText className="h-7 w-7" />
+                {/* Cover: the category's 3D artwork, else a glow on the grid pattern. */}
+                {categoryArt[p.category.en] ? (
+                  <CardArt a={categoryArt[p.category.en]} />
+                ) : (
+                  <span
+                    className="hero-bg relative block aspect-[16/10] overflow-hidden border-b border-white/[0.06]"
+                    aria-hidden
+                  >
+                    <span className="grid-pattern absolute inset-0" />
+                    <span className="absolute inset-0 grid place-items-center">
+                      <span className="grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-white/[0.04] text-brand-orange transition-transform duration-500 group-hover:scale-110">
+                        <FileText className="h-7 w-7" />
+                      </span>
                     </span>
                   </span>
-                </span>
+                )}
                 <span className="flex flex-1 flex-col p-6">
                   <span className="eyebrow self-start">{p.category[locale]}</span>
                   <span className="mt-4 text-lg font-bold leading-snug text-brand-navy">{p.title[locale]}</span>
@@ -403,5 +405,23 @@ function ProofGroup({
         ))}
       </dl>
     </div>
+  );
+}
+
+/** Card cover with 3D artwork: decorative (the card title says what it is), zooms on hover. */
+function CardArt({ a }: { a: Art }) {
+  return (
+    <span className="relative block aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-[#0A1220]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={asset(artSmall(a.src))}
+        width={768}
+        height={512}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+      />
+    </span>
   );
 }
