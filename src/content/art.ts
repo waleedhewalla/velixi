@@ -18,6 +18,14 @@ export const art = {
       ar: "رسم ثلاثي الأبعاد لمحول كهربائي قيد التصنيع، وماكينات متصلة بنواة تخطيط بالذكاء الاصطناعي",
     },
   },
+  /** Cropped to 1536×800 (768×400 copy). */
+  consultBuildIntegrate: {
+    src: "/images/art/consult-build-integrate.webp",
+    alt: {
+      en: "3D illustration of three linked platforms: assessing a plant, building an AI module, and connecting it to the plant's systems",
+      ar: "رسم ثلاثي الأبعاد لثلاث منصات متصلة: تقييم المصنع، ثم بناء وحدة ذكاء اصطناعي، ثم ربطها بأنظمة المصنع",
+    },
+  },
   quality: {
     src: "/images/art/vision-quality.webp",
     alt: {

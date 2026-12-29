@@ -334,7 +334,22 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
             title={home.services.title[locale]}
             lead={home.services.lead[locale]}
           />
-          <div className="mt-14">
+          {/* 3D artwork: the three steps as linked platforms, above their cards. */}
+          <div className="section-art mx-auto mt-8 max-w-5xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset(art.consultBuildIntegrate.src)}
+              srcSet={`${asset(artSmall(art.consultBuildIntegrate.src))} 768w, ${asset(art.consultBuildIntegrate.src)} 1536w`}
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              width={1536}
+              height={800}
+              alt={art.consultBuildIntegrate.alt[locale]}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+          </div>
+          <div className="mt-8">
             <ServiceModelGrid locale={locale} dict={dict} />
           </div>
         </div>
