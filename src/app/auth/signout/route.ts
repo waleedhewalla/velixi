@@ -14,6 +14,6 @@ export async function POST(request: NextRequest) {
   }
   // scope: 'local' revokes this session's refresh token server-side.
   await supabase.auth.signOut({ scope: "local" });
-  const locale = request.nextUrl.searchParams.get("locale") === "en" ? "en" : "ar";
+  const locale = request.nextUrl.searchParams.get("locale") === "ar" ? "ar" : "en";
   return NextResponse.redirect(new URL(`/${locale}/login`, request.nextUrl.origin), { status: 303 });
 }

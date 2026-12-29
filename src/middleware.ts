@@ -6,9 +6,9 @@ function preferredLocale(request: NextRequest): Locale {
   const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
   if (isLocale(cookie)) return cookie;
   const accept = request.headers.get("accept-language") ?? "";
-  // Arabic-first: only fall back to English when the browser clearly prefers it.
+  // English-first: only serve Arabic when the browser clearly prefers it.
   const first = accept.split(",")[0]?.trim().toLowerCase() ?? "";
-  if (first.startsWith("en")) return "en";
+  if (first.startsWith("ar")) return "ar";
   return defaultLocale;
 }
 

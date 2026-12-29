@@ -38,11 +38,11 @@ PREVIEW_EXPORT=1 PREVIEW_BASE_PATH="$BASE" NEXT_PUBLIC_PREVIEW=1 \
 
 # Root → Arabic home (no middleware on a static host).
 cat > out/index.html <<HTML
-<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=${BASE}/ar/"><link rel="canonical" href="${BASE}/ar/">
-<title>VELIXI</title></head><body><a href="${BASE}/ar/">VELIXI</a></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${BASE}/en/"><link rel="canonical" href="${BASE}/en/">
+<title>VELIXI</title></head><body><a href="${BASE}/en/">VELIXI</a></body></html>
 HTML
-cp out/ar/page-not-found.html out/404.html 2>/dev/null || cp out/ar/page-not-found/index.html out/404.html
+cp out/en/page-not-found.html out/404.html 2>/dev/null || cp out/en/page-not-found/index.html out/404.html
 touch out/.nojekyll   # serve the _next/ folder as-is
 
 rm -rf "$ROOT/docs"

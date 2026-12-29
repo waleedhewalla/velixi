@@ -54,7 +54,7 @@ export const demoRequestSchema = z.object({
     .max(80)
     .regex(/^[a-z0-9-]*$/)
     .optional(),
-  language: z.enum(["ar", "en"]).default("ar"),
+  language: z.enum(["ar", "en"]).default("en"),
   /** "review" = 30-min plant review; "proposal" = custom solution proposal request. */
   requestType: z.enum(["review", "proposal"]).default("review"),
   /** Proposal requests: what the visitor wants to achieve (plain text). */
@@ -91,6 +91,6 @@ export const partnerApplicationSchema = z.object({
   track: z.enum(partnerTracksIds),
   country: z.enum(["eg", "sa", "ae", "other"]).default("eg"),
   message: z.string().trim().max(2000).optional(),
-  language: z.enum(["ar", "en"]).default("ar"),
+  language: z.enum(["ar", "en"]).default("en"),
   website: z.string().max(0).optional().or(z.literal("")),
 });

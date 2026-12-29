@@ -1,8 +1,9 @@
 export const locales = ["ar", "en"] as const;
 export type Locale = (typeof locales)[number];
 
-// Arabic-first: Arabic is the default for new visitors without a preference.
-export const defaultLocale: Locale = "ar";
+// English-first for now: English is the default for new visitors without a preference.
+// Arabic stays fully available via the language switch (and for Arabic browsers).
+export const defaultLocale: Locale = "en";
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 
 export function isLocale(value: string | undefined | null): value is Locale {

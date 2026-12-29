@@ -9,7 +9,7 @@ import { getPortalContext } from "@/lib/auth";
 export type PortalActionState = { ok?: boolean; error?: string; qr?: string; factorId?: string; secret?: string } | null;
 
 export async function updateLanguage(_: PortalActionState, form: FormData): Promise<PortalActionState> {
-  const lang = form.get("language") === "en" ? "en" : "ar";
+  const lang = form.get("language") === "ar" ? "ar" : "en";
   const ctx = await getPortalContext();
   if (!ctx) return { error: "unauthorized" };
   const { error } = await createClient().from("users").update({ language_pref: lang }).eq("id", ctx.user.id);

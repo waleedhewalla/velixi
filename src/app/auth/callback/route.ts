@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type") as EmailOtpType | null;
-  const locale = next.startsWith("/en") ? "en" : "ar";
+  const locale = next.startsWith("/ar") ? "ar" : "en";
   const supabase = createClient();
 
   let ok = false;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { locales, ogLocale, type Locale } from "@/i18n/config";
+import { defaultLocale, locales, ogLocale, type Locale } from "@/i18n/config";
 import { absoluteUrl, siteUrl } from "@/lib/utils";
 import { site } from "@/lib/site";
 
@@ -13,7 +13,7 @@ export function href(locale: Locale, path = "/") {
 export function languageAlternates(path: string) {
   const languages: Record<string, string> = {};
   for (const l of locales) languages[l === "ar" ? "ar-EG" : "en"] = absoluteUrl(href(l, path));
-  languages["x-default"] = absoluteUrl(href("ar", path));
+  languages["x-default"] = absoluteUrl(href(defaultLocale, path));
   return languages;
 }
 

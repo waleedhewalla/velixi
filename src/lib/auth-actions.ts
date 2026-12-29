@@ -18,7 +18,7 @@ const FIFTEEN_MIN = 15 * 60 * 1000;
 const HOUR = 60 * 60 * 1000;
 
 function localeFrom(form: FormData): "ar" | "en" {
-  return form.get("locale") === "en" ? "en" : "ar";
+  return form.get("locale") === "ar" ? "ar" : "en";
 }
 
 /** Spec §5.4: 5 failed logins → 15-minute lockout, per IP and per account. */

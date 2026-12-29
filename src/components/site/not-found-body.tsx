@@ -23,7 +23,7 @@ const copy = {
 
 /** 404 content. `standalone` adds the logo when no site header surrounds it. */
 export function NotFoundBody({ standalone = false }: { standalone?: boolean }) {
-  const locale = usePathname()?.startsWith("/en") ? "en" : "ar";
+  const locale = usePathname()?.startsWith("/ar") ? "ar" : "en";
   const c = copy[locale];
   return (
     <div className="relative isolate flex min-h-[70vh] items-center overflow-hidden py-24">

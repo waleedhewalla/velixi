@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Inter, Space_Grotesk } from "next/font/google";
-import { dir, htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
+import { defaultLocale, dir, htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
 import { metadataBase } from "@/lib/seo";
 import { Analytics } from "@/components/analytics/analytics";
 import { ConsentBanner } from "@/components/analytics/consent-banner";
@@ -40,7 +40,7 @@ const verification = {
 };
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
-  const locale = (isLocale(params.locale) ? params.locale : "ar") as Locale;
+  const locale = (isLocale(params.locale) ? params.locale : defaultLocale) as Locale;
   return {
     metadataBase,
     title: { default: "VELIXI", template: "%s | VELIXI" },
