@@ -195,7 +195,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
             <ol className="mt-12 grid gap-6 md:grid-cols-3">
               {o.steps.map((s, i) => (
                 <li key={i} className="rounded-2xl border p-7">
-                  <span className={cn("flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold text-white", c.bg)}>{i + 1}</span>
+                  <span className={cn("flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold", c.bg, c.onBg)}>{i + 1}</span>
                   <h3 className="mt-4 text-xl font-bold text-brand-navy">{s.title[locale]}</h3>
                   <p className="mt-2 text-muted-foreground">{s.body[locale]}</p>
                 </li>

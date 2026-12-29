@@ -31,13 +31,15 @@ const config: Config = {
           amber: "#E67E22",
           "amber-dark": "#9A4A0B",
         },
-        // Dark, warm "night" surfaces (makkook-inspired theme).
+        // Dark "black-blue" surfaces.
         surface: {
-          base: "#151212",
-          subtle: "#1A1616",
-          muted: "#2A2524",
-          dark: "#0F0C0C",
+          base: "#0A1220",
+          subtle: "#0D1726",
+          muted: "#1A2740",
+          dark: "#070D18",
         },
+        // Text on bright orange fills (buttons, badges, step numbers).
+        ink: "#0A1220",
         // shadcn/ui semantic tokens
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -52,50 +54,50 @@ const config: Config = {
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
       },
       /*
-       * Dark theme: the brand tokens keep their names, but each utility gets the
-       * value that reads correctly on the dark surfaces. "navy" text becomes the
+       * Dark black-blue theme: the brand tokens keep their names, but each utility
+       * gets the value that reads correctly on the dark surfaces. "navy" text becomes the
        * heading colour, "navy" backgrounds become raised dark panels, and the
        * teal/orange text accents become the bright orange used for links and
-       * labels. Every pair here is ≥ 4.5:1 on the page and card backgrounds.
+       * labels; orange fills carry ink (navy) text. Every pair here is ≥ 4.5:1 on the page and card backgrounds.
        */
       textColor: {
         brand: {
-          navy: "#F5F1ED",
+          navy: "#F3F6FA",
           "navy-dark": "#FFFFFF",
           "navy-deep": "#FFFFFF",
-          teal: "#FF7A33",
-          "teal-dark": "#FF8A4C",
-          "teal-light": "#FFB07F",
-          orange: "#FF7A33",
-          "orange-dark": "#FF8A4C",
-          "orange-deep": "#FF8A4C",
-          "orange-light": "#FFA36B",
-          red: "#FF7A6B",
+          teal: "#FF9A40",
+          "teal-dark": "#FFA053",
+          "teal-light": "#FFB46E",
+          orange: "#FF9A40",
+          "orange-dark": "#FFA053",
+          "orange-deep": "#FFA053",
+          "orange-light": "#FFB46E",
+          red: "#FF8A7A",
           green: "#6FD69A",
           purple: "#B9B3FF",
-          amber: "#FFB561",
-          "amber-dark": "#FFB561",
+          amber: "#FFC266",
+          "amber-dark": "#FFC266",
         },
       },
       backgroundColor: {
         brand: {
-          navy: "#221D1C",
-          "navy-dark": "#2B2524",
-          "navy-deep": "#110E0E",
-          teal: "#E35D17",
-          "teal-dark": "#CC4600",
-          orange: "#E35D17",
-          "orange-dark": "#CC4600",
-          "orange-deep": "#B03C00",
+          navy: "#16233A",
+          "navy-dark": "#1C2B45",
+          "navy-deep": "#070D18",
+          teal: "#F7923A",
+          "teal-dark": "#F7923A",
+          orange: "#F7923A",
+          "orange-dark": "#F7923A",
+          "orange-deep": "#FFA053",
         },
       },
       borderColor: {
         brand: {
           navy: "rgb(255 255 255 / 0.22)",
-          teal: "#F26B1D",
-          "teal-dark": "#F26B1D",
-          orange: "#F26B1D",
-          "orange-dark": "#F26B1D",
+          teal: "#F7923A",
+          "teal-dark": "#F7923A",
+          orange: "#F7923A",
+          "orange-dark": "#F7923A",
         },
       },
       fontFamily: {

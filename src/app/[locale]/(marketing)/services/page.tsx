@@ -105,7 +105,7 @@ export default function ServicesPage({ params }: { params: { locale: Locale } })
               <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {m.steps.map((s, i) => (
                   <li key={s.title.en} className="rounded-2xl border bg-background p-5">
-                    <span className={cn("flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white", c.bg)}>{i + 1}</span>
+                    <span className={cn("flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold", c.bg, c.onBg)}>{i + 1}</span>
                     <p className="mt-3 font-bold text-brand-navy">{s.title[locale]}</p>
                     <p className="mt-1 text-sm text-muted-foreground">{s.body[locale]}</p>
                   </li>

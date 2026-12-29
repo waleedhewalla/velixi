@@ -9,11 +9,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "btn-shine bg-brand-orange-dark text-white shadow-[0_10px_30px_-10px_rgb(242_107_29_/_0.6)] hover:bg-brand-orange-deep",
+        primary: "btn-shine bg-brand-orange-dark text-ink shadow-[0_10px_30px_-10px_rgb(247_146_58_/_0.6)] hover:bg-brand-orange-deep",
         secondary: "border border-white/25 bg-white/[0.03] text-brand-navy hover:border-white/50 hover:bg-white/[0.08]",
         inverse: "border border-white/30 bg-white/[0.04] text-white hover:border-white/60 hover:bg-white/10",
         navy: "border border-white/10 bg-brand-navy text-white hover:bg-brand-navy-dark",
-        teal: "bg-brand-teal-dark text-white hover:bg-brand-teal",
+        teal: "bg-brand-teal-dark text-ink hover:bg-brand-orange-deep",
         ghost: "text-brand-teal-dark font-medium underline-offset-4 hover:underline px-0",
         portal: "bg-brand-purple text-white rounded-md font-medium hover:bg-brand-purple/90",
         destructive: "bg-brand-red text-white rounded-md font-medium hover:bg-brand-red/90",

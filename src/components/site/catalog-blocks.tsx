@@ -61,7 +61,7 @@ export function PackagesSection({ offering: o, locale, dict }: { offering: Offer
               )}
             >
               {p.recommended ? (
-                <span className="absolute -top-3 start-6 rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold text-white">{s.recommended}</span>
+                <span className="absolute -top-3 start-6 rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold text-ink">{s.recommended}</span>
               ) : null}
               <h3 className="text-xl font-bold text-brand-navy">{p.name[locale]}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.scope[locale]}</p>
@@ -126,7 +126,7 @@ export function CommitmentBlock({ locale, dict, tone = "light" }: { locale: Loca
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {commitment.steps.map((st, i) => (
               <li key={st.title.en} className="rounded-2xl bg-surface-subtle p-5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-teal-dark text-sm font-bold text-white">{i + 1}</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-teal-dark text-sm font-bold text-ink">{i + 1}</span>
                 <p className="mt-3 font-bold text-brand-navy">{st.title[locale]}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{st.body[locale]}</p>
               </li>
@@ -236,7 +236,7 @@ export function ComplianceBand({ locale, dict }: { locale: Locale; dict: Diction
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {complianceItems.map((c) => (
             <Link key={c.id} href={href(locale, c.href)} className="group flex flex-col rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 hover:bg-white/10">
-              <span className="w-fit rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold text-white">{c.when[locale]}</span>
+              <span className="w-fit rounded-full bg-brand-orange-dark px-3 py-1 text-xs font-bold text-ink">{c.when[locale]}</span>
               <h3 className="mt-4 text-lg font-bold">{c.title[locale]}</h3>
               <p className="mt-2 flex-1 text-sm text-white/75">{c.body[locale]}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-light group-hover:underline">

@@ -391,7 +391,7 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
                   aria-pressed={slot === iso}
                   onClick={() => setSlot(iso)}
                   className={`rounded-lg border px-1 py-1.5 text-sm font-semibold tabular-nums transition-colors ${
-                    slot === iso ? "border-brand-teal-dark bg-brand-teal-dark text-white shadow-sm" : "bg-background text-brand-navy hover:border-brand-teal hover:bg-brand-teal/5"
+                    slot === iso ? "border-brand-teal-dark bg-brand-teal-dark text-ink shadow-sm" : "bg-background text-brand-navy hover:border-brand-teal hover:bg-brand-teal/5"
                   }`}
                 >
                   {fmtTime(iso, tag, h12)}

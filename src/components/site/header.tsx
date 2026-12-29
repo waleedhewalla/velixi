@@ -175,7 +175,7 @@ export function Header({ locale, dict, nav }: { locale: Locale; dict: Dictionary
                 className={cn(
                   "relative rounded-md px-2 py-2 text-sm font-medium text-foreground/75 transition-colors hover:text-foreground xl:px-3",
                   isActive(l.href) &&
-                    "text-brand-orange after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#F26B1D]",
+                    "text-brand-orange after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#F7923A]",
                 )}
               >
                 {l.label}

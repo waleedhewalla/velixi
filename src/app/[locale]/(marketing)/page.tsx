@@ -77,7 +77,7 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
                   {(v === "a" ? home.h1 : home.h1B)[locale].map((line, i) => (
                     <span
                       key={line}
-                      className={`rise block ${i === 0 ? "hero-line-1 text-[#F5F1ED]" : `title-accent text-[0.62em] ${i === 1 ? "mt-3" : ""}`}`}
+                      className={`rise block ${i === 0 ? "hero-line-1 text-[#F3F6FA]" : `title-accent text-[0.62em] ${i === 1 ? "mt-3" : ""}`}`}
                       style={{ animationDelay: `${i * 120}ms` }}
                     >
                       {line}
