@@ -28,10 +28,10 @@ const copy = {
   principlesTitle: { en: "What we believe", ar: "ما نؤمن به" },
   principles: [
     {
-      t: { en: "Arabic-first, always", ar: "العربية أولاً، دائماً" },
+      t: { en: "Built for Arabic and English, equally", ar: "للعربية والإنجليزية بالقدر نفسه" },
       b: {
-        en: "We design and reason in Arabic first. English is a second language of the product, not the other way round.",
-        ar: "نصمم ونفكر بالعربية أولاً. الإنجليزية لغة ثانية للمنتج، وليس العكس.",
+        en: "Every screen, report and conversation works in both languages – designed for each, never a translated afterthought.",
+        ar: "كل شاشة وتقرير ومحادثة تعمل باللغتين – مصممة لكل لغة، لا ترجمة لاحقة.",
       },
     },
     {

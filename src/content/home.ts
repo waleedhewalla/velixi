@@ -36,9 +36,9 @@ export const home = {
     en: ["Deployed at Star Trans", "Arabic-native", "SAP-experienced team"],
     ar: ["مُطبّق في ستار ترانس", "عربي أصيل", "فريق بخبرة SAP"],
   } as L10n<string[]>,
-  // Three coloured headline lines (white / teal / orange), same visual as before.
+  // Headline: one full-width statement line, then two muted lines (sentence case).
   h1: {
-    en: ["AI-Powered Manufacturing Intelligence.", "Built on Your Data.", "Embedded in Your ERP and Factory Systems."],
+    en: ["AI-powered manufacturing intelligence.", "Built on your data.", "Embedded in your ERP and factory systems."],
     ar: ["تصنيع ذكي مدعوم بالذكاء الاصطناعي.", "مبني على بياناتك.", "مدمج في نظام ERP وأنظمة مصنعك."],
   } as L10n<string[]>,
   h2: {
@@ -47,7 +47,7 @@ export const home = {
   },
   /** Version B of the "hero" A/B test (content/experiments.ts). Same three-colour layout. */
   h1B: {
-    en: ["One plan for the whole plant.", "In Arabic.", "Live in 8 weeks."],
+    en: ["One plan for the whole plant.", "In Arabic and English.", "Live in 8 weeks."],
     ar: ["خطة واحدة للمصنع كله.", "بالعربية.", "تعمل خلال 8 أسابيع."],
   } as L10n<string[]>,
   /**
