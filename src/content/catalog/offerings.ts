@@ -6,9 +6,9 @@
  * integrations, deployment, caseStudy, demo) adds its own page section only
  * when present – so a thin new service and a mature product both render well.
  *
- * `brand` and `launch` are optional: the former products (IPE, CEO OS,
- * Nexus AI) keep their names as badges and remain launchable from the
- * portal, but the site is organised by what they solve, not what they're called.
+ * `brand` and `launch` are optional: the product (IPE) keeps its name as a
+ * badge and stays launchable from the portal, but the site is organised by
+ * what it solves, not what it's called.
  */
 import { ipeMetrics } from "../proof";
 import type { Offering } from "./types";
@@ -586,121 +586,6 @@ export const offerings: Offering[] = [
         ar: "مساعد عربي للمشرفين والمشغلين: اسأل عن الإنتاج والتوقف والجودة، واحصل على تقارير الورديات – على النموذج العربي والاستضافة التي تختارها.",
       },
       keywords: { en: ["Arabic AI copilot manufacturing", "shop floor copilot Arabic", "Karnak ALLaM Jais factory"], ar: ["مساعد ذكاء اصطناعي عربي للمصانع", "مساعد أرض المصنع", "نماذج عربية للمصانع"] },
-    },
-  },
-  {
-    slug: "executive-intelligence",
-    category: "ai-solutions",
-    kind: "product",
-    status: "available",
-    icon: "briefcase",
-    accent: "navy",
-    brand: "CEO OS",
-    launch: "ceo_os",
-    media: [
-      {
-        src: "/images/products/ceo-os-home.webp",
-        width: 1045,
-        height: 655,
-        alt: { en: "CEO OS home with active use cases, pending approvals, value tracked and portfolio health", ar: "الصفحة الرئيسية لـ CEO OS بحالات الاستخدام النشطة والموافقات المعلقة والقيمة المتابعة وصحة المحفظة" },
-        caption: { en: "CEO home", ar: "الصفحة الرئيسية للرئيس التنفيذي" },
-      },
-      {
-        src: "/images/products/ceo-os-brief.webp",
-        width: 1042,
-        height: 578,
-        alt: { en: "CEO OS weekly brief with do-now actions, portfolio picture and inbox", ar: "الملخص الأسبوعي في CEO OS بالإجراءات العاجلة وصورة المحفظة وصندوق الوارد" },
-        caption: { en: "Weekly brief", ar: "الملخص الأسبوعي" },
-      },
-    ],
-    title: { en: "Executive Intelligence Platform", ar: "منصة الذكاء التنفيذي" },
-    summary: {
-      en: "Pre-built Arabic executive cockpit: live KPIs and board packs in under 5 minutes.",
-      ar: "لوحة قيادة تنفيذية عربية جاهزة: مؤشرات لحظية وحزم مجلس إدارة في أقل من 5 دقائق.",
-    },
-    lead: {
-      en: "For manufacturing CEOs who refuse to run their company on Monday-morning PDF reports. One Arabic view across plant, finance and sales – with the board pack generated for you.",
-      ar: "لرؤساء شركات التصنيع الذين يرفضون إدارة شركاتهم بتقارير PDF صباح كل اثنين. رؤية عربية واحدة عبر المصنع والمالية والمبيعات – مع حزمة مجلس الإدارة جاهزة.",
-    },
-    serviceModels: ["build", "integrate"],
-    capabilities: ["executive-decision-intelligence", "production-forecasting"],
-    problems: {
-      en: ["Two days collecting data before every board meeting", "Departments report different numbers", "Performance seen a week late"],
-      ar: ["يومان لجمع البيانات قبل كل اجتماع مجلس", "الأقسام تقدم أرقاماً مختلفة", "الأداء يُرى متأخراً أسبوعاً"],
-    },
-    features: [
-      { icon: "layout", title: { en: "Strategic dashboard", ar: "اللوحة الاستراتيجية" }, body: { en: "Revenue, margin, cash and OTD against plan, by site, product and customer.", ar: "الإيرادات والهامش والسيولة والتسليم مقابل الخطة حسب الموقع والمنتج والعميل." } },
-      { icon: "brain", title: { en: "Decision intelligence", ar: "ذكاء القرار" }, body: { en: "Ask in Arabic; get a sourced answer with options and risks.", ar: "اسأل بالعربية واحصل على إجابة موثقة المصدر مع البدائل والمخاطر." } },
-      { icon: "file", title: { en: "Board reporting", ar: "تقارير مجلس الإدارة" }, body: { en: "Branded Arabic and English board packs in under 5 minutes.", ar: "حزم مجلس إدارة بالعربية والإنجليزية بهوية شركتك في أقل من 5 دقائق." } },
-    ],
-    metrics: [
-      { id: "board", value: "<5 min", label: { en: "Board report generation", ar: "لإعداد تقرير المجلس" } },
-      { id: "deploy", value: "4", label: { en: "Weeks to deploy", ar: "أسابيع للتشغيل" } },
-      { id: "support", value: "24h", label: { en: "Support response", ar: "للاستجابة للدعم" } },
-    ],
-    deployment: {
-      en: ["4-week deployment", "Executive training included", "24h support response", "Arabic & English"],
-      ar: ["تشغيل خلال 4 أسابيع", "تدريب تنفيذي مشمول", "استجابة للدعم خلال 24 ساعة", "بالعربية والإنجليزية"],
-    },
-    caseStudy: "star-trans",
-    pilotToProduction: true,
-    sovereignModels: true,
-    seo: {
-      title: { en: "Executive Intelligence & Board Reporting for Manufacturing CEOs", ar: "منصة الذكاء التنفيذي وتقارير مجلس الإدارة لرؤساء شركات التصنيع" },
-      description: {
-        en: "Real-time Arabic executive intelligence and board-ready reports in under 5 minutes. 4-week deployment, training included.",
-        ar: "ذكاء تنفيذي لحظي بالعربية وتقارير مجلس إدارة جاهزة في أقل من 5 دقائق. تشغيل خلال 4 أسابيع مع التدريب.",
-      },
-      keywords: { en: ["executive dashboard Arabic", "board reporting software", "CEO dashboard Egypt"], ar: ["لوحة تحكم تنفيذية بالعربية", "تقارير مجلس الإدارة", "لوحة معلومات الرئيس التنفيذي"] },
-    },
-  },
-  {
-    slug: "arabic-commercial-content",
-    category: "ai-solutions",
-    kind: "product",
-    status: "available",
-    icon: "pen",
-    accent: "teal",
-    brand: "Nexus AI",
-    launch: "nexus",
-    demo: "arabic-content-generator",
-    title: { en: "Arabic Commercial Content AI", ar: "ذكاء المحتوى التجاري العربي" },
-    summary: {
-      en: "Proposals, campaigns and LinkedIn content for industrial B2B – written in Arabic, not translated.",
-      ar: "عروض وحملات ومحتوى لينكدإن للشركات الصناعية – مكتوب بالعربية لا مترجم.",
-    },
-    lead: {
-      en: "Manufacturers sell to Arabic-speaking buyers with translated brochures. Generate professional Arabic proposals, emails and posts in seconds – Arabic conceived, not translated.",
-      ar: "المصانع تبيع لمشترين عرب بكتيبات مترجمة. اكتب عروضاً ورسائل ومنشورات عربية احترافية في ثوانٍ – عربية في أصلها، لا مترجمة.",
-    },
-    serviceModels: ["build"],
-    capabilities: [],
-    problems: {
-      en: ["Arabic campaigns take 2 weeks and 3 agencies", "EGP 50K per campaign with no measurable ROI", "Sales proposals copied from old English templates"],
-      ar: ["الحملات العربية تستغرق أسبوعين و3 وكالات", "50 ألف جنيه للحملة دون عائد قابل للقياس", "عروض مبيعات منسوخة من قوالب إنجليزية قديمة"],
-    },
-    features: [
-      { icon: "languages", title: { en: "Arabic-first models", ar: "نماذج عربية أولاً" }, body: { en: "Modern Standard, Egyptian and Gulf registers – you choose the voice.", ar: "الفصحى المعاصرة واللهجتان المصرية والخليجية – أنت تختار الصوت." } },
-      { icon: "file", title: { en: "Sales proposals", ar: "عروض المبيعات" }, body: { en: "Bilingual proposals from your product data and past wins.", ar: "عروض ثنائية اللغة من بيانات منتجاتك ونجاحاتك السابقة." } },
-      { icon: "target", title: { en: "Campaign optimisation", ar: "تحسين الحملات" }, body: { en: "Variant testing and engagement tracking per post.", ar: "اختبار البدائل وتتبع التفاعل لكل منشور." } },
-    ],
-    metrics: [
-      { id: "speed", value: "60s", label: { en: "Per campaign draft", ar: "لكل مسودة حملة" } },
-      { id: "cost", value: "−90%", label: { en: "Cost per content piece", ar: "تكلفة قطعة المحتوى" } },
-      { id: "trial", value: "30", label: { en: "Day free trial", ar: "يوم تجربة مجانية" } },
-    ],
-    deployment: {
-      en: ["Live in 1 day", "30-day free trial", "No credit card", "Arabic & English support"],
-      ar: ["يعمل خلال يوم واحد", "تجربة مجانية 30 يوماً", "بلا بطاقة ائتمان", "دعم بالعربية والإنجليزية"],
-    },
-    sovereignModels: true,
-    seo: {
-      title: { en: "Arabic Marketing & Proposal AI for Industrial B2B Companies", ar: "ذكاء اصطناعي للتسويق والعروض بالعربية للشركات الصناعية" },
-      description: {
-        en: "Generate professional Arabic proposals, campaigns and posts for industrial B2B in seconds. Arabic conceived, not translated. 30-day free trial.",
-        ar: "اكتب عروضاً وحملات ومنشورات عربية احترافية للشركات الصناعية في ثوانٍ. عربية في أصلها لا مترجمة. تجربة مجانية 30 يوماً.",
-      },
-      keywords: { en: ["Arabic content generator", "Arabic marketing AI", "B2B marketing Egypt"], ar: ["كتابة محتوى عربي بالذكاء الاصطناعي", "مولد محتوى عربي", "التسويق بين الشركات"] },
     },
   },
 

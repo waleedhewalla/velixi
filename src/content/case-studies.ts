@@ -37,15 +37,15 @@ const allCaseStudies: CaseStudy[] = [
     clientAr: "ستار ترانس",
     industry: { en: "Electrical Transformer Technology", ar: "تكنولوجيا المحولات الكهربائية" },
     location: { en: "Cairo, Egypt", ar: "القاهرة، مصر" },
-    offerings: ["ai-production-scheduling", "executive-intelligence", "arabic-commercial-content"],
-    capabilities: ["production-scheduling", "executive-decision-intelligence"],
+    offerings: ["ai-production-scheduling"],
+    capabilities: ["production-scheduling"],
     title: {
       en: "How Star Trans Eliminated Manual Planning in 8 Weeks",
       ar: "كيف تخلّصت ستار ترانس من التخطيط اليدوي خلال 8 أسابيع",
     },
     summary: {
-      en: "From a 3-day manual planning cycle in Excel to automated schedules, a live executive view and an Arabic content engine – three VELIXI solutions live in one company.",
-      ar: "من دورة تخطيط يدوية على Excel تستغرق 3 أيام إلى جداول تلقائية، ورؤية تنفيذية لحظية، ومحرك محتوى عربي – ثلاثة حلول من VELIXI تعمل في شركة واحدة.",
+      en: "From a 3-day manual planning cycle in Excel to automated production schedules with IPE – live in 8 weeks.",
+      ar: "من دورة تخطيط يدوية على Excel تستغرق 3 أيام إلى جداول إنتاج تلقائية مع IPE – خلال 8 أسابيع.",
     },
     publishedAt: "2026-09-20",
     updatedAt: "2026-09-25",
@@ -54,12 +54,10 @@ const allCaseStudies: CaseStudy[] = [
     challenge: {
       en: [
         "Star Trans builds power, distribution and pad-mount transformers to order. Every week, the planning team spent two to three days building the schedule by hand in Excel. By the time it was published, reality had already moved: copper or core material arrived late, core-and-coil assembly was overloaded, a utility customer changed priority.",
-        "Leadership saw performance in a weekly PDF, days after the fact. Commercial teams relied on agencies for Arabic content, waiting weeks for each campaign.",
         "Global planning suites were quoted at 12–18 months of implementation with English-only interfaces and no local support.",
       ],
       ar: [
         "تصنّع ستار ترانس محولات القدرة والتوزيع والمحولات المركّبة على قواعد حسب الطلب. كل أسبوع، كان فريق التخطيط يقضي من يومين إلى ثلاثة أيام في بناء الجدول يدوياً على Excel. وعند نشره كان الواقع قد تغيّر: تأخر وصول النحاس أو مواد القلب، حمل زائد على تجميع القلب والملفات، عميل من شركات الكهرباء غيّر أولوياته.",
-        "كانت الإدارة ترى الأداء في ملف PDF أسبوعي، بعد وقوع الأحداث بأيام. واعتمدت الفرق التجارية على الوكالات في المحتوى العربي، منتظرةً أسابيع لكل حملة.",
         "أما أنظمة التخطيط العالمية فكانت عروضها تتطلب 12–18 شهراً للتنفيذ بواجهات إنجليزية فقط ودون دعم محلي.",
       ],
     },
@@ -69,20 +67,6 @@ const allCaseStudies: CaseStudy[] = [
         body: {
           en: "IPE was connected to Star Trans' manufacturing orders, materials and work-centre data and modelled their real constraints – core and coil assembly, tank fabrication and the test bay. The planning team now generates a full schedule in under a minute and re-plans on the spot when something changes.",
           ar: "رُبط IPE بأوامر التصنيع والخامات ومراكز العمل في ستار ترانس ونُمذجت قيودهم الفعلية – تجميع القلب والملفات وتصنيع الخزانات ومحطة الاختبار. أصبح فريق التخطيط يُنتج جدولاً كاملاً في أقل من دقيقة، ويعيد التخطيط فوراً عند أي تغيير.",
-        },
-      },
-      {
-        offering: "executive-intelligence",
-        body: {
-          en: "CEO OS brought operational KPIs from IPE together with finance and commercial data into a single Arabic executive view, replacing the Monday PDF.",
-          ar: "جمع CEO OS مؤشرات العمليات من IPE مع البيانات المالية والتجارية في رؤية تنفيذية عربية واحدة، بدلاً من ملف PDF يوم الاثنين.",
-        },
-      },
-      {
-        offering: "arabic-commercial-content",
-        body: {
-          en: "Nexus AI took over first drafts of Arabic LinkedIn content and proposals, with the commercial team reviewing instead of writing from scratch.",
-          ar: "تولّى Nexus AI كتابة المسودات الأولى لمحتوى لينكدإن والعروض بالعربية، وأصبح دور الفريق التجاري المراجعة بدلاً من الكتابة من الصفر.",
         },
       },
     ],
@@ -95,17 +79,10 @@ const allCaseStudies: CaseStudy[] = [
         },
       },
       {
-        period: { en: "Day 60", ar: "اليوم 60" },
-        body: {
-          en: "Leadership reviews live KPIs instead of weekly reports; exceptions are raised before the weekly meeting.",
-          ar: "تراجع الإدارة المؤشرات لحظياً بدلاً من التقارير الأسبوعية، وتُرفع الاستثناءات قبل الاجتماع الأسبوعي.",
-        },
-      },
-      {
         period: { en: "Day 90", ar: "اليوم 90" },
         body: {
-          en: "80% reduction in planning time, with all three solutions in daily use across operations, leadership and commercial teams.",
-          ar: "انخفاض وقت التخطيط بنسبة 80%، مع استخدام الحلول الثلاثة يومياً في العمليات والإدارة والفرق التجارية.",
+          en: "80% reduction in planning time, with IPE in daily use by the planning team.",
+          ar: "انخفاض وقت التخطيط بنسبة 80%، مع استخدام IPE يومياً من فريق التخطيط.",
         },
       },
     ],
@@ -144,7 +121,7 @@ const allCaseStudies: CaseStudy[] = [
     clientAr: "[عميل تجريبي – التكاليف]",
     industry: { en: "[Industry]", ar: "[القطاع]" },
     location: { en: "Egypt", ar: "مصر" },
-    offerings: ["erp-ai-integration", "executive-intelligence"],
+    offerings: ["erp-ai-integration"],
     capabilities: ["executive-decision-intelligence"],
     title: { en: "[How <customer> found the margin hidden in its standard costs]", ar: "[كيف وجدت <العميل> الهامش المختفي في تكاليفها المعيارية]" },
     summary: { en: "[One sentence: products covered, the gap found, the decision taken.]", ar: "[جملة واحدة: المنتجات والفجوة والقرار.]" },

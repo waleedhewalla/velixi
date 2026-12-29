@@ -21,7 +21,6 @@ export type Metric = {
 export const starTransMetrics: Metric[] = [
   { id: "planning-time", value: "−80%", label: { en: "Planning time", ar: "وقت التخطيط" } },
   { id: "go-live", value: "8", label: { en: "Weeks to go-live", ar: "أسابيع حتى التشغيل" } },
-  { id: "products", value: "3", label: { en: "Products deployed", ar: "منتجات قيد التشغيل" } },
   // TODO(Waleed): fill with the verified OTD delta from Star Trans' 90-day review.
   { id: "otd", value: null, label: { en: "On-time delivery", ar: "التسليم في الموعد" } },
 ];

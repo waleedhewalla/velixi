@@ -145,7 +145,7 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
         </div>
       </section>
 
-      {/* PRODUCT SHOWCASE – real screens from IPE and CEO OS. */}
+      {/* PRODUCT SHOWCASE – real screens from IPE. */}
       {showcase.length ? (
         <section className="section bg-surface-subtle" id="product">
           <div className="container">
@@ -195,23 +195,8 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
       <section className="section" id="try">
         <div className="container">
           <SectionHeading eyebrow={home.tryIt.eyebrow[locale]} title={home.tryIt.title[locale]} lead={home.tryIt.lead[locale]} />
-          <div className="mt-12 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+          <div className="mt-12">
             <RoiCalculatorLazy locale={locale} dict={dict} />
-            <div className="flex flex-col justify-between rounded-3xl bg-brand-navy p-8 text-white">
-              <div>
-                <p className="text-sm font-semibold text-brand-teal-light">
-                  <span className="ltr-run">Nexus AI</span>
-                </p>
-                <h3 className="mt-2 text-2xl font-bold">{home.tryIt.nexusTitle[locale]}</h3>
-                <p className="mt-3 text-white/80">{home.tryIt.nexusBody[locale]}</p>
-              </div>
-              <Button asChild variant="inverse" className="mt-8">
-                <Link href={href(locale, "/solutions/arabic-commercial-content") + "#try"}>
-                  {dict.common.tryIt}
-                  <ArrowRight className="btn-icon" />
-                </Link>
-              </Button>
-            </div>
           </div>
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {tools.map((t) => (

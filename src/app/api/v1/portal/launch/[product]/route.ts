@@ -8,7 +8,7 @@ import type { ProductKey } from "@/content/catalog";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const PRODUCTS: ProductKey[] = ["ipe", "ceo_os", "nexus"];
+const PRODUCTS: ProductKey[] = ["ipe"];
 
 export async function POST(request: Request, { params }: { params: { product: string } }) {
   const product = params.product as ProductKey;

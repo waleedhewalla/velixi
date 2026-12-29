@@ -37,7 +37,7 @@ export function DemoBooking({
   const known = areaOptions.some((g) => g.options.some((o) => o.value === rawArea));
   const area = known ? rawArea : "";
   // Executives asking about decision intelligence get the short 15-minute slot (spec journey 2).
-  const url = area === "executive-intelligence" || area === "executive-decision-intelligence" ? calendlyCeoUrl || calendlyUrl : calendlyUrl;
+  const url = area === "executive-decision-intelligence" ? calendlyCeoUrl || calendlyUrl : calendlyUrl;
 
   // Proposal requests (from "Request a custom proposal" links) lead with the form.
   const proposal = params.get("intent") === "proposal";

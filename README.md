@@ -14,7 +14,7 @@ cp .env.example .env.local   # fill in what you have; everything is optional for
 npm run dev                  # http://localhost:3300 → redirects to /ar
 ```
 
-The marketing site builds and runs with **no environment variables**. Auth, the portal, demo-request storage, analytics and live Nexus generation switch on as their variables are set.
+The marketing site builds and runs with **no environment variables**. Auth, the portal, demo-request storage and analytics switch on as their variables are set.
 
 | Command | What it does |
 | --- | --- |
@@ -33,7 +33,7 @@ src/
       (auth)/                 /login, /register (invite-only), /forgot-password, /reset-password
       portal/                 Dashboard, product launchers, /account (MFA, passkeys, users, audit), /support
       opengraph-image.tsx     Per-locale OG image
-    api/v1/                   demo/request · nexus/generate · portal/launch/[product] · auth/passkey/*
+    api/v1/                   demo/request · portal/launch/[product] · auth/passkey/*
     auth/                     callback (PKCE + email links) · signout
     sitemap.ts · robots.ts
   content/
@@ -94,7 +94,7 @@ Optional offering fields added for the competitive gaps: `packages` (fixed-price
 
 **To move the catalog to a CMS/Supabase:** change the functions in `catalog/index.ts`; pages and components never import the data files directly.
 
-Former product URLs (`/ipe`, `/ceo-os`, `/nexus`) 308-redirect to their catalog pages. The portal still launches IPE, CEO OS and Nexus AI through each offering's `launch` key.
+`/ipe` 308-redirects to its catalog page; the retired CEO OS and Nexus AI URLs (`/ceo-os`, `/nexus` and their former solution pages) redirect to the solutions hub. The portal launches IPE through its offering's `launch` key.
 
 ### Editing content
 
@@ -128,7 +128,7 @@ GA4 loads with **Consent Mode v2** (analytics denied until the visitor accepts t
 | Demo requests | `generate_lead` (form, with `interest` = service model and `area` = catalog slug) · `demo_booked` (Calendly `event_scheduled`) |
 | MQLs | `mql` — work email + target industry or a chosen service model (also stored as `demo_requests.is_mql`) |
 | Case-study downloads | `case_study_download` · `tech_brief_download` |
-| Funnel | `cta_click` (with `location`, `solution`, `interest`), `whatsapp_click`, `nexus_generate`, `language_switch` |
+| Funnel | `cta_click` (with `location`, `solution`, `interest`), `whatsapp_click`, `language_switch` |
 
 Any link can pre-fill the demo form: `/en/demo?interest=integrate&area=quality-control`.
 
@@ -163,7 +163,7 @@ Mark `generate_lead`, `demo_booked` and `case_study_download` as key events in G
 | Passkeys | WebAuthn via Supabase Auth passkeys (sign-in + enrolment in *Account*) |
 | SSO | SAML 2.0 by email domain; OIDC via providers |
 | Cross-product SSO | `POST /api/v1/portal/launch/[product]` checks entitlement under RLS, then mints an **HS256 JWT scoped to one product** (`aud`, `scope`, 1 h, `jti`), signed with that product’s own secret; token passed in the URL fragment. Each product app verifies with its key |
-| Rate limiting | Login 5 failures / 15 min per IP and per account; reset 3 / h per email; demo form 3 / day per email; Nexus demo 5 / h per IP. In-memory per instance — **also** configure Supabase Auth limits and Cloudflare rate-limiting rules on `/api/*` and `/[locale]/login` |
+| Rate limiting | Login 5 failures / 15 min per IP and per account; reset 3 / h per email; demo form 3 / day per email. In-memory per instance — **also** configure Supabase Auth limits and Cloudflare rate-limiting rules on `/api/*` and `/[locale]/login` |
 | Headers | CSP, HSTS (1 y, preload), `X-Frame-Options: DENY`, `nosniff`, strict referrer, permissions policy (`next.config.mjs`) |
 | Audit | `audit_log` (append-only from the server) for logins, failures, MFA, passkeys, product launches, tickets; 2-year retention function |
 | Misc | Open-redirect-safe `next` handling, same-origin checks on state-changing routes, honeypot + work-email validation on lead forms, `server-only` guards on secrets |
@@ -200,7 +200,7 @@ Results: GA4 user properties `exp_<id>` on every event plus `experiment_impressi
 1. Click **Deploy with Vercel** above (or import the repo at vercel.com/new), choose branch `claude/great-maxwell-0ue8bi`, set `NEXT_PUBLIC_SITE_URL`, deploy. Functions run in `fra1` (Frankfurt, next to the EU Supabase region) per `vercel.json`. Add the remaining variables from `.env.example` as each service goes live.
 2. Domain on Cloudflare → CNAME to Vercel, proxy on; SSL **Full (strict)**, **Always Use HTTPS**, min TLS 1.2 (1.3 enabled), HSTS.
 3. Cloudflare WAF managed rules + Bot Fight Mode; rate-limit rules for `/api/v1/*` and `/*/login`; Turnstile keys to Supabase CAPTCHA.
-4. Product apps (IPE, CEO OS, Nexus) each receive their own `*_SECRET_KEY` and verify launch tokens with `aud = velixi:<product>`.
+4. The IPE app receives its own `IPE_SECRET_KEY` and verifies launch tokens with `aud = velixi:ipe`.
 
 ## Launch checklist (from spec §10) — owner sign-off still required
 
@@ -224,4 +224,4 @@ Pages serves a project site under the repository name, so the export sets Next.j
 
 Regenerate after content changes with `npm run preview:export`, then commit `docs/`.
 The preview has no server: login/portal are omitted, the demo and contact forms can't submit,
-the Nexus generator shows sample output (testers can open **Test mode** under it and paste an OpenRouter key, kept only in their browser, to generate live), and every page is `noindex` so it never competes with the real domain in search.
+and every page is `noindex` so it never competes with the real domain in search.

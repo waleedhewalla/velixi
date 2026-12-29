@@ -43,7 +43,7 @@ export function SectionHeading({
 /**
  * Generic catalog card. Renders ANY offering (product or service) from
  * catalog/offerings.ts – colour, icon, brand badge and copy all come from data.
- * `featured` gives the navy treatment the CEO OS card used to have.
+ * `featured` gives the card the dark, highlighted treatment.
  */
 export function OfferingCard({
   offering: o,

@@ -58,16 +58,19 @@ const nextConfig = {
         async headers() {
           return [{ source: "/:path*", headers: securityHeaders }];
         },
-        // Former product URLs → their catalog offerings (keeps links and SEO equity).
+        // Former product URLs → their catalog offering (IPE), or the solutions hub
+        // for the retired CEO OS and Nexus AI pages (keeps old links working).
         async redirects() {
           const moved = {
-            ipe: "ai-production-scheduling",
-            "ceo-os": "executive-intelligence",
-            nexus: "arabic-commercial-content",
+            ipe: "solutions/ai-production-scheduling",
+            "ceo-os": "solutions",
+            nexus: "solutions",
+            "solutions/executive-intelligence": "solutions",
+            "solutions/arabic-commercial-content": "solutions",
           };
           return Object.entries(moved).map(([from, to]) => ({
             source: `/:locale(ar|en)/${from}`,
-            destination: `/:locale/solutions/${to}`,
+            destination: `/:locale/${to}`,
             permanent: true,
           }));
         },

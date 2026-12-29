@@ -65,10 +65,10 @@ export type Category = {
 
 // ─── Offerings (products & services) ────────────────────────────────────
 /** Portal launch keys – must match the `product_key` enum in Supabase. */
-export type ProductKey = "ipe" | "ceo_os" | "nexus";
+export type ProductKey = "ipe";
 
 /** Registry of optional interactive embeds an offering page can show. */
-export type DemoWidget = "arabic-content-generator" | "roi-calculator";
+export type DemoWidget = "roi-calculator";
 
 /** Markets an offering or capability is sold in (drives region pages like /ksa). */
 export type Region = "eg" | "sa" | "ae";
@@ -109,7 +109,7 @@ export type Offering = {
   maturity?: Maturity;
   /**
    * 90-second walkthrough video (YouTube "nocookie" or Vimeo embed URL). Hidden until set.
-   * TODO(Waleed): add the IPE, CEO OS and Nexus AI walkthroughs once recorded (content kit scripts).
+   * TODO(Waleed): add the IPE walkthrough once recorded (content kit scripts).
    */
   video?: { embedUrl: string; title: L10n };
   /** Real product screenshots (under /public/images/products) shown in a gallery on the page. */

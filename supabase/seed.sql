@@ -4,7 +4,7 @@
 -- 2) Replace the email below and run this in the SQL editor.
 
 insert into public.organizations (name, slug, plan, ipe_enabled, ceo_enabled, nexus_enabled, sso_domains)
-values ('Star Trans', 'star-trans', 'enterprise', true, true, true, array['startrans.com'])
+values ('Star Trans', 'star-trans', 'enterprise', true, false, false, array['startrans.com'])
 on conflict (slug) do nothing;
 
 insert into public.users (id, org_id, email, full_name, role, language_pref)
@@ -14,9 +14,10 @@ select au.id, o.id, au.email, null, 'admin', 'ar'
    and o.slug = 'star-trans'
 on conflict (id) do nothing;
 
+-- IPE is the only product offered; the ceo_os / nexus enum values remain in the
+-- schema for existing data but are no longer granted.
 insert into public.product_access (user_id, org_id, product, access_level)
-select u.id, u.org_id, p.product, 'full'
+select u.id, u.org_id, 'ipe'::public.product_key, 'full'
   from public.users u
- cross join (values ('ipe'::public.product_key), ('ceo_os'), ('nexus')) as p(product)
  where u.email = 'it-admin@startrans.com'     -- ← replace
 on conflict (user_id, product) do nothing;

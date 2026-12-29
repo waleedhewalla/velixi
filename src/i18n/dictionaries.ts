@@ -128,7 +128,7 @@ const en = {
   },
   auth: {
     loginTitle: "Sign in to VELIXI",
-    loginSubtitle: "Access IPE, CEO OS and Nexus AI from one account.",
+    loginSubtitle: "Access IPE and your support requests from one account.",
     email: "Work email",
     password: "Password",
     show: "Show",
@@ -434,7 +434,7 @@ const ar: Dictionary = {
   },
   auth: {
     loginTitle: "تسجيل الدخول إلى VELIXI",
-    loginSubtitle: "ادخل إلى IPE وCEO OS وNexus AI من حساب واحد.",
+    loginSubtitle: "ادخل إلى IPE وطلبات الدعم من حساب واحد.",
     email: "البريد الإلكتروني للعمل",
     password: "كلمة المرور",
     show: "إظهار",

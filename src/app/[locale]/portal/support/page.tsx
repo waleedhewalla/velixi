@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export default function SupportPage({ params, searchParams }: { params: { locale: Locale }; searchParams: { product?: string } }) {
   const dict = getDictionary(params.locale);
   const s = dict.portal.support;
-  const product = ["ipe", "ceo_os", "nexus"].includes(searchParams.product ?? "") ? searchParams.product : undefined;
+  const product = ["ipe"].includes(searchParams.product ?? "") ? searchParams.product : undefined;
   return (
     <div className="rounded-xl bg-background p-6 shadow-sm md:p-8">
       <h1 className="text-2xl font-bold text-brand-navy">{s.title}</h1>

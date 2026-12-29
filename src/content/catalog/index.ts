@@ -117,7 +117,7 @@ export function departmentsForOffering(o: Offering): Department[] {
  * consult-only work → "assessment", everything else → "service".
  */
 /**
- * Proven = a product already running at customers (IPE, CEO OS, Nexus AI –
+ * Proven = a product already running at customers (IPE –
  * the portal-launchable offerings). Everything else is scoped per client, so
  * the site offers a custom proposal alongside it.
  */

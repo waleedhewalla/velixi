@@ -31,7 +31,6 @@ import { MaturityBadge } from "./maturity-badge";
 import { ProductGallery } from "./product-gallery";
 import { CtaLabel } from "@/components/experiments/cta-label";
 import { DownloadButton } from "./download-button";
-import { NexusWidget } from "./nexus-widget";
 import { RoiCalculator } from "./roi-calculator";
 import { ProposalCta, proposalHref } from "./proposal-cta";
 import { CommitmentBlock, FundingBlock, ModelChoiceBlock, PackagesSection } from "./catalog-blocks";
@@ -168,7 +167,6 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
       {o.demo ? (
         <section id="try" className="section scroll-mt-20">
           <div className="container">
-            {o.demo === "arabic-content-generator" ? <NexusWidget locale={locale} /> : null}
             {o.demo === "roi-calculator" ? <RoiCalculator locale={locale} dict={dict} /> : null}
           </div>
         </section>
@@ -349,7 +347,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
               </div>
             </div>
             <div className="mx-auto mt-8 max-w-3xl">
-              <TestimonialBlock testimonial={o.launch === "ceo_os" ? testimonials.ceo : testimonials.operations} locale={locale} />
+              <TestimonialBlock testimonial={testimonials.operations} locale={locale} />
             </div>
           </div>
         </section>

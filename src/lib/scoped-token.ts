@@ -4,13 +4,11 @@ import type { ProductKey } from "@/content/catalog";
 
 /**
  * Cross-product SSO (spec §9.2). The portal mints a short-lived JWT scoped to
- * exactly one product and signed with that product's own secret, so an IPE
- * token can never be replayed against CEO OS or Nexus AI.
+ * exactly one product and signed with that product's own secret, so a token
+ * can never be replayed against another product added later.
  */
 const config: Record<ProductKey, { secretEnv: string; urlEnv: string }> = {
   ipe: { secretEnv: "IPE_SECRET_KEY", urlEnv: "IPE_APP_URL" },
-  ceo_os: { secretEnv: "CEO_OS_SECRET_KEY", urlEnv: "CEO_OS_APP_URL" },
-  nexus: { secretEnv: "NEXUS_SECRET_KEY", urlEnv: "NEXUS_APP_URL" },
 };
 
 export const LAUNCH_TOKEN_TTL_SECONDS = 3600;

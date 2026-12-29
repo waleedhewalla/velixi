@@ -82,8 +82,8 @@ export const termsOfService: LegalDoc = {
     {
       h: { en: "Scope", ar: "النطاق" },
       p: {
-        en: ["These terms govern your use of this website and the customer portal. Use of IPE, CEO OS and Nexus AI is additionally governed by your organisation's signed subscription agreement, which prevails in case of conflict."],
-        ar: ["تحكم هذه الشروط استخدامك لهذا الموقع وبوابة العملاء. ويخضع استخدام IPE وCEO OS وNexus AI أيضاً لاتفاقية الاشتراك الموقعة مع مؤسستك، والتي تسود عند التعارض."],
+        en: ["These terms govern your use of this website and the customer portal. Use of IPE is additionally governed by your organisation's signed subscription agreement, which prevails in case of conflict."],
+        ar: ["تحكم هذه الشروط استخدامك لهذا الموقع وبوابة العملاء. ويخضع استخدام IPE أيضاً لاتفاقية الاشتراك الموقعة مع مؤسستك، والتي تسود عند التعارض."],
       },
     },
     {

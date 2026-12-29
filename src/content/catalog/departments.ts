@@ -193,7 +193,7 @@ export const departments: Department[] = [
       ar: ["تكلفة فعلية للوحدة من بيانات ERP والطاقة والإنتاج", "تنبيه بتسرب الهامش حسب المنتج والعميل والخط", "ملف نهاية شهر مشروح لمجلس الإدارة"],
     },
     kpis: { en: ["Gross margin", "Cost per unit", "Days to close"], ar: ["الهامش الإجمالي", "تكلفة الوحدة", "أيام الإقفال"] },
-    offerings: ["executive-intelligence", "cbam-emissions-reporting", "erp-ai-integration", "data-pipelines"],
+    offerings: ["cbam-emissions-reporting", "erp-ai-integration", "data-pipelines"],
     capabilities: ["executive-decision-intelligence", "energy-carbon-reporting"],
     roadmap: [
       {
@@ -220,19 +220,19 @@ export const departments: Department[] = [
     title: { en: "Sales & Marketing", ar: "المبيعات والتسويق" },
     owner: { en: "Commercial director · Marketing manager", ar: "المدير التجاري · مدير التسويق" },
     summary: {
-      en: "Arabic-first commercial content at scale, quotes that respect capacity, and pricing grounded in real margins.",
-      ar: "محتوى تجاري عربي أولاً على نطاق واسع، وعروض أسعار تحترم الطاقة، وتسعير مبني على هوامش حقيقية.",
+      en: "Quotes that respect capacity, delivery dates you can keep, and pricing grounded in real margins.",
+      ar: "عروض أسعار تحترم الطاقة الإنتاجية، ومواعيد تسليم يمكن الالتزام بها، وتسعير مبني على هوامش حقيقية.",
     },
     pains: {
-      en: ["Arabic content is translated, late and expensive", "Sales promises dates production cannot hit", "Discounts are given without seeing margin"],
-      ar: ["المحتوى العربي مترجم ومتأخر ومكلف", "المبيعات تعد بمواعيد لا يحققها الإنتاج", "الخصومات تُمنح دون رؤية الهامش"],
+      en: ["Quotes take days because capacity has to be checked by hand", "Sales promises dates production cannot hit", "Discounts are given without seeing margin"],
+      ar: ["إعداد العروض يستغرق أياماً لأن الطاقة تُراجع يدوياً", "المبيعات تعد بمواعيد لا يحققها الإنتاج", "الخصومات تُمنح دون رؤية الهامش"],
     },
     outcomes: {
-      en: ["Brochures, posts and tenders drafted in Arabic and English in minutes", "Delivery dates checked against the plan (ATP/CTP)", "Customer demand signals feed the forecast"],
-      ar: ["كتيبات ومنشورات ومناقصات بالعربية والإنجليزية في دقائق", "مواعيد التسليم مُتحقق منها مقابل الخطة", "إشارات طلب العملاء تغذي التوقع"],
+      en: ["Delivery dates checked against the plan (ATP/CTP) before you quote", "Customer demand signals feed the forecast", "Margin visible on every quote"],
+      ar: ["مواعيد التسليم مُتحقق منها مقابل الخطة قبل تقديم العرض", "إشارات طلب العملاء تغذي التوقع", "الهامش ظاهر في كل عرض سعر"],
     },
-    kpis: { en: ["Win rate", "Quote turnaround", "Content cost"], ar: ["نسبة الفوز بالصفقات", "سرعة إعداد العروض", "تكلفة المحتوى"] },
-    offerings: ["arabic-commercial-content", "odoo-dynamics-connectors", "custom-ai-models"],
+    kpis: { en: ["Win rate", "Quote turnaround", "On-time delivery promised vs kept"], ar: ["نسبة الفوز بالصفقات", "سرعة إعداد العروض", "مواعيد التسليم الموعودة مقابل المحققة"] },
+    offerings: ["odoo-dynamics-connectors", "custom-ai-models"],
     capabilities: ["demand-planning"],
     roadmap: [
       {
@@ -244,12 +244,12 @@ export const departments: Department[] = [
       },
     ],
     seo: {
-      title: { en: "AI for Manufacturing Sales & Arabic Marketing Content", ar: "الذكاء الاصطناعي لمبيعات المصانع والمحتوى التسويقي العربي" },
+      title: { en: "AI for Manufacturing Sales: Capacity-Aware Quoting", ar: "الذكاء الاصطناعي لمبيعات المصانع: عروض أسعار مدركة للطاقة" },
       description: {
-        en: "Arabic-first AI content generation, capacity-aware quoting and CRM integration for industrial sales teams.",
-        ar: "توليد محتوى عربي أولاً بالذكاء الاصطناعي، وعروض أسعار مدركة للطاقة، وتكامل CRM لفرق المبيعات الصناعية.",
+        en: "Capacity-aware quoting, delivery dates checked against the plan and CRM integration for industrial sales teams.",
+        ar: "عروض أسعار مدركة للطاقة، ومواعيد تسليم مُتحقق منها مقابل الخطة، وتكامل CRM لفرق المبيعات الصناعية.",
       },
-      keywords: { en: ["Arabic AI content", "B2B marketing AI", "industrial sales AI"], ar: ["محتوى عربي بالذكاء الاصطناعي", "تسويق صناعي", "مبيعات المصانع"] },
+      keywords: { en: ["capacity-aware quoting", "available to promise", "industrial sales AI"], ar: ["عروض أسعار مدركة للطاقة", "التسليم الممكن الوعد به", "مبيعات المصانع"] },
     },
   },
   {
@@ -310,7 +310,7 @@ export const departments: Department[] = [
       ar: ["لوحة قيادة حية عبر الإدارات مع ملخص أسبوعي", "كل حالة استخدام للذكاء الاصطناعي متابعة بالقيمة والمخاطر ومراحل الاعتماد", "سجل قرارات بالمسؤولين والنصاب والمتابعة"],
     },
     kpis: { en: ["Value delivered by AI", "Decision cycle time", "Portfolio health"], ar: ["القيمة المحققة من الذكاء الاصطناعي", "زمن دورة القرار", "صحة المحفظة"] },
-    offerings: ["executive-intelligence", "ai-readiness-assessment", "ai-agent-readiness", "ksa-smart-factory-assessment", "cbam-emissions-reporting"],
+    offerings: ["ai-readiness-assessment", "ai-agent-readiness", "ksa-smart-factory-assessment", "cbam-emissions-reporting"],
     capabilities: ["executive-decision-intelligence", "energy-carbon-reporting"],
     seo: {
       title: { en: "AI for Manufacturing Executives: CEO Cockpit & AI Governance", ar: "الذكاء الاصطناعي لقيادات المصانع: لوحة الرئيس التنفيذي وحوكمة الذكاء الاصطناعي" },

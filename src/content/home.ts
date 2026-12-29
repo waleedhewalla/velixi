@@ -74,23 +74,18 @@ export const home = {
     eyebrow: { en: "See the product", ar: "شاهد المنتج" },
     title: { en: "Real software your teams use every day", ar: "برمجيات حقيقية تستخدمها فرقك كل يوم" },
     lead: {
-      en: "IPE runs the plan; CEO OS runs the programme. Screens below are from the live products with sample data.",
-      ar: "IPE يدير الخطة، وCEO OS يدير البرنامج. الشاشات أدناه من المنتجين الفعليين ببيانات تجريبية.",
+      en: "Screens below are from IPE, our production planning engine, running live with sample data.",
+      ar: "الشاشات أدناه من IPE، محرك تخطيط الإنتاج لدينا، يعمل فعلياً ببيانات تجريبية.",
     },
     /** Offering slugs with `media` to feature (CONFIGURABLE). */
-    offerings: ["ai-production-scheduling", "executive-intelligence"],
+    offerings: ["ai-production-scheduling"],
   },
   tryIt: {
     eyebrow: { en: "Try it now", ar: "جرّبه الآن" },
-    title: { en: "Estimate your savings, or generate Arabic content – no sign-up", ar: "احسب مقدار التوفير، أو أنشئ محتوى باللغة العربية – دون تسجيل" },
+    title: { en: "Estimate your planning savings – no sign-up", ar: "احسب مقدار التوفير في التخطيط – دون تسجيل" },
     lead: {
-      en: "Two tools you can use right now, no sign-up. The savings calculator runs entirely in your browser.",
-      ar: "أداتان يمكنك استخدامهما الآن دون تسجيل. حاسبة الوفر تعمل بالكامل في متصفحك.",
-    },
-    nexusTitle: { en: "Arabic content in seconds", ar: "محتوى عربي في ثوانٍ" },
-    nexusBody: {
-      en: "Generate a product post, brochure paragraph or tender summary in Arabic and English from one brief.",
-      ar: "أنشئ منشوراً عن منتج أو فقرة كتيب أو ملخص مناقصة بالعربية والإنجليزية من وصف واحد.",
+      en: "Tools you can use right now, no sign-up. The savings calculator runs entirely in your browser.",
+      ar: "أدوات يمكنك استخدامها الآن دون تسجيل. حاسبة الوفر تعمل بالكامل في متصفحك.",
     },
   },
   insightsTitle: { en: "Insights for plant leaders", ar: "رؤى لقادة المصانع" },

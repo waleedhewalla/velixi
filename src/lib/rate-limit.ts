@@ -6,7 +6,7 @@ import "server-only";
  * This is the application-level layer. The authoritative limits for
  * credential endpoints are enforced upstream by Supabase Auth and Cloudflare
  * rate-limiting rules (see README → Security); this layer stops cheap abuse of
- * our own endpoints (demo form, Nexus generator) before they hit paid APIs.
+ * our own endpoints (demo form, partner form) before they hit paid APIs.
  */
 const buckets = new Map<string, number[]>();
 

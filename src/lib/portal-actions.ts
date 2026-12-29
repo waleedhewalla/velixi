@@ -49,7 +49,7 @@ export async function confirmTotpEnrollment(_: PortalActionState, form: FormData
 const ticketSchema = z.object({
   subject: z.string().trim().min(3).max(200),
   message: z.string().trim().min(10).max(5000),
-  product: z.enum(["ipe", "ceo_os", "nexus", "general"]),
+  product: z.enum(["ipe", "general"]),
   priority: z.enum(["low", "normal", "high", "urgent"]),
 });
 
