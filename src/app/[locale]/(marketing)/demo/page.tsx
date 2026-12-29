@@ -52,9 +52,7 @@ export default function DemoPage({ params }: { params: { locale: Locale } }) {
   const locale = params.locale;
   const dict = getDictionary(locale);
   const wa = whatsappHref(
-    locale === "ar"
-      ? "مرحباً فريق VELIXI، أود حجز مراجعة لمصنعي"
-      : "Hello VELIXI team, I'd like to book a plant review",
+    locale === "ar" ? "مرحباً فريق VELIXI، أود حجز مراجعة لمصنعي" : "Hello VELIXI team, I'd like to book a plant review",
   );
   const reviewIntro = (
     <Intro

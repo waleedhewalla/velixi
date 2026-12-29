@@ -24,7 +24,7 @@ import { ComplianceBand } from "@/components/site/catalog-blocks";
 import { Icon } from "@/components/site/icons";
 import { CountUp } from "@/components/site/count-up";
 import { asset } from "@/lib/utils";
-import { art, artSmall, categoryArt } from "@/content/art";
+import { art, artSmall, postCover } from "@/content/art";
 import { CardArt } from "@/components/site/art-image";
 import { ProductGallery } from "@/components/site/product-gallery";
 import { RoiCalculatorLazy } from "@/components/site/roi-calculator-lazy";
@@ -288,8 +288,8 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
                 className="card-dark lift group flex flex-col overflow-hidden rounded-2xl"
               >
                 {/* Cover: the category's 3D artwork, else a glow on the grid pattern. */}
-                {categoryArt[p.category.en] ? (
-                  <CardArt a={categoryArt[p.category.en]} />
+                {postCover(p) ? (
+                  <CardArt a={postCover(p)} />
                 ) : (
                   <span
                     className="hero-bg relative block aspect-[16/10] overflow-hidden border-b border-white/[0.06]"

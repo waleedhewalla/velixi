@@ -11,7 +11,10 @@ import { TrackedLink } from "@/components/site/tracked-link";
 import { CommitmentBlock } from "@/components/site/catalog-blocks";
 
 const copy = {
-  title: { en: "AI Consulting, Build & Integration Services for Manufacturers", ar: "خدمات استشارات وبناء وتكامل الذكاء الاصطناعي للمصانع" },
+  title: {
+    en: "AI Consulting, Build & Integration Services for Manufacturers",
+    ar: "خدمات استشارات وبناء وتكامل الذكاء الاصطناعي للمصانع",
+  },
   description: {
     en: "Three ways to work with us: Consult (find and prioritise AI use cases), Build (deploy or develop AI), Integrate (connect AI to ERP, MES and legacy systems).",
     ar: "ثلاث طرق للعمل معنا: الاستشارة (تحديد فرص الذكاء الاصطناعي وأولوياتها)، البناء (تطبيق أو تطوير الذكاء الاصطناعي)، التكامل (ربطه بأنظمة ERP وMES والأنظمة القديمة).",
@@ -52,7 +55,11 @@ export default function ServicesPage({ params }: { params: { locale: Locale } })
         {/* In-page jump links, generated from the service models. */}
         <nav aria-label={dict.nav.services} className="mt-8 flex flex-wrap gap-3">
           {models.map((m) => (
-            <a key={m.id} href={`#${m.id}`} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20">
+            <a
+              key={m.id}
+              href={`#${m.id}`}
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20"
+            >
               <Icon name={m.icon} className="h-4 w-4" />
               {m.title[locale]}
             </a>
@@ -105,7 +112,9 @@ export default function ServicesPage({ params }: { params: { locale: Locale } })
               <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {m.steps.map((s, i) => (
                   <li key={s.title.en} className="rounded-2xl border bg-background p-5">
-                    <span className={cn("flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold", c.bg, c.onBg)}>{i + 1}</span>
+                    <span className={cn("flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold", c.bg, c.onBg)}>
+                      {i + 1}
+                    </span>
                     <p className="mt-3 font-bold text-brand-navy">{s.title[locale]}</p>
                     <p className="mt-1 text-sm text-muted-foreground">{s.body[locale]}</p>
                   </li>

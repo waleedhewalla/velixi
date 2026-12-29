@@ -7,7 +7,10 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs, CapabilityCard, FinalCta, PageHero } from "@/components/site/sections";
 
 const copy = {
-  title: { en: "Manufacturing AI Use Cases: Scheduling, Forecasting, Quality, Supply Chain", ar: "حالات استخدام الذكاء الاصطناعي في التصنيع: الجدولة والتنبؤ والجودة وسلاسل الإمداد" },
+  title: {
+    en: "Manufacturing AI Use Cases: Scheduling, Forecasting, Quality, Supply Chain",
+    ar: "حالات استخدام الذكاء الاصطناعي في التصنيع: الجدولة والتنبؤ والجودة وسلاسل الإمداد",
+  },
   description: {
     en: "How AI solves the problems manufacturers in Egypt and the Gulf face every week – production scheduling, demand planning, forecasting, quality control, supply chain and maintenance.",
     ar: "كيف يحل الذكاء الاصطناعي المشكلات التي تواجهها المصانع في مصر والخليج كل أسبوع – جدولة الإنتاج وتخطيط الطلب والتنبؤ وضبط الجودة وسلاسل الإمداد والصيانة.",
@@ -27,7 +30,12 @@ export default function CapabilitiesPage({ params }: { params: { locale: Locale 
   const caps = listCapabilities();
   return (
     <>
-      <JsonLd data={itemListSchema(caps.map((c) => ({ name: c.title[locale], path: `/capabilities/${c.slug}` })), locale)} />
+      <JsonLd
+        data={itemListSchema(
+          caps.map((c) => ({ name: c.title[locale], path: `/capabilities/${c.slug}` })),
+          locale,
+        )}
+      />
       <PageHero
         title={category.title[locale]}
         lead={category.summary[locale]}

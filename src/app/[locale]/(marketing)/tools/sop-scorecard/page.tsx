@@ -19,7 +19,10 @@ const labels = {
   print: { en: "Print / save PDF", ar: "اطبع / احفظ PDF" },
   reset: { en: "Start again", ar: "ابدأ من جديد" },
   whatsapp: { en: "WhatsApp my result to an expert", ar: "أرسل نتيجتي لخبير عبر واتساب" },
-  answerAll: { en: "Answer all eight questions to see your maturity level and where to start.", ar: "أجب عن الأسئلة الثمانية لترى مستوى النضج ومن أين تبدأ." },
+  answerAll: {
+    en: "Answer all eight questions to see your maturity level and where to start.",
+    ar: "أجب عن الأسئلة الثمانية لترى مستوى النضج ومن أين تبدأ.",
+  },
 };
 
 export function generateMetadata({ params }: { params: { locale: Locale } }) {
@@ -52,7 +55,12 @@ export default function SopScorecardPage({ params }: { params: { locale: Locale 
           <h2 className="sr-only">{t.title[locale]}</h2>
           <SopScorecard
             data={{
-              questions: t.questions.map((q) => ({ id: q.id, title: q.title[locale], levels: q.levels.map((l) => l[locale]), advice: q.advice[locale] })),
+              questions: t.questions.map((q) => ({
+                id: q.id,
+                title: q.title[locale],
+                levels: q.levels.map((l) => l[locale]),
+                advice: q.advice[locale],
+              })),
               bands: t.bands.map((b) => ({ min: b.min, title: b.title[locale], body: b.body[locale] })),
             }}
             labels={L}
@@ -68,7 +76,14 @@ export default function SopScorecardPage({ params }: { params: { locale: Locale 
             <p className="mt-3 text-muted-foreground">{reviewCopy.body[locale]}</p>
           </div>
           <div className="rounded-2xl border bg-card p-6">
-            <DemoForm locale={locale} dict={dict} areaOptions={demoAreaOptions(locale, dict)} defaultInterest="consult" defaultArea="sop" source={`tool:${t.slug}`} />
+            <DemoForm
+              locale={locale}
+              dict={dict}
+              areaOptions={demoAreaOptions(locale, dict)}
+              defaultInterest="consult"
+              defaultArea="sop"
+              source={`tool:${t.slug}`}
+            />
           </div>
         </div>
       </section>

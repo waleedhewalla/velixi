@@ -10,7 +10,10 @@ import { PartnerForm } from "@/components/site/partner-form";
 // Gap 4 & 7 – partner programme. Tracks and signed partners come from catalog/partners.ts;
 // signed partners render only when that list is non-empty (never list unsigned names).
 const copy = {
-  title: { en: "Partner Programme – ERP, Automation, Cloud & Hardware Partners", ar: "برنامج الشركاء – شركاء ERP والأتمتة والسحابة والأجهزة" },
+  title: {
+    en: "Partner Programme – ERP, Automation, Cloud & Hardware Partners",
+    ar: "برنامج الشركاء – شركاء ERP والأتمتة والسحابة والأجهزة",
+  },
   description: {
     en: "Partner with VELIXI to bring AI to your manufacturing customers in Egypt and the Gulf: referral, white-label and joint delivery models.",
     ar: "شارك VELIXI لتقديم الذكاء الاصطناعي لعملائك من المصانع في مصر والخليج: نماذج الإحالة والعلامة البيضاء والتنفيذ المشترك.",
@@ -93,7 +96,11 @@ export default function PartnersPage({ params }: { params: { locale: Locale } })
           <div className="rounded-2xl border bg-background p-6 md:p-8">
             <h2 className="text-xl font-bold text-brand-navy">{dict.sections.partnerForm.title}</h2>
             <div className="mt-6">
-              <PartnerForm locale={locale} dict={dict} tracks={partnerTracks.map((t) => ({ value: t.id, label: t.title[locale] }))} />
+              <PartnerForm
+                locale={locale}
+                dict={dict}
+                tracks={partnerTracks.map((t) => ({ value: t.id, label: t.title[locale] }))}
+              />
             </div>
           </div>
         </div>

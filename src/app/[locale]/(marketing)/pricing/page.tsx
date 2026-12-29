@@ -33,7 +33,10 @@ const copy = {
     en: "No six-figure dollar licences and no open-ended consulting. Every package has a defined scope, a timeline and a price agreed before we start. Larger programmes are quoted per project.",
     ar: "لا تراخيص بمئات الآلاف من الدولارات ولا استشارات مفتوحة. لكل باقة نطاق محدد وجدول زمني وسعر متفق عليه قبل البدء. البرامج الأكبر تُسعّر لكل مشروع.",
   },
-  cta: { en: "Tell us your plant. We'll quote in EGP within two business days.", ar: "أخبرنا عن مصنعك. وسنرسل عرض سعر بالجنيه خلال يومي عمل." },
+  cta: {
+    en: "Tell us your plant. We'll quote in EGP within two business days.",
+    ar: "أخبرنا عن مصنعك. وسنرسل عرض سعر بالجنيه خلال يومي عمل.",
+  },
 };
 
 export function generateMetadata({ params }: { params: { locale: Locale } }) {
@@ -62,7 +65,10 @@ export default function PricingPage({ params }: { params: { locale: Locale } }) 
         }
       >
         <Button asChild size="lg" className="mt-8">
-          <TrackedLink href={href(locale, "/demo") + "?interest=build&intent=quote"} event={{ name: "cta_click", params: { cta: "book_demo", location: "pricing_hero" } }}>
+          <TrackedLink
+            href={href(locale, "/demo") + "?interest=build&intent=quote"}
+            event={{ name: "cta_click", params: { cta: "book_demo", location: "pricing_hero" } }}
+          >
             <CtaLabel locale={locale} />
             <ArrowRight className="btn-icon" />
           </TrackedLink>
@@ -91,8 +97,13 @@ export default function PricingPage({ params }: { params: { locale: Locale } }) 
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                  {!isProven(o) ? <ProposalCta locale={locale} dict={dict} area={o.slug} location="pricing" variant="link" /> : null}
-                  <Link href={href(locale, `/solutions/${o.slug}`)} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-dark hover:underline">
+                  {!isProven(o) ? (
+                    <ProposalCta locale={locale} dict={dict} area={o.slug} location="pricing" variant="link" />
+                  ) : null}
+                  <Link
+                    href={href(locale, `/solutions/${o.slug}`)}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-brand-teal-dark hover:underline"
+                  >
                     {dict.common.learnMore}
                     <span className="sr-only"> – {o.title[locale]}</span>
                     <ArrowRight className="btn-icon h-4 w-4" aria-hidden />
@@ -104,7 +115,10 @@ export default function PricingPage({ params }: { params: { locale: Locale } }) 
                   <Link
                     key={p.id}
                     href={href(locale, `/solutions/${o.slug}#packages`)}
-                    className={cn("flex flex-col rounded-2xl border bg-background p-6 hover:shadow-md", p.recommended && "border-2 border-brand-orange")}
+                    className={cn(
+                      "flex flex-col rounded-2xl border bg-background p-6 hover:shadow-md",
+                      p.recommended && "border-2 border-brand-orange",
+                    )}
                   >
                     <p className="font-bold text-brand-navy">{p.name[locale]}</p>
                     <p className="mt-1 flex-1 text-sm text-muted-foreground">{p.scope[locale]}</p>

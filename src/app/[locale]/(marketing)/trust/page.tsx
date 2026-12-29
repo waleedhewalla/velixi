@@ -13,7 +13,10 @@ import { Button } from "@/components/ui/button";
 // Gap 3 (PDPL) & gap 5 – where data lives and how it is protected. Controls listed
 // here mirror what the platform actually implements (see README → Security).
 const copy = {
-  title: { en: "Trust & Data Residency – Egypt-Hosted and On-Premise AI", ar: "الثقة وإقامة البيانات – ذكاء اصطناعي مستضاف في مصر أو داخل المصنع" },
+  title: {
+    en: "Trust & Data Residency – Egypt-Hosted and On-Premise AI",
+    ar: "الثقة وإقامة البيانات – ذكاء اصطناعي مستضاف في مصر أو داخل المصنع",
+  },
   description: {
     en: "Where your data lives and how it is protected: EU, Egypt-hosted, in-Kingdom or on-premise AI, tenant isolation, encryption, audit logs and SSO.",
     ar: "أين تعيش بياناتك وكيف تُحمى: ذكاء اصطناعي في الاتحاد الأوروبي أو مستضاف في مصر أو داخل المملكة أو داخل المصنع، مع عزل البيانات والتشفير وسجلات التدقيق والدخول الموحد.",
@@ -25,10 +28,19 @@ const copy = {
   },
   controlsTitle: { en: "Security controls", ar: "ضوابط الأمان" },
   controls: [
-    { en: "Each customer's data isolated with database row-level security", ar: "بيانات كل عميل معزولة بأمان على مستوى الصف في قاعدة البيانات" },
+    {
+      en: "Each customer's data isolated with database row-level security",
+      ar: "بيانات كل عميل معزولة بأمان على مستوى الصف في قاعدة البيانات",
+    },
     { en: "Encryption at rest (AES-256) and in transit (TLS)", ar: "تشفير أثناء التخزين (AES-256) وأثناء النقل (TLS)" },
-    { en: "Enterprise single sign-on (SAML / OIDC), passkeys and two-step verification", ar: "دخول موحد للمؤسسات (SAML / OIDC) ومفاتيح مرور وتحقق بخطوتين" },
-    { en: "Audit log of logins, exports and product access, kept for 2 years", ar: "سجل تدقيق لعمليات الدخول والتصدير والوصول للمنتجات لمدة عامين" },
+    {
+      en: "Enterprise single sign-on (SAML / OIDC), passkeys and two-step verification",
+      ar: "دخول موحد للمؤسسات (SAML / OIDC) ومفاتيح مرور وتحقق بخطوتين",
+    },
+    {
+      en: "Audit log of logins, exports and product access, kept for 2 years",
+      ar: "سجل تدقيق لعمليات الدخول والتصدير والوصول للمنتجات لمدة عامين",
+    },
     { en: "Read-only access to shop-floor systems by default", ar: "صلاحية قراءة فقط لأنظمة أرض المصنع افتراضياً" },
     { en: "Your data is never used to train shared models", ar: "لا تُستخدم بياناتك أبداً لتدريب نماذج مشتركة" },
   ],
@@ -51,7 +63,10 @@ const copy = {
     ar: "نوقّع اتفاقية معالجة بيانات مع كل عميل تغطي أغراض المعالجة والمعالجين الفرعيين وموقع الاستضافة والإبلاغ عن الاختراقات والحذف. اطلب نموذجنا قبل المكالمة الأولى.",
   },
   dpaCta: { en: "Request the DPA template", ar: "اطلب نموذج الاتفاقية" },
-  cta: { en: "Bring your IT and legal team to the first call.", ar: "أحضر فريق تقنية المعلومات والفريق القانوني إلى المكالمة الأولى." },
+  cta: {
+    en: "Bring your IT and legal team to the first call.",
+    ar: "أحضر فريق تقنية المعلومات والفريق القانوني إلى المكالمة الأولى.",
+  },
 };
 
 export function generateMetadata({ params }: { params: { locale: Locale } }) {
@@ -120,7 +135,9 @@ export default function TrustPage({ params }: { params: { locale: Locale } }) {
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {certifications.map((c) => (
               <li key={c.id} className="rounded-2xl border bg-background p-6">
-                <p className="font-bold text-brand-navy" dir="ltr">{c.name}</p>
+                <p className="font-bold text-brand-navy" dir="ltr">
+                  {c.name}
+                </p>
                 <p className="mt-2 inline-flex rounded-md bg-muted px-2 py-0.5 text-xs font-bold text-foreground/80">
                   {copy.status[c.status][locale]}
                   {c.target ? ` · ${copy.target[locale]}: ${c.target[locale]}` : ""}
@@ -148,14 +165,25 @@ export default function TrustPage({ params }: { params: { locale: Locale } }) {
             <h2 className="text-xl font-bold">{copy.dpaTitle[locale]}</h2>
             <p className="mt-3 text-sm text-white/80">{copy.dpaBody[locale]}</p>
             <Button asChild variant="inverse" className="mt-6">
-              <a href={`mailto:${site.email}?subject=${encodeURIComponent(locale === "ar" ? "طلب نموذج اتفاقية معالجة البيانات" : "DPA template request")}`}>{copy.dpaCta[locale]}</a>
+              <a
+                href={`mailto:${site.email}?subject=${encodeURIComponent(locale === "ar" ? "طلب نموذج اتفاقية معالجة البيانات" : "DPA template request")}`}
+              >
+                {copy.dpaCta[locale]}
+              </a>
             </Button>
           </div>
         </div>
       </section>
       <section className="section pt-0">
         <div className="container">
-          <SectionHeading title={dict.footer.privacy} lead={locale === "ar" ? "للتفاصيل الكاملة حول كيفية التعامل مع البيانات الشخصية." : "For full details on how personal data is handled."} />
+          <SectionHeading
+            title={dict.footer.privacy}
+            lead={
+              locale === "ar"
+                ? "للتفاصيل الكاملة حول كيفية التعامل مع البيانات الشخصية."
+                : "For full details on how personal data is handled."
+            }
+          />
           <p className="mt-4 text-center">
             <Link href={`/${locale}/privacy-policy`} className="font-semibold text-brand-teal-dark hover:underline">
               {dict.footer.privacy}

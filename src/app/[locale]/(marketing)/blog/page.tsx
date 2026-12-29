@@ -5,7 +5,7 @@ import { getPosts } from "@/content/blog";
 import { href, pageMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { categoryArt } from "@/content/art";
+import { postCover } from "@/content/art";
 import { CardArt } from "@/components/site/art-image";
 import { Breadcrumbs, PageHero } from "@/components/site/sections";
 
@@ -50,7 +50,7 @@ export default async function BlogIndex({ params }: { params: { locale: Locale }
         <div className="container grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
             <article key={p.slug} className="card-dark lift group relative flex flex-col overflow-hidden rounded-2xl">
-              {categoryArt[p.category.en] ? <CardArt a={categoryArt[p.category.en]} /> : null}
+              <CardArt a={postCover(p)} />
               <div className="flex flex-1 flex-col p-7">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <Badge variant="teal">{p.category[locale]}</Badge>

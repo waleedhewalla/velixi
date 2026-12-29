@@ -62,7 +62,12 @@ export default function ContactPage({ params }: { params: { locale: Locale } }) 
             <h2 className="text-xl font-bold text-brand-navy">{copy.direct[locale]}</h2>
             {wa ? (
               <Button asChild variant="whatsapp" className="w-full">
-                <TrackedAnchor href={wa} target="_blank" rel="noopener noreferrer" event={{ name: "whatsapp_click", params: { location: "contact_page" } }}>
+                <TrackedAnchor
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  event={{ name: "whatsapp_click", params: { location: "contact_page" } }}
+                >
                   <WhatsAppIcon className="h-5 w-5" />
                   {dict.cta.whatsapp}
                 </TrackedAnchor>
@@ -70,7 +75,10 @@ export default function ContactPage({ params }: { params: { locale: Locale } }) 
             ) : null}
             {wa ? (
               <p className="text-center text-sm text-muted-foreground">
-                WhatsApp · <span dir="ltr" className="font-semibold text-foreground">{whatsappDisplay()}</span>
+                WhatsApp ·{" "}
+                <span dir="ltr" className="font-semibold text-foreground">
+                  {whatsappDisplay()}
+                </span>
               </p>
             ) : null}
             <a href={`mailto:${site.email}`} className="flex items-center gap-3 rounded-xl border p-4 hover:bg-muted">
@@ -82,7 +90,9 @@ export default function ContactPage({ params }: { params: { locale: Locale } }) 
               {site.city[locale]}
             </p>
             <div className="pt-2">
-              <h3 className="text-sm font-semibold text-brand-navy">{locale === "ar" ? "تابعنا على منصات التواصل" : "Follow us"}</h3>
+              <h3 className="text-sm font-semibold text-brand-navy">
+                {locale === "ar" ? "تابعنا على منصات التواصل" : "Follow us"}
+              </h3>
               <SocialLinks locale={locale} variant="cards" className="mt-3" />
             </div>
           </aside>

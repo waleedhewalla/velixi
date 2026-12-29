@@ -27,7 +27,9 @@ export default function MarketingLayout({ children, params }: { children: React.
         locale={params.locale}
         bookHref={href(params.locale, "/demo")}
         bookLabel={dict.cta.bookDemoShort}
-        whatsappHref={whatsappHref(params.locale === "ar" ? "مرحباً، أود حجز مراجعة لمصنعي" : "Hi, I'd like to book a plant review")}
+        whatsappHref={whatsappHref(
+          params.locale === "ar" ? "مرحباً، أود حجز مراجعة لمصنعي" : "Hi, I'd like to book a plant review",
+        )}
         whatsappLabel={dict.cta.whatsapp}
       />
       <BackToTop label={dict.common.backToTop} />

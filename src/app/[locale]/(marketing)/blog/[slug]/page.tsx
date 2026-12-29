@@ -10,7 +10,7 @@ import { getCaseStudy } from "@/content/case-studies";
 import { href, pageMetadata } from "@/lib/seo";
 import { articleSchema } from "@/lib/schema";
 import { absoluteUrl, asset, formatDate } from "@/lib/utils";
-import { artSmall, categoryArt } from "@/content/art";
+import { artSmall, postCover } from "@/content/art";
 import { ShareButtons } from "@/components/site/share-buttons";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -119,7 +119,7 @@ function RenderBlock({ block, locale }: { block: Block; locale: Locale }) {
 export default async function BlogPost({ params }: { params: { locale: Locale; slug: string } }) {
   const post = await getPost(params.slug);
   if (!post) notFound();
-  const cover = categoryArt[post.category.en];
+  const cover = postCover(post);
   const locale = params.locale;
   const dict = getDictionary(locale);
   const more = (await getPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);

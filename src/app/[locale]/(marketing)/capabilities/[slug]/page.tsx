@@ -3,7 +3,14 @@ import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowRight, Check, Database, Sparkles } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { accentClasses, getCapability, isCapabilityProven, getServiceModel, listCapabilities, offeringsForCapability } from "@/content/catalog";
+import {
+  accentClasses,
+  getCapability,
+  isCapabilityProven,
+  getServiceModel,
+  listCapabilities,
+  offeringsForCapability,
+} from "@/content/catalog";
 import { caseStudies } from "@/content/case-studies";
 import { href, pageMetadata } from "@/lib/seo";
 import { capabilitySchema } from "@/lib/schema";
@@ -24,7 +31,13 @@ export function generateMetadata({ params }: { params: { locale: Locale; slug: s
   const c = getCapability(params.slug);
   if (!c) return {};
   const l = params.locale;
-  return pageMetadata({ locale: l, path: `/capabilities/${c.slug}`, title: c.seo.title[l], description: c.seo.description[l], keywords: c.seo.keywords[l] });
+  return pageMetadata({
+    locale: l,
+    path: `/capabilities/${c.slug}`,
+    title: c.seo.title[l],
+    description: c.seo.description[l],
+    keywords: c.seo.keywords[l],
+  });
 }
 
 export default function CapabilityPage({ params }: { params: { locale: Locale; slug: string } }) {
@@ -128,7 +141,10 @@ export default function CapabilityPage({ params }: { params: { locale: Locale; s
                 <Link
                   key={id}
                   href={href(locale, "/demo") + `?interest=${id}&area=${cap.slug}`}
-                  className={cn("w-full rounded-2xl border-t-4 bg-card p-6 shadow-sm hover:shadow-md md:w-80", accentClasses[m.accent].border)}
+                  className={cn(
+                    "w-full rounded-2xl border-t-4 bg-card p-6 shadow-sm hover:shadow-md md:w-80",
+                    accentClasses[m.accent].border,
+                  )}
                 >
                   <span className="flex items-center gap-2 text-lg font-bold text-brand-navy">
                     <Icon name={m.icon} className={cn("h-5 w-5", accentClasses[m.accent].text)} />
@@ -151,7 +167,11 @@ export default function CapabilityPage({ params }: { params: { locale: Locale; s
             <SectionHeading title={dict.nav.caseStudies} />
             <div className="mx-auto mt-8 grid max-w-3xl gap-4">
               {stories.map((cs) => (
-                <Link key={cs.slug} href={href(locale, `/case-studies/${cs.slug}`)} className="rounded-2xl border bg-background p-6 hover:shadow-md">
+                <Link
+                  key={cs.slug}
+                  href={href(locale, `/case-studies/${cs.slug}`)}
+                  className="rounded-2xl border bg-background p-6 hover:shadow-md"
+                >
                   <p className="text-sm font-semibold text-brand-teal-dark">{locale === "ar" ? cs.clientAr : cs.client}</p>
                   <p className="mt-1 text-lg font-bold text-brand-navy">{cs.title[locale]}</p>
                 </Link>
@@ -167,7 +187,10 @@ export default function CapabilityPage({ params }: { params: { locale: Locale; s
           <ul className="mt-4 flex flex-wrap gap-3">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link href={href(locale, `/capabilities/${o.slug}`)} className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium hover:bg-muted">
+                <Link
+                  href={href(locale, `/capabilities/${o.slug}`)}
+                  className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium hover:bg-muted"
+                >
                   <Icon name={o.icon} className={cn("h-4 w-4", accentClasses[o.accent].text)} />
                   {o.title[locale]}
                 </Link>
@@ -177,7 +200,15 @@ export default function CapabilityPage({ params }: { params: { locale: Locale; s
         </div>
       </section>
 
-      <FinalCta locale={locale} dict={dict} title={cap.title[locale]} body={cap.summary[locale]} query={{ area: cap.slug }} location={`capability_${cap.slug}`} proposal={!isCapabilityProven(cap.slug)} />
+      <FinalCta
+        locale={locale}
+        dict={dict}
+        title={cap.title[locale]}
+        body={cap.summary[locale]}
+        query={{ area: cap.slug }}
+        location={`capability_${cap.slug}`}
+        proposal={!isCapabilityProven(cap.slug)}
+      />
     </>
   );
 }

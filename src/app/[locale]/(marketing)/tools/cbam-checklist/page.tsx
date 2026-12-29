@@ -13,7 +13,10 @@ import { CbamChecklist } from "@/components/site/cbam-checklist";
 const labels = {
   ready: { en: "Readiness", ar: "الجاهزية" },
   gaps: { en: "Open gaps", ar: "الفجوات المفتوحة" },
-  allSet: { en: "Everything ticked – worth confirming with your verifier.", ar: "كل البنود مكتملة – يستحسن التأكيد مع جهة التحقق." },
+  allSet: {
+    en: "Everything ticked – worth confirming with your verifier.",
+    ar: "كل البنود مكتملة – يستحسن التأكيد مع جهة التحقق.",
+  },
   book: { en: "Close my gaps with an expert", ar: "أغلق الفجوات مع خبير" },
   print: { en: "Print / save PDF", ar: "اطبع / احفظ PDF" },
   whatsapp: { en: "WhatsApp my result to an expert", ar: "أرسل نتيجتي لخبير عبر واتساب" },
@@ -51,7 +54,12 @@ export default function CbamChecklistPage({ params }: { params: { locale: Locale
         <div className="container">
           <h2 className="sr-only">{t.title[locale]}</h2>
           <CbamChecklist
-            data={{ groups: t.groups.map((g) => ({ title: g.title[locale], items: g.items.map((i) => ({ id: i.id, text: i.text[locale] })) })) }}
+            data={{
+              groups: t.groups.map((g) => ({
+                title: g.title[locale],
+                items: g.items.map((i) => ({ id: i.id, text: i.text[locale] })),
+              })),
+            }}
             labels={{
               ready: labels.ready[locale],
               gaps: labels.gaps[locale],
@@ -74,7 +82,14 @@ export default function CbamChecklistPage({ params }: { params: { locale: Locale
             <p className="mt-3 text-muted-foreground">{reviewCopy.body[locale]}</p>
           </div>
           <div className="rounded-2xl border bg-card p-6">
-            <DemoForm locale={locale} dict={dict} areaOptions={demoAreaOptions(locale, dict)} defaultInterest="consult" defaultArea="cbam-emissions-reporting" source={`tool:${t.slug}`} />
+            <DemoForm
+              locale={locale}
+              dict={dict}
+              areaOptions={demoAreaOptions(locale, dict)}
+              defaultInterest="consult"
+              defaultArea="cbam-emissions-reporting"
+              source={`tool:${t.slug}`}
+            />
           </div>
         </div>
       </section>

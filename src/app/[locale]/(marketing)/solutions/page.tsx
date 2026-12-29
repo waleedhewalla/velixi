@@ -66,7 +66,10 @@ export default function SolutionsPage({ params }: { params: { locale: Locale } }
           <ul className="mt-3 flex flex-wrap gap-2">
             {listDepartments().map((d) => (
               <li key={d.slug}>
-                <Link href={href(locale, `/departments/${d.slug}`)} className="inline-flex items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm font-medium hover:bg-muted">
+                <Link
+                  href={href(locale, `/departments/${d.slug}`)}
+                  className="inline-flex items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm font-medium hover:bg-muted"
+                >
                   <Icon name={d.icon} className={cn("h-4 w-4", accentClasses[d.accent].text)} />
                   {d.title[locale]}
                 </Link>

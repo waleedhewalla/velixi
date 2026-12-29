@@ -13,7 +13,10 @@ const meta = {
     en: "AI for every manufacturing department: production, S&OP, quality, maintenance, supply chain, finance and costing, sales, HR and the executive team.",
     ar: "ذكاء اصطناعي لكل إدارة في المصنع: الإنتاج وS&OP والجودة والصيانة وسلسلة الإمداد والمالية والتكاليف والمبيعات والموارد البشرية والإدارة العليا.",
   },
-  cta: { en: "Not sure where to start? We'll help you pick the first department.", ar: "لست متأكداً من أين تبدأ؟ سنساعدك في اختيار أول إدارة." },
+  cta: {
+    en: "Not sure where to start? We'll help you pick the first department.",
+    ar: "لست متأكداً من أين تبدأ؟ سنساعدك في اختيار أول إدارة.",
+  },
 };
 
 export function generateMetadata({ params }: { params: { locale: Locale } }) {
@@ -27,7 +30,12 @@ export default function DepartmentsPage({ params }: { params: { locale: Locale }
   const all = listDepartments();
   return (
     <>
-      <JsonLd data={itemListSchema(all.map((d) => ({ name: d.title[locale], path: `/departments/${d.slug}` })), locale)} />
+      <JsonLd
+        data={itemListSchema(
+          all.map((d) => ({ name: d.title[locale], path: `/departments/${d.slug}` })),
+          locale,
+        )}
+      />
       <PageHero
         title={departmentCopy.hubTitle[locale]}
         lead={departmentCopy.hubLead[locale]}

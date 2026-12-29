@@ -3,7 +3,14 @@ import { notFound } from "next/navigation";
 import { AlertTriangle, Check, Gauge, Sparkles } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { accentClasses, getCapability, getDepartment, listDepartments, offeringsForDepartment, type Capability } from "@/content/catalog";
+import {
+  accentClasses,
+  getCapability,
+  getDepartment,
+  listDepartments,
+  offeringsForDepartment,
+  type Capability,
+} from "@/content/catalog";
 import { caseStudies } from "@/content/case-studies";
 import { tools } from "@/content/tools";
 import { getPosts } from "@/content/blog";
@@ -29,7 +36,14 @@ export function generateMetadata({ params }: { params: { locale: Locale; slug: s
   const d = getDepartment(params.slug);
   if (!d) return {};
   const l = params.locale;
-  return pageMetadata({ locale: l, ogImage: true, path: `/departments/${d.slug}`, title: d.seo.title[l], description: d.seo.description[l], keywords: d.seo.keywords[l] });
+  return pageMetadata({
+    locale: l,
+    ogImage: true,
+    path: `/departments/${d.slug}`,
+    title: d.seo.title[l],
+    description: d.seo.description[l],
+    keywords: d.seo.keywords[l],
+  });
 }
 
 const t = {
@@ -62,7 +76,11 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
   const tool = tools.find((x) => x.department === d.slug);
   // Articles that share an offering or use case with this department (SEO silo).
   const articles = (await getPosts())
-    .filter((p) => p.related.offerings.some((o) => d.offerings.includes(o)) || p.related.capabilities.some((c) => d.capabilities.includes(c)))
+    .filter(
+      (p) =>
+        p.related.offerings.some((o) => d.offerings.includes(o)) ||
+        p.related.capabilities.some((c) => d.capabilities.includes(c)),
+    )
     .slice(0, 3);
 
   return (
@@ -93,7 +111,9 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
             </h2>
             <ul className="mt-4 space-y-3">
               {d.pains[locale].map((p) => (
-                <li key={p} className="text-sm font-medium">“{p}”</li>
+                <li key={p} className="text-sm font-medium">
+                  “{p}”
+                </li>
               ))}
             </ul>
           </div>
@@ -118,7 +138,9 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
             </h2>
             <ul className="mt-4 space-y-3">
               {d.kpis[locale].map((k) => (
-                <li key={k} className="rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold">{k}</li>
+                <li key={k} className="rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold">
+                  {k}
+                </li>
               ))}
             </ul>
           </div>
@@ -128,7 +150,10 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
       {tool ? (
         <section className="pb-4">
           <div className="container">
-            <Link href={href(locale, `/tools/${tool.slug}`)} className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-brand-teal-dark/30 bg-brand-teal/5 p-6 hover:shadow-md">
+            <Link
+              href={href(locale, `/tools/${tool.slug}`)}
+              className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-brand-teal-dark/30 bg-brand-teal/5 p-6 hover:shadow-md"
+            >
               <span>
                 <span className="text-xs font-bold uppercase tracking-wide text-brand-teal-dark">{t.freeTool[locale]}</span>
                 <span className="mt-1 block text-lg font-bold text-brand-navy group-hover:underline">{tool.title[locale]}</span>
@@ -163,7 +188,14 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
                 <div key={r.title.en} className="w-full rounded-2xl border-2 border-dashed p-6 md:w-[26rem]">
                   <p className="text-lg font-bold text-brand-navy">{r.title[locale]}</p>
                   <p className="mt-2 text-sm text-muted-foreground">{r.body[locale]}</p>
-                  <ProposalCta locale={locale} dict={dict} area={d.slug} location={`department_${d.slug}_roadmap`} variant="link" className="mt-4" />
+                  <ProposalCta
+                    locale={locale}
+                    dict={dict}
+                    area={d.slug}
+                    location={`department_${d.slug}_roadmap`}
+                    variant="link"
+                    className="mt-4"
+                  />
                 </div>
               ))}
             </div>
@@ -193,7 +225,11 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
             <SectionHeading title={dict.nav.caseStudies} />
             <div className="mx-auto mt-8 grid max-w-3xl gap-4">
               {stories.map((cs) => (
-                <Link key={cs.slug} href={href(locale, `/case-studies/${cs.slug}`)} className="rounded-2xl border bg-background p-6 hover:shadow-md">
+                <Link
+                  key={cs.slug}
+                  href={href(locale, `/case-studies/${cs.slug}`)}
+                  className="rounded-2xl border bg-background p-6 hover:shadow-md"
+                >
                   <p className="text-sm font-semibold text-brand-teal-dark">{locale === "ar" ? cs.clientAr : cs.client}</p>
                   <p className="mt-1 text-lg font-bold text-brand-navy">{cs.title[locale]}</p>
                 </Link>
@@ -209,7 +245,11 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
             <SectionHeading title={t.articles[locale]} align="start" />
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {articles.map((p) => (
-                <Link key={p.slug} href={href(locale, `/blog/${p.slug}`)} className="group rounded-2xl border p-6 hover:shadow-md">
+                <Link
+                  key={p.slug}
+                  href={href(locale, `/blog/${p.slug}`)}
+                  className="group rounded-2xl border p-6 hover:shadow-md"
+                >
                   <p className="text-xs text-muted-foreground">
                     {p.category[locale]} · {formatDate(p.publishedAt, locale)}
                   </p>
@@ -228,7 +268,10 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
           <ul className="mt-4 flex flex-wrap gap-3">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link href={href(locale, `/departments/${o.slug}`)} className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium hover:bg-muted">
+                <Link
+                  href={href(locale, `/departments/${o.slug}`)}
+                  className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium hover:bg-muted"
+                >
                   <Icon name={o.icon} className={cn("h-4 w-4", accentClasses[o.accent].text)} />
                   {o.title[locale]}
                 </Link>
@@ -238,7 +281,14 @@ export default async function DepartmentPage({ params }: { params: { locale: Loc
         </div>
       </section>
 
-      <FinalCta locale={locale} dict={dict} title={d.title[locale]} body={d.summary[locale]} query={{ area: d.slug }} location={`department_${d.slug}`} />
+      <FinalCta
+        locale={locale}
+        dict={dict}
+        title={d.title[locale]}
+        body={d.summary[locale]}
+        query={{ area: d.slug }}
+        location={`department_${d.slug}`}
+      />
     </>
   );
 }

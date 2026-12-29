@@ -8,7 +8,10 @@ import { FundingBlock, ModelChoiceBlock } from "@/components/site/catalog-blocks
 // Gap 6 – Saudi Arabia landing page. Offerings come from the catalog (`regions` /
 // `fundingRoutes`); programmes from catalog/funding.ts. No eligibility promises.
 const copy = {
-  title: { en: "AI for Saudi Manufacturers – Future Factories & SIRI", ar: "الذكاء الاصطناعي للمصانع السعودية – مصانع المستقبل وSIRI" },
+  title: {
+    en: "AI for Saudi Manufacturers – Future Factories & SIRI",
+    ar: "الذكاء الاصطناعي للمصانع السعودية – مصانع المستقبل وSIRI",
+  },
   description: {
     en: "SIRI-aligned smart-factory assessments, AI planning, quality and maintenance for Saudi factories – with Arabic delivery and in-Kingdom hosting options.",
     ar: "تقييمات للمصنع الذكي متوافقة مع SIRI، وذكاء اصطناعي للتخطيط والجودة والصيانة للمصانع السعودية – بتنفيذ عربي وخيارات استضافة داخل المملكة.",
@@ -33,7 +36,9 @@ export default function KsaPage({ params }: { params: { locale: Locale } }) {
   const dict = getDictionary(locale);
   const start = regionalOfferings("sa");
   const startSlugs = new Set(start.map((o) => o.slug));
-  const more = listOfferings({ region: "sa" }).filter((o) => !startSlugs.has(o.slug) && !o.regions).slice(0, 6);
+  const more = listOfferings({ region: "sa" })
+    .filter((o) => !startSlugs.has(o.slug) && !o.regions)
+    .slice(0, 6);
   return (
     <>
       <PageHero
@@ -74,7 +79,13 @@ export default function KsaPage({ params }: { params: { locale: Locale } }) {
         </div>
       </section>
       <ModelChoiceBlock locale={locale} dict={dict} />
-      <FinalCta locale={locale} dict={dict} title={copy.cta[locale]} query={{ interest: "consult", area: "ksa-smart-factory-assessment" }} location="ksa" />
+      <FinalCta
+        locale={locale}
+        dict={dict}
+        title={copy.cta[locale]}
+        query={{ interest: "consult", area: "ksa-smart-factory-assessment" }}
+        location="ksa"
+      />
     </>
   );
 }

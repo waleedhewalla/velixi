@@ -83,7 +83,11 @@ export default function CaseStudyPage({ params }: { params: { locale: Locale; sl
             .map(getOffering)
             .filter((o): o is Offering => Boolean(o))
             .map((o) => (
-              <Link key={o.slug} href={href(locale, `/solutions/${o.slug}`)} className="rounded-full bg-white/10 px-3 py-1 hover:bg-white/20">
+              <Link
+                key={o.slug}
+                href={href(locale, `/solutions/${o.slug}`)}
+                className="rounded-full bg-white/10 px-3 py-1 hover:bg-white/20"
+              >
                 {o.title[locale]}
               </Link>
             ))}
@@ -95,7 +99,10 @@ export default function CaseStudyPage({ params }: { params: { locale: Locale; sl
             event={{ name: "case_study_download", params: { case_study: cs.slug } }}
           />
           <Button asChild size="lg">
-            <TrackedLink href={href(locale, "/demo")} event={{ name: "cta_click", params: { cta: "book_similar", location: "case_study_hero" } }}>
+            <TrackedLink
+              href={href(locale, "/demo")}
+              event={{ name: "cta_click", params: { cta: "book_similar", location: "case_study_hero" } }}
+            >
               {dict.cta.bookSimilar}
               <ArrowRight className="btn-icon" />
             </TrackedLink>
@@ -160,7 +167,10 @@ export default function CaseStudyPage({ params }: { params: { locale: Locale; sl
           <ol className="mt-6 space-y-6 border-s-2 border-brand-teal ps-6">
             {cs.results.map((r) => (
               <li key={r.period.en} className="relative">
-                <span className="absolute -start-[33px] top-1.5 h-4 w-4 rounded-full border-4 border-background bg-brand-teal" aria-hidden />
+                <span
+                  className="absolute -start-[33px] top-1.5 h-4 w-4 rounded-full border-4 border-background bg-brand-teal"
+                  aria-hidden
+                />
                 <p className="font-bold text-brand-navy">{r.period[locale]}</p>
                 <p className="mt-1 text-muted-foreground">{r.body[locale]}</p>
               </li>
@@ -175,7 +185,13 @@ export default function CaseStudyPage({ params }: { params: { locale: Locale; sl
       </article>
 
       <div className="print:hidden">
-        <FinalCta locale={locale} dict={dict} title={labels.similar[locale]} body={labels.similarBody[locale]} location="case_study_final" />
+        <FinalCta
+          locale={locale}
+          dict={dict}
+          title={labels.similar[locale]}
+          body={labels.similarBody[locale]}
+          location="case_study_final"
+        />
       </div>
     </>
   );

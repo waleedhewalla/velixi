@@ -72,5 +72,18 @@ export const categoryArt: Record<string, Art> = {
   ),
 };
 
+/** Per-article covers that override the category cover (keyed by slug). */
+export const postArt: Record<string, Art> = {
+  "egypt-pdpl-where-your-ai-runs": cover(
+    "data-protection",
+    "3D illustration of a local data centre whose data streams stay inside a glowing boundary, under a padlock",
+    "رسم ثلاثي الأبعاد لمركز بيانات محلي تبقى تدفقات بياناته داخل حدود مضيئة أسفل قفل",
+  ),
+};
+
+/** Cover for a post: its own artwork, else its category's. */
+export const postCover = (p: { slug: string; category: { en: string } }): Art | undefined =>
+  postArt[p.slug] ?? categoryArt[p.category.en];
+
 /** The 768-px copy of an artwork, for srcSet. */
 export const artSmall = (src: string) => src.replace(/\.webp$/, "-768.webp");
