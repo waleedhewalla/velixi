@@ -21,6 +21,16 @@ rm -rf src/middleware.ts src/app/api src/app/auth "src/app/[locale]/portal" "src
 # Per-page social cards in nested dynamic routes aren't supported by `output: export`;
 # the preview falls back to the locale card (see ogImage in lib/seo.ts).
 find "src/app/[locale]/(marketing)" -mindepth 2 -name "opengraph-image.tsx" -delete
+# GitHub Pages serves /404.html for unknown paths: render the localized 404 as a
+# real page so it carries the site's header, footer and styling.
+mkdir -p "src/app/[locale]/(marketing)/page-not-found"
+cat > "src/app/[locale]/(marketing)/page-not-found/page.tsx" <<'TSX'
+import { NotFoundBody } from "@/components/site/not-found-body";
+export const metadata = { title: "404", robots: { index: false, follow: false } };
+export default function PageNotFound() {
+  return <NotFoundBody />;
+}
+TSX
 
 PREVIEW_EXPORT=1 PREVIEW_BASE_PATH="$BASE" NEXT_PUBLIC_PREVIEW=1 \
   NEXT_PUBLIC_SITE_URL="https://${OWNER}.github.io${BASE}" \
@@ -32,6 +42,7 @@ cat > out/index.html <<HTML
 <meta http-equiv="refresh" content="0; url=${BASE}/ar/"><link rel="canonical" href="${BASE}/ar/">
 <title>VELIXI</title></head><body><a href="${BASE}/ar/">VELIXI</a></body></html>
 HTML
+cp out/ar/page-not-found.html out/404.html 2>/dev/null || cp out/ar/page-not-found/index.html out/404.html
 touch out/.nojekyll   # serve the _next/ folder as-is
 
 rm -rf "$ROOT/docs"

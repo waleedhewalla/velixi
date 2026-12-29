@@ -34,6 +34,7 @@ import { DownloadButton } from "./download-button";
 import { RoiCalculator } from "./roi-calculator";
 import { ProposalCta, proposalHref } from "./proposal-cta";
 import { offeringArt } from "@/content/art";
+import { LivePlanBoard } from "./live-plan-board";
 import { HeroArt } from "@/components/site/art-image";
 import { CommitmentBlock, FundingBlock, ModelChoiceBlock, PackagesSection } from "./catalog-blocks";
 
@@ -44,6 +45,28 @@ import { CommitmentBlock, FundingBlock, ModelChoiceBlock, PackagesSection } from
  * with just problems + features gets a clean page, and a mature product with
  * metrics, ROI, FAQs and a case study gets the full treatment – same template.
  */
+/** Copy for the live re-plan section on the IPE page. */
+const REPLAN = {
+  en: {
+    eyebrow: "Try it here",
+    title: "Break the plan. Watch IPE fix it.",
+    steps: [
+      "Press “Simulate a breakdown” – the welding line goes down mid-week.",
+      "IPE moves the affected jobs to the capacity that is still free.",
+      "Priority orders keep their dates, and planners see exactly what moved.",
+    ],
+  },
+  ar: {
+    eyebrow: "جرّبه هنا",
+    title: "اكسر الخطة، وشاهد IPE يصلحها.",
+    steps: [
+      "اضغط «حاكِ توقف ماكينة» – يتوقف خط اللحام في منتصف الأسبوع.",
+      "ينقل IPE الأوامر المتأثرة إلى الطاقة المتاحة.",
+      "تحافظ الطلبات العاجلة على مواعيدها، ويرى المخططون ما الذي تغيّر بالضبط.",
+    ],
+  },
+} as const;
+
 export async function OfferingPage({ offering: o, locale }: { offering: Offering; locale: Locale }) {
   const dict = getDictionary(locale);
   const c = accentClasses[o.accent];
@@ -161,6 +184,29 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
         </div>
       </section>
 
+      {/* LIVE RE-PLAN – the interactive plan board, on the planning engine's own page. */}
+      {o.slug === "ai-production-scheduling" ? (
+        <section className="section border-b border-white/[0.06]" aria-labelledby="replan-title">
+          <div className="container grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+            <div>
+              <p className="eyebrow">{REPLAN[locale].eyebrow}</p>
+              <h2 id="replan-title" className="h-section mt-4 text-brand-navy">
+                {REPLAN[locale].title}
+              </h2>
+              <ol className="mt-8 space-y-5">
+                {REPLAN[locale].steps.map((s, i) => (
+                  <li key={s} className="flex gap-4">
+                    <span className="font-mono text-xs text-signal" dir="ltr">{`0${i + 1}`}</span>
+                    <span className="text-muted-foreground">{s}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <LivePlanBoard locale={locale} />
+          </div>
+        </section>
+      ) : null}
+
       {/* PRODUCT SCREENSHOTS (optional) – real UI, sample data. */}
       {o.media?.length || o.video ? (
         <section id="product" className="section scroll-mt-20">
@@ -196,7 +242,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
       <section className="section">
         <div className="container">
           <SectionHeading eyebrow={dict.common.symptoms} title={dict.common.problemsWeSolve} />
-          <ul className="mt-10 flex flex-wrap justify-center gap-4">
+          <ul className="mt-10 flex flex-wrap gap-4">
             {o.problems[locale].map((p) => (
               <li key={p} className="flex w-full gap-3 rounded-xl border bg-surface-subtle p-6 md:w-80">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-brand-red" aria-hidden />

@@ -22,16 +22,17 @@ export default function AuthLayout({ children, params }: { children: React.React
           {children}
         </main>
       </div>
-      <aside className="hero-bg relative hidden overflow-hidden lg:flex lg:items-end">
-        <div className="grid-pattern absolute inset-0" aria-hidden />
+      <aside className="hero-bg relative isolate hidden overflow-hidden lg:flex lg:items-end">
+        <div className="hero-home__spot absolute inset-0 -z-10" aria-hidden />
+        <div className="plan-grid absolute inset-0 -z-10" aria-hidden />
         <div className="relative p-12 text-white">
-          <p className="text-sm font-semibold text-brand-teal-light">{dict.brand.tagline}</p>
-          <p className="mt-3 max-w-md text-3xl font-bold leading-snug">
+          <p className="eyebrow">{dict.brand.tagline}</p>
+          <p className="mt-4 max-w-md font-display text-3xl font-semibold leading-snug">
             {params.locale === "ar"
               ? "دخول واحد إلى IPE – بأمان مؤسسي."
               : "One sign-in for IPE – with enterprise-grade security."}
           </p>
-          <p className="mt-4 text-sm text-white/70">
+          <p className="mt-4 font-mono text-xs leading-6 text-white/70">
             {params.locale === "ar"
               ? "دخول موحد SAML/OIDC · مفاتيح المرور · مصادقة ثنائية · عزل البيانات على مستوى الصف"
               : "SAML/OIDC SSO · Passkeys · MFA · Row-level data isolation"}
