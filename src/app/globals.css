@@ -303,3 +303,17 @@ html.motion main section[data-reveal] :is(.grid, ul, ol) > :nth-child(n + 6) { t
 }
 /* Two-tone display titles: the second line takes the accent. */
 .title-accent { color: #FF9A40; }
+
+/* Home hero artwork: faded edges blend the render into the stage; slow float. */
+.hero-art img {
+  -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 58%, transparent 82%);
+  mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 58%, transparent 82%);
+  animation: hero-float 9s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art img { animation: none; }
+}

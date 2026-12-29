@@ -119,6 +119,10 @@ export const home = {
     tag: { en: "Case study", ar: "دراسة حالة" },
     cta: { en: "Explore case studies", ar: "استكشف دراسات الحالة" },
   },
+  heroArt: {
+    en: "3D illustration of a smart factory whose machines are connected to a glowing AI planning core",
+    ar: "رسم ثلاثي الأبعاد لمصنع ذكي ترتبط ماكيناته بنواة تخطيط مضيئة تعمل بالذكاء الاصطناعي",
+  },
   integratesLabel: { en: "Works with your systems", ar: "يعمل مع أنظمتك" },
   picker: {
     tablist: { en: "Choose your department", ar: "اختر إدارتك" },

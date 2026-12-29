@@ -111,9 +111,25 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
               )}
             </div>
           </div>
+          {/* 3D artwork: the plant connected to an AI planning core. Edges fade into the
+              stage; it floats gently (off with reduced motion). */}
+          <div className="hero-art mx-auto mt-6 max-w-5xl md:-mt-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset("/images/hero/smart-factory.webp")}
+              srcSet={`${asset("/images/hero/smart-factory-768.webp")} 768w, ${asset("/images/hero/smart-factory.webp")} 1536w`}
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              width={1536}
+              height={1024}
+              alt={home.heroArt[locale]}
+              decoding="async"
+              fetchPriority="low"
+              className="block h-auto w-full"
+            />
+          </div>
           {/* Systems strip – the platforms IPE connects to (not customer logos). */}
           {systems.length ? (
-            <div className="mx-auto mt-16 max-w-4xl border-t border-white/[0.07] pt-8 md:mt-20">
+            <div className="mx-auto mt-4 max-w-4xl border-t border-white/[0.07] pt-8 md:mt-6">
               <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
                 {home.integratesLabel[locale]}
               </p>
