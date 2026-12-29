@@ -41,7 +41,9 @@ export const experiments: Experiment[] = [
   },
   {
     id: "homeorder",
-    status: "preview",
+    // Ended: the home page was rebuilt around one platform section, so there is
+    // no separate showcase/picker order left to test.
+    status: "ended",
     weights: [50, 50],
     hypothesis: "Showing real product screens before the department picker raises trust and bookings.",
     metric: "Bookings per home-page visitor; scroll depth",

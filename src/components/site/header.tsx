@@ -52,19 +52,21 @@ export function Header({ locale, dict, nav }: { locale: Locale; dict: Dictionary
     };
   }, [menuOpen]);
 
+  // Core platform first (like a product-led site), then proof and company pages.
+  // Pricing and "How we work" stay in the Solutions menu and the footer.
   const links = [
-    { href: href(locale, "/services"), label: dict.nav.services },
-    { href: href(locale, "/pricing"), label: dict.nav.pricing },
+    { href: href(locale, "/solutions/ai-production-scheduling"), label: dict.nav.ipe },
     { href: href(locale, "/case-studies"), label: dict.nav.caseStudies },
     { href: href(locale, "/about"), label: dict.nav.about },
     { href: href(locale, "/blog"), label: dict.nav.blog },
+    { href: href(locale, "/contact"), label: dict.nav.contact },
   ];
 
   const isActive = (h: string) => pathname === h || pathname?.startsWith(`${h}/`);
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
         <span className="scroll-progress" aria-hidden />
         <a
           href="#main"
@@ -171,8 +173,9 @@ export function Header({ locale, dict, nav }: { locale: Locale; dict: Dictionary
                 href={l.href}
                 aria-current={isActive(l.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-2 py-2 text-sm font-medium hover:bg-muted xl:px-3",
-                  isActive(l.href) && "text-brand-teal-dark",
+                  "relative rounded-md px-2 py-2 text-sm font-medium text-foreground/75 transition-colors hover:text-foreground xl:px-3",
+                  isActive(l.href) &&
+                    "text-brand-orange after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#F26B1D]",
                 )}
               >
                 {l.label}
@@ -187,7 +190,7 @@ export function Header({ locale, dict, nav }: { locale: Locale; dict: Dictionary
                 {dict.nav.login}
               </Link>
             ) : null}
-            <Button asChild size="sm">
+            <Button asChild size="sm" className="px-5 text-xs uppercase tracking-[0.12em]">
               <TrackedLink
                 href={href(locale, "/demo")}
                 event={{

@@ -209,7 +209,7 @@ export function CalEmbed({ url, locale, interest, area, title }: { url: string; 
   }, [interest, area]);
 
   const iframeSrc = (pick?: string) => {
-    const q = new URLSearchParams({ embed: "true", layout: "month_view", theme: "light", locale });
+    const q = new URLSearchParams({ embed: "true", layout: "month_view", theme: "dark", locale });
     if (interest) q.set("metadata[interest]", interest);
     if (area) q.set("metadata[area]", area);
     if (pick) {

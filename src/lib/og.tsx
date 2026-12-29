@@ -20,7 +20,7 @@ export function renderOg({ eyebrow, title, footer }: { eyebrow: string; title: s
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(160deg, #0d1a33 0%, #1f3864 55%, #1a4d63 100%)",
+          background: "radial-gradient(ellipse 70% 60% at 90% 0%, rgba(242,107,29,0.28), transparent 60%), linear-gradient(170deg, #1b1615 0%, #151212 60%, #120f0f 100%)",
           color: "white",
           fontFamily: "sans-serif",
         }}

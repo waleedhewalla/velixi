@@ -21,7 +21,7 @@ export function LegalPage({ doc, path, locale }: { doc: LegalDoc; path: string; 
       <p className="mt-3 text-sm text-muted-foreground">
         {dict.common.updated} <time dateTime={doc.updated}>{formatDate(doc.updated, locale)}</time>
       </p>
-      <div className="prose prose-lg mt-10 max-w-none prose-headings:text-brand-navy">
+      <div className="prose prose-lg prose-invert mt-10 max-w-none prose-headings:text-brand-navy">
         {doc.sections.map((s) => (
           <section key={s.h.en}>
             <h2>{s.h[locale]}</h2>

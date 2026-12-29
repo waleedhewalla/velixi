@@ -343,7 +343,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
                     </Link>
                   </Button>
                 </div>
-                <MetricsBar metrics={starTransMetrics} locale={locale} tone="dark" className="md:!grid-cols-3" />
+                <MetricsBar metrics={starTransMetrics} locale={locale} tone="dark" />
               </div>
             </div>
             <div className="mx-auto mt-8 max-w-3xl">

@@ -4,30 +4,31 @@
 
 @layer base {
   :root {
-    /* Brand (spec §7.1) */
-    --color-primary: 222 51% 25%; /* Navy */
-    --color-accent: 179 57% 41%; /* Teal */
-    --color-cta: 22 79% 56%; /* Orange */
+    /* Dark "night" theme: warm near-black surfaces, one orange accent. */
+    --color-primary: 20 100% 40%; /* Orange (buttons) */
+    --color-accent: 22 100% 60%; /* Orange (text accents) */
+    --color-cta: 20 100% 40%;
 
     /* shadcn/ui semantic tokens */
-    --background: 0 0% 100%;
-    --foreground: 222 47% 14%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 14%;
+    --background: 0 8% 8%; /* #151212 */
+    --foreground: 30 13% 89%; /* #E8E4E0 */
+    --card: 0 7% 11%; /* #1D1919 */
+    --card-foreground: 30 13% 89%;
     --primary: var(--color-primary);
     --primary-foreground: 0 0% 100%;
-    --secondary: 179 57% 41%;
+    --secondary: 20 100% 40%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 216 33% 97%;
-    --muted-foreground: 218 15% 38%;
-    --accent: 179 57% 94%;
-    --accent-foreground: 222 51% 25%;
-    --destructive: 7 83% 41%;
+    --muted: 5 9% 12%; /* #221D1C */
+    --muted-foreground: 25 6% 64%; /* #A8A19C */
+    --accent: 20 40% 14%;
+    --accent-foreground: 30 13% 92%;
+    --destructive: 7 83% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 22% 88%;
-    --input: 214 22% 84%;
-    --ring: 179 57% 41%;
-    --radius: 0.5rem;
+    --border: 0 5% 18%; /* hairline on dark */
+    --input: 0 5% 24%;
+    --ring: 22 100% 55%;
+    --radius: 0.75rem;
+    color-scheme: dark;
   }
 
   * {
@@ -44,9 +45,8 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Arabic: Noto Sans Arabic first, looser leading for connected script */
+  /* Arabic: looser leading for connected script (Readex Pro covers both scripts) */
   html[lang^="ar"] body {
-    font-family: var(--font-arabic), var(--font-inter), system-ui, sans-serif;
     line-height: 1.8;
   }
   html[lang^="ar"] :is(h1, h2, h3, h4) {
@@ -83,33 +83,47 @@
     @apply py-16 md:py-24;
   }
 
+  /* Section label: outlined orange pill. */
   .eyebrow {
-    @apply text-sm font-semibold uppercase tracking-wider text-brand-teal-dark;
+    @apply inline-flex items-center rounded-full border border-[#F26B1D]/40 bg-[#F26B1D]/10 px-3 py-1 text-[11px] font-semibold uppercase leading-none tracking-[0.2em] text-brand-orange;
   }
   html[lang^="ar"] .eyebrow {
-    @apply normal-case tracking-normal;
+    @apply text-xs normal-case tracking-normal;
+  }
+  /* Short orange rule under section titles. */
+  .title-rule {
+    @apply mt-4 block h-0.5 w-10 rounded-full bg-gradient-to-r from-[#F26B1D] to-[#F26B1D]/30;
   }
 
+  /* Display and section titles: bold uppercase (Latin only; Arabic has no case). */
   .h-display {
-    @apply text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl;
+    @apply text-4xl font-bold uppercase leading-[1.08] md:text-5xl lg:text-[4.25rem];
   }
   /* Home hero statement: one line on desktop, shrinking just enough to fit the
-     viewport (19.2em = measured width of the English line plus a margin). */
+     viewport (25.6em = measured width of the uppercase English line plus a
+     margin). The h1 spans the full viewport width (see .hero-title). */
   @media (min-width: 1024px) {
     .hero-line-1 {
       white-space: nowrap;
-      font-size: min(1em, calc((100vw - 4rem) / 19.2));
+      font-size: min(1em, calc((100vw - 4rem) / 25.6));
+    }
+    /* Equal negative margins widen the box to the viewport in LTR and RTL alike. */
+    .hero-title {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      padding-inline: 2rem;
     }
   }
   .h-section {
-    @apply text-3xl font-bold tracking-tight md:text-4xl;
+    @apply text-3xl font-bold uppercase leading-tight md:text-[2.75rem];
   }
 
+  /* Dark stage for heroes and CTA bands: warm black with an ember glow. */
   .hero-bg {
     background:
-      radial-gradient(ellipse 80% 60% at 85% 0%, rgb(44 166 164 / 0.35), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 0% 100%, rgb(233 119 48 / 0.18), transparent 60%),
-      linear-gradient(160deg, #0d1a33 0%, #1f3864 55%, #1a4d63 100%);
+      radial-gradient(ellipse 70% 60% at 85% 0%, rgb(242 107 29 / 0.16), transparent 60%),
+      radial-gradient(ellipse 55% 50% at 0% 100%, rgb(242 107 29 / 0.08), transparent 60%),
+      linear-gradient(170deg, #1b1615 0%, #151212 55%, #120f0f 100%);
   }
 
   /* ── Motion (Track 5 polish) ───────────────────────────────────────────
@@ -124,8 +138,8 @@
     inset: -30%;
     pointer-events: none;
     background:
-      radial-gradient(40% 35% at 70% 30%, rgb(92 200 198 / 0.22), transparent 70%),
-      radial-gradient(35% 30% at 25% 70%, rgb(248 166 106 / 0.16), transparent 70%);
+      radial-gradient(40% 35% at 70% 30%, rgb(242 107 29 / 0.12), transparent 70%),
+      radial-gradient(35% 30% at 25% 70%, rgb(255 163 107 / 0.07), transparent 70%);
     /* No filter: blur – the gradients are already soft, and a blurred layer
        repainting every frame costs main-thread time on low-end phones. */
     animation: aurora 22s ease-in-out infinite alternate;
@@ -149,7 +163,7 @@
     display: none !important;
   }
   .hero-bg {
-    background: #1f3864 !important;
+    background: #151212 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -161,17 +175,16 @@
 
 /* ── Home hero ─────────────────────────────────────────────────────────── */
 .hero-home {
-  background:
-    linear-gradient(180deg, #0b1630 0%, #13254a 45%, #0d1a33 100%);
+  background: linear-gradient(180deg, #1a1514 0%, #151212 60%, #151212 100%);
 }
 /* Spotlight behind the headline + faint brand glows; the bottom fades into
    the navy-deep numbers band so the two read as one stage. */
 .hero-home__spot {
   background:
-    radial-gradient(60% 55% at 50% 38%, rgb(44 166 164 / 0.28), transparent 70%),
-    radial-gradient(35% 35% at 88% 12%, rgb(92 200 198 / 0.14), transparent 70%),
-    radial-gradient(30% 30% at 10% 90%, rgb(233 119 48 / 0.10), transparent 70%),
-    linear-gradient(180deg, transparent 70%, #0d1a33 100%);
+    radial-gradient(55% 50% at 50% 40%, rgb(242 107 29 / 0.14), transparent 70%),
+    radial-gradient(40% 40% at 92% 8%, rgb(242 107 29 / 0.16), transparent 70%),
+    radial-gradient(30% 30% at 8% 92%, rgb(255 163 107 / 0.06), transparent 70%),
+    linear-gradient(180deg, transparent 75%, #151212 100%);
 }
 .hero-home::before {
   content: "";
@@ -180,8 +193,8 @@
   z-index: -10;
   pointer-events: none;
   background:
-    radial-gradient(35% 30% at 70% 30%, rgb(92 200 198 / 0.14), transparent 70%),
-    radial-gradient(30% 25% at 25% 65%, rgb(248 166 106 / 0.10), transparent 70%);
+    radial-gradient(35% 30% at 70% 30%, rgb(242 107 29 / 0.09), transparent 70%),
+    radial-gradient(30% 25% at 25% 65%, rgb(255 163 107 / 0.05), transparent 70%);
   animation: aurora 24s ease-in-out infinite alternate;
 }
 .hero-home .grid-pattern {
@@ -196,7 +209,8 @@
   transform: scale(0.4);
   animation: twinkle 8s ease-in-out infinite;
 }
-.hero-light--teal { background: #7fe3e1; box-shadow: 0 0 10px 3px rgb(92 200 198 / 0.75), 0 0 28px 8px rgb(44 166 164 / 0.35); }
+/* "teal" lights are now soft warm-white stars to suit the dark theme. */
+.hero-light--teal { background: #fff3ea; box-shadow: 0 0 8px 2px rgb(255 240 230 / 0.6), 0 0 22px 6px rgb(255 200 170 / 0.18); }
 .hero-light--orange { background: #ffc08f; box-shadow: 0 0 10px 3px rgb(248 166 106 / 0.75), 0 0 28px 8px rgb(233 119 48 / 0.3); }
 .hero-light--white { background: #fff; box-shadow: 0 0 8px 2px rgb(255 255 255 / 0.7), 0 0 22px 6px rgb(255 255 255 / 0.2); }
 @keyframes twinkle {
@@ -256,10 +270,10 @@ html.motion main section[data-reveal] :is(.grid, ul, ol) > :nth-child(n + 6) { t
 
 /* Cards lift and glow slightly on hover. */
 .lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgb(31 56 100 / 0.35); }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(242 107 29 / 0.25); }
 
 /* Reading progress along the top of the header (browsers with scroll timelines). */
-.scroll-progress { position: absolute; inset: auto 0 -1px 0; height: 2px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #1f7d7b, #5cc8c6, #f8a66a); }
+.scroll-progress { position: absolute; inset: auto 0 -1px 0; height: 2px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #b03c00, #f26b1d, #ffa36b); }
 [dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
 @supports (animation-timeline: scroll()) {
   .scroll-progress { animation: progress linear both; animation-timeline: scroll(root); }
@@ -272,3 +286,20 @@ html.motion main section[data-reveal] :is(.grid, ul, ol) > :nth-child(n + 6) { t
   .btn-shine::after { display: none; }
   .lift:hover { transform: none; }
 }
+
+/* ── Dark-theme components ─────────────────────────────────────────────── */
+/* Raised card: hairline border, faint top highlight (cards, stat tiles). */
+.card-dark {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01)), #1b1717;
+}
+/* Product screenshot on stage: orange ember glow behind a framed image. */
+.glow-frame {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: #1b1717;
+  box-shadow: 0 40px 120px -40px rgb(242 107 29 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.4);
+}
+/* Two-tone display titles: the second line takes the accent. */
+.title-accent { color: #ff7a33; }

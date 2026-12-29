@@ -24,7 +24,7 @@ export default function OgImage({ params }: { params: { locale: Locale } }) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "linear-gradient(160deg, #0d1a33 0%, #1f3864 55%, #1a4d63 100%)",
+          background: "radial-gradient(ellipse 70% 60% at 90% 0%, rgba(242,107,29,0.28), transparent 60%), linear-gradient(170deg, #1b1615 0%, #151212 60%, #120f0f 100%)",
           color: "white",
           fontFamily: "sans-serif",
         }}
@@ -35,8 +35,8 @@ export default function OgImage({ params }: { params: { locale: Locale } }) {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.1 }}>AI-Powered Manufacturing Intelligence.</div>
-          <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.1, color: "#2CA6A4" }}>Built on Your Data.</div>
-          <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.1, color: "#E97730" }}>Embedded in Your ERP and Factory Systems.</div>
+          <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.1, color: "#FF7A33" }}>Built on Your Data.</div>
+          <div style={{ fontSize: 54, fontWeight: 800, lineHeight: 1.1, color: "#FF7A33" }}>Embedded in Your ERP and Factory Systems.</div>
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "rgba(255,255,255,0.75)" }}>{`${tagline} – Consult · Build · Integrate`}</div>
       </div>

@@ -31,11 +31,12 @@ const config: Config = {
           amber: "#E67E22",
           "amber-dark": "#9A4A0B",
         },
+        // Dark, warm "night" surfaces (makkook-inspired theme).
         surface: {
-          base: "#FFFFFF",
-          subtle: "#F5F7FA",
-          muted: "#E8ECF0",
-          dark: "#1A1A2E",
+          base: "#151212",
+          subtle: "#1A1616",
+          muted: "#2A2524",
+          dark: "#0F0C0C",
         },
         // shadcn/ui semantic tokens
         border: "hsl(var(--border))",
@@ -50,9 +51,56 @@ const config: Config = {
         accent: { DEFAULT: "hsl(var(--accent))", foreground: "hsl(var(--accent-foreground))" },
         card: { DEFAULT: "hsl(var(--card))", foreground: "hsl(var(--card-foreground))" },
       },
+      /*
+       * Dark theme: the brand tokens keep their names, but each utility gets the
+       * value that reads correctly on the dark surfaces. "navy" text becomes the
+       * heading colour, "navy" backgrounds become raised dark panels, and the
+       * teal/orange text accents become the bright orange used for links and
+       * labels. Every pair here is ≥ 4.5:1 on the page and card backgrounds.
+       */
+      textColor: {
+        brand: {
+          navy: "#F5F1ED",
+          "navy-dark": "#FFFFFF",
+          "navy-deep": "#FFFFFF",
+          teal: "#FF7A33",
+          "teal-dark": "#FF8A4C",
+          "teal-light": "#FFB07F",
+          orange: "#FF7A33",
+          "orange-dark": "#FF8A4C",
+          "orange-deep": "#FF8A4C",
+          "orange-light": "#FFA36B",
+          red: "#FF7A6B",
+          green: "#6FD69A",
+          purple: "#B9B3FF",
+          amber: "#FFB561",
+          "amber-dark": "#FFB561",
+        },
+      },
+      backgroundColor: {
+        brand: {
+          navy: "#221D1C",
+          "navy-dark": "#2B2524",
+          "navy-deep": "#110E0E",
+          teal: "#E35D17",
+          "teal-dark": "#CC4600",
+          orange: "#E35D17",
+          "orange-dark": "#CC4600",
+          "orange-deep": "#B03C00",
+        },
+      },
+      borderColor: {
+        brand: {
+          navy: "rgb(255 255 255 / 0.22)",
+          teal: "#F26B1D",
+          "teal-dark": "#F26B1D",
+          orange: "#F26B1D",
+          "orange-dark": "#F26B1D",
+        },
+      },
       fontFamily: {
-        sans: ["var(--font-inter)", "var(--font-arabic)", "system-ui", "sans-serif"],
-        arabic: ["var(--font-arabic)", "var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-readex)", "system-ui", "sans-serif"],
+        arabic: ["var(--font-readex)", "system-ui", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

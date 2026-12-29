@@ -52,7 +52,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   ];
 
   return (
-    <footer className="border-t bg-surface-subtle">
+    <footer className="border-t border-white/[0.06] bg-surface-dark">
       <div className="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-6">
         <div className="sm:col-span-2">
           <Logo />
@@ -61,12 +61,12 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <a href={`mailto:${site.email}`} className="mt-2 inline-block text-sm text-muted-foreground hover:text-foreground" dir="ltr">
             {site.email}
           </a>
-          <p className="mt-6 text-sm font-semibold text-brand-navy">{locale === "ar" ? "تابعنا" : "Follow us"}</p>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange">{locale === "ar" ? "تابعنا" : "Follow us"}</p>
           <SocialLinks locale={locale} className="mt-3" />
         </div>
         {columns.map((col) => (
           <div key={col.title}>
-            <h2 className="text-sm font-semibold text-brand-navy">{col.title}</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange">{col.title}</h2>
             <ul className="mt-4 space-y-3">
               {col.links.map((l) => (
                 <li key={l.href}>

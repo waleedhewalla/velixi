@@ -5,14 +5,14 @@ import { cn } from "@/lib/utils";
 
 // Variants follow spec §7.2 (Primary orange, Secondary navy outline, Ghost teal, Portal purple, Destructive red).
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97] [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97] [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "btn-shine bg-brand-orange-dark text-white shadow-sm hover:bg-brand-orange-deep",
-        secondary: "border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white",
-        inverse: "border-2 border-white/70 text-white hover:bg-white hover:text-brand-navy",
-        navy: "bg-brand-navy text-white hover:bg-brand-navy-dark",
+        primary: "btn-shine bg-brand-orange-dark text-white shadow-[0_10px_30px_-10px_rgb(242_107_29_/_0.6)] hover:bg-brand-orange-deep",
+        secondary: "border border-white/25 bg-white/[0.03] text-brand-navy hover:border-white/50 hover:bg-white/[0.08]",
+        inverse: "border border-white/30 bg-white/[0.04] text-white hover:border-white/60 hover:bg-white/10",
+        navy: "border border-white/10 bg-brand-navy text-white hover:bg-brand-navy-dark",
         teal: "bg-brand-teal-dark text-white hover:bg-brand-teal",
         ghost: "text-brand-teal-dark font-medium underline-offset-4 hover:underline px-0",
         portal: "bg-brand-purple text-white rounded-md font-medium hover:bg-brand-purple/90",

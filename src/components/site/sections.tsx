@@ -2,7 +2,15 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { accentClasses, isCapabilityProven, isProven, maturityOf, type Capability, type Offering, type ServiceModel } from "@/content/catalog";
+import {
+  accentClasses,
+  isCapabilityProven,
+  isProven,
+  maturityOf,
+  type Capability,
+  type Offering,
+  type ServiceModel,
+} from "@/content/catalog";
 import { visibleMetrics, type Metric, type Testimonial } from "@/content/proof";
 import { href } from "@/lib/seo";
 import { whatsappHref } from "@/lib/site";
@@ -34,8 +42,9 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      <As className="h-section mt-2 text-brand-navy">{title}</As>
-      {lead ? <p className="mt-4 text-lg text-muted-foreground">{lead}</p> : null}
+      <As className={cn("h-section text-brand-navy", eyebrow ? "mt-4" : "mt-0")}>{title}</As>
+      <span className={cn("title-rule", align === "center" && "mx-auto")} aria-hidden />
+      {lead ? <p className="mt-5 text-lg text-muted-foreground">{lead}</p> : null}
     </div>
   );
 }
@@ -76,7 +85,12 @@ export function OfferingCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             {o.brand ? (
-              <span className={cn("rounded-md px-1.5 py-0.5 text-[11px] font-bold", featured ? "bg-white/15" : cn(c.softBg, "text-brand-navy"))}>
+              <span
+                className={cn(
+                  "rounded-md px-1.5 py-0.5 text-[11px] font-bold",
+                  featured ? "bg-white/15" : cn(c.softBg, "text-brand-navy"),
+                )}
+              >
                 <span className="ltr-run">{o.brand}</span>
               </span>
             ) : null}
@@ -125,7 +139,17 @@ export function OfferingCard({
 }
 
 /** Primary service-model card (Consult / Build / Integrate) – data from catalog/service-models.ts. */
-export function ServiceModelCard({ model: m, locale, dict, index }: { model: ServiceModel; locale: Locale; dict: Dictionary; index: number }) {
+export function ServiceModelCard({
+  model: m,
+  locale,
+  dict,
+  index,
+}: {
+  model: ServiceModel;
+  locale: Locale;
+  dict: Dictionary;
+  index: number;
+}) {
   const c = accentClasses[m.accent];
   return (
     <article className={cn("flex flex-col rounded-2xl border-t-4 bg-card p-7 shadow-sm", c.border)}>
@@ -190,7 +214,9 @@ export function CapabilityCard({ capability: cap, locale, dict }: { capability: 
           {dict.common.learnMore}
           <ArrowRight className="btn-icon h-4 w-4" aria-hidden />
         </span>
-        {!isCapabilityProven(cap.slug) ? <ProposalCta locale={locale} dict={dict} area={cap.slug} location="capability_card" variant="link" /> : null}
+        {!isCapabilityProven(cap.slug) ? (
+          <ProposalCta locale={locale} dict={dict} area={cap.slug} location="capability_card" variant="link" />
+        ) : null}
       </div>
     </article>
   );
@@ -212,13 +238,17 @@ export function MetricsBar({
     <dl
       className={cn(
         "grid grid-cols-2 gap-px overflow-hidden rounded-2xl",
-        shown.length >= 4 ? "md:grid-cols-4" : "md:grid-cols-3",
+        // Columns follow the number of figures, so no empty cell shows.
+        shown.length >= 4 ? "md:grid-cols-4" : shown.length === 3 ? "md:grid-cols-3" : shown.length === 2 ? "grid-cols-2" : "grid-cols-1",
         tone === "dark" ? "bg-white/10" : "border bg-border",
         className,
       )}
     >
       {shown.map((m) => (
-        <div key={m.id} className={cn("flex flex-col-reverse p-6 text-center", tone === "dark" ? "bg-brand-navy-deep/60" : "bg-background")}>
+        <div
+          key={m.id}
+          className={cn("flex flex-col-reverse p-6 text-center", tone === "dark" ? "bg-brand-navy-deep/60" : "bg-background")}
+        >
           <dt className={cn("mt-1 text-sm", tone === "dark" ? "text-white/70" : "text-muted-foreground")}>{m.label[locale]}</dt>
           <dd className={cn("text-3xl font-bold md:text-4xl", tone === "dark" ? "text-white" : "text-brand-navy")}>
             <span className="ltr-run">{m.value}</span>
@@ -261,43 +291,59 @@ export function FinalCta({
   proposal?: boolean;
 }) {
   const qs = query ? "?" + new URLSearchParams(Object.entries(query).filter(([, v]) => v) as [string, string][]).toString() : "";
-  const wa = whatsappHref(locale === "ar" ? "مرحباً فريق VELIXI، أود معرفة المزيد عن حلولكم" : "Hello VELIXI team, I'd like to learn more about your solutions");
+  const wa = whatsappHref(
+    locale === "ar"
+      ? "مرحباً فريق VELIXI، أود معرفة المزيد عن حلولكم"
+      : "Hello VELIXI team, I'd like to learn more about your solutions",
+  );
   return (
-    <section className="hero-bg relative overflow-hidden text-white">
-      <div className="grid-pattern absolute inset-0" aria-hidden />
-      <div className="container relative py-20 text-center md:py-24">
-        <h2 className="mx-auto max-w-3xl text-3xl font-bold md:text-5xl">{title}</h2>
-        {body ? <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">{body}</p> : null}
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button asChild size="lg" className="w-full sm:w-auto">
-            {proposal ? (
-              <TrackedLink href={proposalHref(locale, query?.area)} event={{ name: "cta_click", params: { cta: "custom_proposal", location, solution: query?.area } }}>
-                {dict.proposal.cta}
-                <ArrowRight className="btn-icon" />
-              </TrackedLink>
-            ) : (
-              <TrackedLink
-                href={href(locale, "/demo") + qs}
-                event={{ name: "cta_click", params: { cta: "book_demo", location, solution: query?.area, interest: query?.interest } }}
-              >
-                <CtaLabel locale={locale} />
-                <ArrowRight className="btn-icon" />
-              </TrackedLink>
-            )}
-          </Button>
-          {wa ? (
-            <Button asChild size="lg" variant="whatsapp" className="w-full sm:w-auto">
-              <TrackedAnchor
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                event={{ name: "whatsapp_click", params: { location } }}
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                {dict.cta.whatsapp}
-              </TrackedAnchor>
-            </Button>
-          ) : null}
+    <section className="section pt-0">
+      <div className="container">
+        {/* Closing panel: rounded dark stage with an ember glow in one corner. */}
+        <div className="hero-bg relative overflow-hidden rounded-3xl border border-white/[0.07] px-6 py-14 text-center text-white md:px-12 md:py-20">
+          <div className="grid-pattern absolute inset-0" aria-hidden />
+          <div className="relative">
+            <h2 className="mx-auto max-w-3xl text-3xl font-bold md:text-5xl">{title}</h2>
+            <span className="title-rule mx-auto" aria-hidden />
+            {body ? <p className="mx-auto mt-6 max-w-2xl text-lg text-white/75">{body}</p> : null}
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                {proposal ? (
+                  <TrackedLink
+                    href={proposalHref(locale, query?.area)}
+                    event={{ name: "cta_click", params: { cta: "custom_proposal", location, solution: query?.area } }}
+                  >
+                    {dict.proposal.cta}
+                    <ArrowRight className="btn-icon" />
+                  </TrackedLink>
+                ) : (
+                  <TrackedLink
+                    href={href(locale, "/demo") + qs}
+                    event={{
+                      name: "cta_click",
+                      params: { cta: "book_demo", location, solution: query?.area, interest: query?.interest },
+                    }}
+                  >
+                    <CtaLabel locale={locale} />
+                    <ArrowRight className="btn-icon" />
+                  </TrackedLink>
+                )}
+              </Button>
+              {wa ? (
+                <Button asChild size="lg" variant="whatsapp" className="w-full sm:w-auto">
+                  <TrackedAnchor
+                    href={wa}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    event={{ name: "whatsapp_click", params: { location } }}
+                  >
+                    <WhatsAppIcon className="h-5 w-5" />
+                    {dict.cta.whatsapp}
+                  </TrackedAnchor>
+                </Button>
+              ) : null}
+            </div>
+          </div>
         </div>
       </div>
     </section>

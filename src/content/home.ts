@@ -64,6 +64,62 @@ export const home = {
     /** Capability slugs whose `problem` line is shown as a pain card (CONFIGURABLE). */
     capabilities: ["production-scheduling", "quality-control", "supply-chain-optimization"],
   },
+  /** "The problem we solve" – text beside a product screen (home, section 2). */
+  problemSolve: {
+    title: { en: "The problem we solve", ar: "المشكلة التي نحلها" },
+    paras: {
+      en: [
+        "Most plants in Egypt and the Gulf still plan production in Excel. The weekly schedule takes two to three days to build, is out of date by the time it is shared, and every late material, stopped machine or urgent order starts the cycle again.",
+        "IPE closes that gap.",
+        "It connects to the data already in your ERP and on the shop floor, models your real constraints, and gives your planners a feasible schedule in under a minute – so their time goes to decisions, not spreadsheets.",
+      ],
+      ar: [
+        "ما زالت معظم المصانع في مصر والخليج تخطط الإنتاج على Excel. يستغرق بناء الجدول الأسبوعي يومين إلى ثلاثة أيام، ويصبح قديماً قبل أن يُشارك، وكل خامة متأخرة أو ماكينة متوقفة أو طلبية عاجلة تعيد الدورة من البداية.",
+        "IPE يسد هذه الفجوة.",
+        "يتصل بالبيانات الموجودة في نظام ERP وعلى أرض المصنع، ويُنمذج قيودك الفعلية، ويمنح المخططين جدولاً قابلاً للتنفيذ في أقل من دقيقة – ليذهب وقتهم إلى القرارات لا إلى الجداول.",
+      ],
+    } as L10n<string[]>,
+  },
+  /** The core platform block (home, section 3). */
+  platform: {
+    eyebrow: { en: "Production planning engine", ar: "محرك تخطيط الإنتاج" },
+    title: { en: "IPE", ar: "IPE" },
+    intro: {
+      en: "VELIXI's core platform: a constraint-based planning engine that sits on top of your ERP and shop-floor data to build, check and re-plan production schedules in real time – in Arabic and English.",
+      ar: "المنصة الأساسية لدى VELIXI: محرك تخطيط قائم على القيود يعمل فوق بيانات نظام ERP وأرض المصنع ليبني جداول الإنتاج ويتحقق منها ويعيد تخطيطها لحظياً – بالعربية والإنجليزية.",
+    },
+    integrates: {
+      en: "Integrates with SAP, Oracle, Microsoft Dynamics, Odoo and Excel.",
+      ar: "يتكامل مع SAP وOracle وMicrosoft Dynamics وOdoo وExcel.",
+    },
+    cta: { en: "Explore IPE", ar: "اكتشف IPE" },
+  },
+  /** Proof numbers (home, section 4): two-tone title + two groups of figures. */
+  proofNumbers: {
+    title: {
+      en: ["Built on enterprise experience.", "Proven on the factory floor."],
+      ar: ["مبني على خبرة مؤسسية.", "مُثبت على أرض المصنع."],
+    } as L10n<string[]>,
+    team: { en: "Track record", ar: "سجل الإنجاز" },
+    plant: { en: "IPE at Star Trans", ar: "IPE في ستار ترانس" },
+    schedule: { en: "To generate a full schedule", ar: "لإنتاج جدول كامل" },
+  },
+  /** Department "suites" (home, section 5). */
+  suites: {
+    title: { en: "Solutions by department", ar: "الحلول حسب الإدارة" },
+    lead: {
+      en: "One plant, nine departments. Each starts from the problem that team faces every week – and the solution that answers it.",
+      ar: "مصنع واحد وتسع إدارات. تبدأ كل منها من المشكلة التي يواجهها فريقها كل أسبوع – والحل الذي يجيب عنها.",
+    },
+  },
+  /** Case studies and insights (home, section 6). */
+  cases: {
+    title: { en: "Case studies & insights", ar: "دراسات حالة ورؤى" },
+    lead: { en: "What better planning is worth in a real plant.", ar: "قيمة التخطيط الأفضل في مصنع حقيقي." },
+    tag: { en: "Case study", ar: "دراسة حالة" },
+    cta: { en: "Explore case studies", ar: "استكشف دراسات الحالة" },
+  },
+  integratesLabel: { en: "Works with your systems", ar: "يعمل مع أنظمتك" },
   picker: {
     tablist: { en: "Choose your department", ar: "اختر إدارتك" },
     pains: { en: "Sound familiar?", ar: "هل يبدو هذا مألوفاً؟" },

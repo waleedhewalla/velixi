@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Noto_Sans_Arabic } from "next/font/google";
+import { Readex_Pro } from "next/font/google";
 import { dir, htmlLang, isLocale, locales, type Locale } from "@/i18n/config";
 import { metadataBase } from "@/lib/seo";
 import { Analytics } from "@/components/analytics/analytics";
@@ -12,13 +12,8 @@ import { ExperimentHead } from "@/components/experiments/experiment-head";
 import { MotionProvider } from "@/components/site/motion-provider";
 import "../globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
-const notoArabic = Noto_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-arabic",
-});
+// One family for both scripts: Readex Pro has Latin and Arabic glyphs (variable weight).
+const readex = Readex_Pro({ subsets: ["latin", "arabic"], display: "swap", variable: "--font-readex" });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -54,7 +49,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1F3864",
+  themeColor: "#151212",
   width: "device-width",
   initialScale: 1,
 };
@@ -63,7 +58,7 @@ export default function LocaleLayout({ children, params }: { children: React.Rea
   if (!isLocale(params.locale)) notFound();
   const locale = params.locale;
   return (
-    <html lang={htmlLang[locale]} dir={dir(locale)} className={`${inter.variable} ${notoArabic.variable}`} suppressHydrationWarning>
+    <html lang={htmlLang[locale]} dir={dir(locale)} className={readex.variable} suppressHydrationWarning>
       <head>
         <ExperimentHead />
       </head>

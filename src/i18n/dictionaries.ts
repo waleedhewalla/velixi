@@ -4,6 +4,7 @@ const en = {
   brand: { name: "VELIXI", tagline: "AI solutions for manufacturing" },
   nav: {
     solutions: "Solutions",
+    ipe: "IPE Platform",
     departments: "By department",
     byType: "By type",
     services: "How we work",
@@ -311,6 +312,7 @@ const ar: Dictionary = {
   brand: { name: "VELIXI", tagline: "حلول الذكاء الاصطناعي للتصنيع" },
   nav: {
     solutions: "الحلول",
+    ipe: "منصة IPE",
     departments: "حسب الإدارة",
     byType: "حسب النوع",
     services: "كيف نعمل",

@@ -15,9 +15,9 @@ export const accentClasses: Record<Accent, { text: string; bg: string; border: s
   },
   navy: {
     text: "text-brand-navy",
-    bg: "bg-brand-navy",
-    border: "border-brand-navy",
-    softBg: "bg-brand-navy/10",
+    bg: "bg-white/25",
+    border: "border-white/20",
+    softBg: "bg-white/[0.06]",
     button: "bg-brand-navy hover:bg-brand-navy-dark text-white",
   },
   teal: {

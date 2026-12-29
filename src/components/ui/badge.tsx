@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 const badgeVariants = cva("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold", {
   variants: {
     variant: {
-      default: "bg-brand-navy/10 text-brand-navy",
+      default: "bg-white/[0.06] text-brand-navy ring-1 ring-white/10",
       orange: "bg-brand-orange/15 text-brand-orange-dark",
       teal: "bg-brand-teal/15 text-brand-teal-dark",
       glass: "bg-white/10 text-white ring-1 ring-white/20 backdrop-blur",

@@ -75,7 +75,7 @@ export function SopScorecard({ data, labels, bookHref, whatsappNumber }: { data:
                       value={n}
                       checked={answers[q.id] === n}
                       onChange={() => setAnswers((a) => ({ ...a, [q.id]: n }))}
-                      className="mt-0.5 accent-[#1F3864]"
+                      className="mt-0.5 accent-[#F26B1D]"
                     />
                     {l}
                   </label>

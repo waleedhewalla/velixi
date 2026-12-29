@@ -154,7 +154,7 @@ export default async function BlogPost({ params }: { params: { locale: Locale; s
           </div>
         </header>
         <div className="container max-w-3xl py-12">
-          <div className="prose prose-lg max-w-none prose-headings:text-brand-navy prose-a:text-brand-teal-dark prose-blockquote:border-brand-orange prose-blockquote:text-brand-navy prose-blockquote:not-italic">
+          <div className="prose prose-lg prose-invert max-w-none prose-headings:text-brand-navy prose-a:text-brand-teal-dark prose-blockquote:border-brand-orange prose-blockquote:text-brand-navy prose-blockquote:not-italic">
             {post.body[locale].map((b, i) => (
               <RenderBlock key={i} block={b} locale={locale} />
             ))}

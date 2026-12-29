@@ -44,7 +44,7 @@ export function SocialLinks({ locale, variant = "icons", className }: { locale: 
                 aria-label={label(p.name, locale)}
                 className="group flex items-center gap-2.5 rounded-xl border bg-background p-3 transition-colors hover:border-brand-teal hover:bg-brand-teal/5"
               >
-                <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-navy text-white transition-colors", HOVER[p.network].replace(/hover:/g, "group-hover:"))}>
+                <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/[0.03] text-white transition-colors", HOVER[p.network].replace(/hover:/g, "group-hover:"))}>
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">
@@ -73,7 +73,7 @@ export function SocialLinks({ locale, variant = "icons", className }: { locale: 
               aria-label={label(p.name, locale)}
               title={p.name}
               className={cn(
-                "grid h-9 w-9 place-items-center rounded-full bg-brand-navy text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2",
+                "grid h-9 w-9 place-items-center rounded-lg border border-white/15 bg-white/[0.03] text-white transition-[background-color,border-color,transform] duration-200 hover:border-transparent hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2",
                 HOVER[p.network],
               )}
             >
