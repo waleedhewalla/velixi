@@ -5,6 +5,8 @@ import { getPosts } from "@/content/blog";
 import { href, pageMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { categoryArt } from "@/content/art";
+import { CardArt } from "@/components/site/art-image";
 import { Breadcrumbs, PageHero } from "@/components/site/sections";
 
 const copy = {
@@ -47,20 +49,23 @@ export default async function BlogIndex({ params }: { params: { locale: Locale }
       <section className="section">
         <div className="container grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
-            <article key={p.slug} className="group relative flex flex-col rounded-2xl border p-7 transition-shadow hover:shadow-lg">
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Badge variant="teal">{p.category[locale]}</Badge>
-                <time dateTime={p.publishedAt}>{formatDate(p.publishedAt, locale)}</time>
+            <article key={p.slug} className="card-dark lift group relative flex flex-col overflow-hidden rounded-2xl">
+              {categoryArt[p.category.en] ? <CardArt a={categoryArt[p.category.en]} /> : null}
+              <div className="flex flex-1 flex-col p-7">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <Badge variant="teal">{p.category[locale]}</Badge>
+                  <time dateTime={p.publishedAt}>{formatDate(p.publishedAt, locale)}</time>
+                </div>
+                <h2 className="mt-4 text-xl font-bold text-brand-navy group-hover:text-brand-teal-dark">
+                  <Link href={href(locale, `/blog/${p.slug}`)} className="after:absolute after:inset-0">
+                    {p.title[locale]}
+                  </Link>
+                </h2>
+                <p className="mt-3 flex-1 text-muted-foreground">{p.excerpt[locale]}</p>
+                <p className="mt-5 text-sm text-muted-foreground">
+                  {p.author[locale]} · {p.readingMinutes} {dict.common.minutesRead}
+                </p>
               </div>
-              <h2 className="mt-4 text-xl font-bold text-brand-navy group-hover:text-brand-teal-dark">
-                <Link href={href(locale, `/blog/${p.slug}`)} className="after:absolute after:inset-0">
-                  {p.title[locale]}
-                </Link>
-              </h2>
-              <p className="mt-3 flex-1 text-muted-foreground">{p.excerpt[locale]}</p>
-              <p className="mt-5 text-sm text-muted-foreground">
-                {p.author[locale]} · {p.readingMinutes} {dict.common.minutesRead}
-              </p>
             </article>
           ))}
         </div>

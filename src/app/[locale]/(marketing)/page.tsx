@@ -24,7 +24,8 @@ import { ComplianceBand } from "@/components/site/catalog-blocks";
 import { Icon } from "@/components/site/icons";
 import { CountUp } from "@/components/site/count-up";
 import { asset } from "@/lib/utils";
-import { art, artSmall, categoryArt, type Art } from "@/content/art";
+import { art, artSmall, categoryArt } from "@/content/art";
+import { CardArt } from "@/components/site/art-image";
 import { ProductGallery } from "@/components/site/product-gallery";
 import { RoiCalculatorLazy } from "@/components/site/roi-calculator-lazy";
 import { ProofStrip } from "@/components/site/proof-strip";
@@ -405,23 +406,5 @@ function ProofGroup({
         ))}
       </dl>
     </div>
-  );
-}
-
-/** Card cover with 3D artwork: decorative (the card title says what it is), zooms on hover. */
-function CardArt({ a }: { a: Art }) {
-  return (
-    <span className="relative block aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-[#0A1220]">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={asset(artSmall(a.src))}
-        width={768}
-        height={512}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-      />
-    </span>
   );
 }

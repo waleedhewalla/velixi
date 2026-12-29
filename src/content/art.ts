@@ -34,10 +34,42 @@ export const art = {
   },
 } satisfies Record<string, Art>;
 
-/** Cover art for blog categories that have one (keyed by the English category). */
+const cover = (name: string, en: string, ar: string): Art => ({ src: `/images/art/${name}.webp`, alt: { en, ar } });
+
+/** Cover art per blog category (keyed by the English category). */
 export const categoryArt: Record<string, Art> = {
   Quality: art.quality,
   Maintenance: art.maintenance,
+  "HR & Workforce": cover(
+    "workforce-planning",
+    "3D illustration of workstations on a factory floor under a balanced shift roster",
+    "رسم ثلاثي الأبعاد لمحطات عمل في المصنع أسفل جدول ورديات متوازن",
+  ),
+  "Supply Chain": cover(
+    "supply-chain",
+    "3D illustration of a warehouse with racks, a forklift and a truck, under a demand forecast chart",
+    "رسم ثلاثي الأبعاد لمستودع به أرفف ورافعة شوكية وشاحنة أسفل منحنى توقع الطلب",
+  ),
+  "Finance & Costing": cover(
+    "product-costing",
+    "3D illustration of a machined part on stacked cost layers for material, labour and machine time",
+    "رسم ثلاثي الأبعاد لقطعة مصنّعة فوق طبقات التكلفة: الخامات والعمالة ووقت الماكينة",
+  ),
+  "S&OP": cover(
+    "sales-operations-planning",
+    "3D illustration of a scale balancing customer demand against production capacity around a monthly plan",
+    "رسم ثلاثي الأبعاد لميزان يوازن بين طلب العملاء وطاقة الإنتاج حول خطة شهرية",
+  ),
+  Compliance: cover(
+    "compliance",
+    "3D illustration of a factory's emission meters feeding a shielded server and a certified report",
+    "رسم ثلاثي الأبعاد لعدادات انبعاثات مصنع ترسل بياناتها إلى خادم محمي وتقرير معتمد",
+  ),
+  Operations: cover(
+    "on-time-delivery",
+    "3D illustration of a production line flowing from raw material to a truck leaving on time",
+    "رسم ثلاثي الأبعاد لخط إنتاج يمتد من الخامات حتى شاحنة تغادر في موعدها",
+  ),
 };
 
 /** The 768-px copy of an artwork, for srcSet. */

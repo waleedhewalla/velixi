@@ -9,7 +9,8 @@ import { tools } from "@/content/tools";
 import { getCaseStudy } from "@/content/case-studies";
 import { href, pageMetadata } from "@/lib/seo";
 import { articleSchema } from "@/lib/schema";
-import { absoluteUrl, formatDate } from "@/lib/utils";
+import { absoluteUrl, asset, formatDate } from "@/lib/utils";
+import { artSmall, categoryArt } from "@/content/art";
 import { ShareButtons } from "@/components/site/share-buttons";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -61,7 +62,9 @@ function RenderBlock({ block, locale }: { block: Block; locale: Locale }) {
       if (!t) return null;
       return (
         <aside className="not-prose my-10 rounded-2xl border-2 border-brand-teal-dark/30 bg-brand-teal/5 p-6">
-          <p className="text-xs font-bold uppercase tracking-wide text-brand-teal-dark">{locale === "ar" ? "أداة مجانية" : "Free tool"}</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-brand-teal-dark">
+            {locale === "ar" ? "أداة مجانية" : "Free tool"}
+          </p>
           <p className="mt-1 text-xl font-bold text-brand-navy">{t.title[locale]}</p>
           <p className="mt-2 text-muted-foreground">{t.summary[locale]}</p>
           <Button asChild variant="teal" className="mt-4">
@@ -79,7 +82,9 @@ function RenderBlock({ block, locale }: { block: Block; locale: Locale }) {
       if (!o) return null;
       return (
         <aside className="not-prose my-10 rounded-2xl bg-brand-navy p-7 text-white">
-          <p className="text-sm font-semibold text-brand-teal-light">{o.brand ? <span className="ltr-run">{o.brand}</span> : o.title[locale]}</p>
+          <p className="text-sm font-semibold text-brand-teal-light">
+            {o.brand ? <span className="ltr-run">{o.brand}</span> : o.title[locale]}
+          </p>
           <p className="mt-2 text-xl font-bold">{o.summary[locale]}</p>
           <p className="mt-2 text-white/80">
             {/* Only claim the Star Trans deployment for offerings its case study covers. */}
@@ -114,6 +119,7 @@ function RenderBlock({ block, locale }: { block: Block; locale: Locale }) {
 export default async function BlogPost({ params }: { params: { locale: Locale; slug: string } }) {
   const post = await getPost(params.slug);
   if (!post) notFound();
+  const cover = categoryArt[post.category.en];
   const locale = params.locale;
   const dict = getDictionary(locale);
   const more = (await getPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);
@@ -151,6 +157,21 @@ export default async function BlogPost({ params }: { params: { locale: Locale; s
                 copiedLabel={dict.common.copied}
               />
             </div>
+            {cover ? (
+              <div className="glow-frame mt-10 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset(cover.src)}
+                  srcSet={`${asset(artSmall(cover.src))} 768w, ${asset(cover.src)} 1536w`}
+                  sizes="(min-width: 768px) 720px, 100vw"
+                  width={1536}
+                  height={1024}
+                  alt={cover.alt[locale]}
+                  decoding="async"
+                  className="block h-auto w-full"
+                />
+              </div>
+            ) : null}
           </div>
         </header>
         <div className="container max-w-3xl py-12">
@@ -167,7 +188,10 @@ export default async function BlogPost({ params }: { params: { locale: Locale; s
               return cs ? (
                 <div key={slug}>
                   <p className="text-sm font-semibold text-muted-foreground">{dict.nav.caseStudies}</p>
-                  <Link href={href(locale, `/case-studies/${slug}`)} className="mt-2 block font-bold text-brand-navy hover:text-brand-teal-dark">
+                  <Link
+                    href={href(locale, `/case-studies/${slug}`)}
+                    className="mt-2 block font-bold text-brand-navy hover:text-brand-teal-dark"
+                  >
                     {cs.title[locale]}
                   </Link>
                 </div>
