@@ -250,7 +250,7 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
               </dl>
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] px-6 py-4">
                 <p className="font-mono text-xs text-white/60">
-                  {home.proofNumbers.team[locale]}: 55+ · {home.stats.erp[locale]} — 24 · {home.stats.years[locale]}
+                  {home.proofNumbers.team[locale]}: {home.proofNumbers.record[locale]}
                 </p>
                 <Link
                   href={href(locale, `/case-studies/${starTrans.slug}`)}

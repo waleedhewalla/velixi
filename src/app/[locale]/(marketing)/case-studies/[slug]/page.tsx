@@ -43,7 +43,7 @@ export function generateMetadata({ params }: { params: { locale: Locale; slug: s
 const labels = {
   challenge: { en: "The challenge", ar: "التحدي" },
   solution: { en: "The solution", ar: "الحل" },
-  results: { en: "Results at 30 / 60 / 90 days", ar: "النتائج بعد 30 / 60 / 90 يوماً" },
+  results: { en: "Results after go-live", ar: "النتائج بعد التشغيل" },
   similar: { en: "In a similar situation?", ar: "هل تمر بموقف مشابه؟" },
   similarBody: {
     en: "Book a 30-min plant review and we'll walk through how the Star Trans deployment maps to your operation.",

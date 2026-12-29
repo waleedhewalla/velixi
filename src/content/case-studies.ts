@@ -44,8 +44,8 @@ const allCaseStudies: CaseStudy[] = [
       ar: "كيف تخلّصت ستار ترانس من التخطيط اليدوي خلال 8 أسابيع",
     },
     summary: {
-      en: "From a 3-day manual planning cycle in Excel to automated production schedules with IPE – live in 8 weeks.",
-      ar: "من دورة تخطيط يدوية على Excel تستغرق 3 أيام إلى جداول إنتاج تلقائية مع IPE – خلال 8 أسابيع.",
+      en: "From a two-to-three-day manual planning cycle in Excel to automated production schedules with IPE – live in 8 weeks.",
+      ar: "من دورة تخطيط يدوية على Excel تستغرق يومين إلى ثلاثة أيام إلى جداول إنتاج تلقائية مع IPE – خلال 8 أسابيع.",
     },
     publishedAt: "2026-09-20",
     updatedAt: "2026-09-25",

@@ -82,12 +82,12 @@ export const home = {
     paras: {
       en: [
         "Most plants in Egypt and the Gulf still plan production in Excel. The weekly schedule takes two to three days to build, is out of date by the time it is shared, and every late material, stopped machine or urgent order starts the cycle again.",
-        "IPE closes that gap.",
+        "IPE breaks that cycle.",
         "It connects to the data already in your ERP and on the shop floor, models your real constraints, and gives your planners a feasible schedule in under a minute – so their time goes to decisions, not spreadsheets.",
       ],
       ar: [
         "ما زالت معظم المصانع في مصر والخليج تخطط الإنتاج على Excel. يستغرق بناء الجدول الأسبوعي يومين إلى ثلاثة أيام، ويصبح قديماً قبل أن يُشارك، وكل خامة متأخرة أو ماكينة متوقفة أو طلبية عاجلة تعيد الدورة من البداية.",
-        "IPE يسد هذه الفجوة.",
+        "IPE يكسر هذه الدورة.",
         "يتصل بالبيانات الموجودة في نظام ERP وعلى أرض المصنع، ويُنمذج قيودك الفعلية، ويمنح المخططين جدولاً قابلاً للتنفيذ في أقل من دقيقة – ليذهب وقتهم إلى القرارات لا إلى الجداول.",
       ],
     } as L10n<string[]>,
@@ -138,6 +138,10 @@ export const home = {
     goliveBody: { en: "IPE live on the plant's real constraints.", ar: "IPE يعمل على القيود الفعلية للمصنع." },
     read: { en: "Read the full story", ar: "اقرأ القصة كاملة" },
     team: { en: "Track record", ar: "سجل الإنجاز" },
+    record: {
+      en: "55+ SAP & ERP projects delivered by our team · 24 years in manufacturing & ERP",
+      ar: "أكثر من 55 مشروعاً في SAP و ERP نفّذها فريقنا · 24 عاماً في التصنيع و ERP",
+    },
     plant: { en: "IPE at Star Trans", ar: "IPE في ستار ترانس" },
     schedule: { en: "To generate a full schedule", ar: "لإنتاج جدول كامل" },
   },
@@ -152,7 +156,7 @@ export const home = {
   /** Case studies and insights (home, section 6). */
   cases: {
     title: { en: "Notes from the factory floor", ar: "ملاحظات من أرض المصنع" },
-    lead: { en: "What better planning is worth in a real plant.", ar: "قيمة التخطيط الأفضل في مصنع حقيقي." },
+    lead: { en: "Practical notes on planning, quality and maintenance from plants like yours.", ar: "ملاحظات عملية في التخطيط والجودة والصيانة من مصانع مثل مصنعك." },
     tag: { en: "Case study", ar: "دراسة حالة" },
     cta: { en: "Explore case studies", ar: "استكشف دراسات الحالة" },
   },
@@ -179,10 +183,10 @@ export const home = {
   },
   tryIt: {
     eyebrow: { en: "Try it now", ar: "جرّبه الآن" },
-    title: { en: "Estimate your planning savings – no sign-up", ar: "احسب مقدار التوفير في التخطيط – دون تسجيل" },
+    title: { en: "Put your own numbers in", ar: "جرّب بأرقامك أنت" },
     lead: {
-      en: "Tools you can use right now, no sign-up. The savings calculator runs entirely in your browser.",
-      ar: "أدوات يمكنك استخدامها الآن دون تسجيل. حاسبة الوفر تعمل بالكامل في متصفحك.",
+      en: "Free tools, no sign-up. The savings calculator runs entirely in your browser.",
+      ar: "أدوات مجانية دون تسجيل. حاسبة الوفر تعمل بالكامل في متصفحك.",
     },
   },
   insightsTitle: { en: "Insights for plant leaders", ar: "رؤى لقادة المصانع" },

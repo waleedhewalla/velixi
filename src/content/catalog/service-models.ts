@@ -22,7 +22,7 @@ export const serviceModels: ServiceModel[] = [
       en: ["AI readiness & data assessment", "Ranked use-case roadmap with business cases", "Architecture and integration plan", "Board-ready summary in Arabic and English"],
       ar: ["تقييم الجاهزية والبيانات", "خارطة طريق مرتبة لحالات الاستخدام مع دراسات جدوى", "خطة البنية والتكامل", "ملخص جاهز لمجلس الإدارة بالعربية والإنجليزية"],
     },
-    duration: { en: "Typically 2–4 weeks", ar: "عادةً 2–4 أسابيع" },
+    duration: { en: "2–4 weeks", ar: "2–4 أسابيع" },
     steps: [
       { title: { en: "Discover", ar: "الاستكشاف" }, body: { en: "Workshops with operations, IT and finance; site walk.", ar: "ورش عمل مع العمليات وتقنية المعلومات والمالية؛ وزيارة ميدانية." } },
       { title: { en: "Assess", ar: "التقييم" }, body: { en: "Data quality, systems landscape, quick-win candidates.", ar: "جودة البيانات، خريطة الأنظمة، والفرص السريعة." } },
@@ -41,14 +41,14 @@ export const serviceModels: ServiceModel[] = [
       ar: "طبّق أدوات ذكاء اصطناعي مجرّبة – أو ابنِ نماذج على بياناتك.",
     },
     description: {
-      en: "Start from our pre-built tools for scheduling, executive intelligence and content, or have us build custom models for forecasting, quality and maintenance – Arabic-first and production-grade.",
-      ar: "ابدأ من أدواتنا الجاهزة للجدولة والذكاء التنفيذي والمحتوى، أو دعنا نبني نماذج مخصصة للتنبؤ والجودة والصيانة – بالعربية أولاً وبجودة إنتاجية.",
+      en: "Start from IPE, our pre-built planning engine, or have us build custom models for forecasting, quality and maintenance – bilingual and production-grade.",
+      ar: "ابدأ من IPE، محرك التخطيط الجاهز لدينا، أو دعنا نبني نماذج مخصصة للتنبؤ والجودة والصيانة – بلغتين وبجودة إنتاجية.",
     },
     deliverables: {
       en: ["Configured pre-built tool or custom model", "Arabic-native user interface and reports", "User training and hand-over", "Measured baseline and 30/60/90-day review"],
       ar: ["أداة جاهزة مهيأة أو نموذج مخصص", "واجهة وتقارير عربية أصيلة", "تدريب المستخدمين والتسليم", "خط أساس مُقاس ومراجعة بعد 30/60/90 يوماً"],
     },
-    duration: { en: "Typically 4–12 weeks", ar: "عادةً 4–12 أسبوعاً" },
+    duration: { en: "4–12 weeks", ar: "4–12 أسبوعاً" },
     steps: [
       { title: { en: "Scope", ar: "تحديد النطاق" }, body: { en: "Success metric and baseline agreed up front.", ar: "الاتفاق على مؤشر النجاح وخط الأساس مسبقاً." } },
       { title: { en: "Model", ar: "النمذجة" }, body: { en: "Configure a pre-built tool or train on your history.", ar: "تهيئة أداة جاهزة أو التدريب على بياناتك التاريخية." } },
@@ -74,7 +74,7 @@ export const serviceModels: ServiceModel[] = [
       en: ["ERP / MES connectors (read and write-back)", "Governed data pipelines and a clean data layer", "Monitoring, alerting and runbooks", "Documentation your IT team can own"],
       ar: ["موصلات ERP / MES (قراءة وإعادة كتابة)", "مسارات بيانات محكومة وطبقة بيانات نظيفة", "مراقبة وتنبيهات وأدلة تشغيل", "توثيق يستطيع فريق تقنية المعلومات امتلاكه"],
     },
-    duration: { en: "Typically 3–10 weeks", ar: "عادةً 3–10 أسابيع" },
+    duration: { en: "3–10 weeks", ar: "3–10 أسابيع" },
     steps: [
       { title: { en: "Map", ar: "رسم الخريطة" }, body: { en: "Systems, interfaces, data owners and security constraints.", ar: "الأنظمة والواجهات ومالكو البيانات وقيود الأمان." } },
       { title: { en: "Connect", ar: "الربط" }, body: { en: "Standard connectors first; custom adapters where needed.", ar: "الموصلات القياسية أولاً؛ ومحولات مخصصة عند الحاجة." } },

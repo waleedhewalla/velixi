@@ -510,7 +510,7 @@ export async function OfferingPage({ offering: o, locale }: { offering: Offering
       <FinalCta
         locale={locale}
         dict={dict}
-        title={getServiceModel(primaryModel).tagline[locale]}
+        title={locale === "ar" ? `شاهد ${o.title.ar} على بيانات مصنعك.` : `See ${o.title.en} on your own plant data.`}
         body={o.summary[locale]}
         query={{ area: o.slug, interest: primaryModel }}
         location={`offering_${o.slug}_final`}

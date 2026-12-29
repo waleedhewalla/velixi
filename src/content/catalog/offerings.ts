@@ -262,8 +262,8 @@ export const offerings: Offering[] = [
       ar: "محرك تخطيط جاهز: جداول مُحسّنة في أقل من 60 ثانية، وإعادة تخطيط فورية.",
     },
     lead: {
-      en: "Eliminate 3-day manual scheduling cycles. Our planning engine generates optimised production schedules in under 60 seconds – in Arabic, for your factory's exact constraints.",
-      ar: "ودّع دورات الجدولة اليدوية التي تستغرق 3 أيام. يُنتج محرك التخطيط جداول إنتاج مُحسّنة في أقل من 60 ثانية – بالعربية، ووفق قيود مصنعك الفعلية.",
+      en: "Replace two-to-three-day manual scheduling cycles. Our planning engine generates optimised production schedules in under 60 seconds – in Arabic or English, for your factory's exact constraints.",
+      ar: "ودّع دورات الجدولة اليدوية التي تستغرق يومين إلى ثلاثة أيام. يُنتج محرك التخطيط جداول إنتاج مُحسّنة في أقل من 60 ثانية – بالعربية أو الإنجليزية، ووفق قيود مصنعك الفعلية.",
     },
     serviceModels: ["build", "integrate"],
     capabilities: ["production-scheduling", "production-forecasting"],
@@ -282,8 +282,8 @@ export const offerings: Offering[] = [
     metrics: ipeMetrics,
     steps: [
       { title: { en: "Load your factory data", ar: "حمّل بيانات مصنعك" }, body: { en: "Orders, routings, machines, shifts and materials – from SAP, your ERP or Excel.", ar: "الطلبيات ومسارات التشغيل والماكينات والورديات والخامات – من SAP أو ERP أو Excel." } },
-      { title: { en: "The engine optimises", ar: "المحرك يُحسّن" }, body: { en: "OR-Tools CP-SAT balances due dates, capacity, changeovers and priorities.", ar: "محرك OR-Tools CP-SAT يوازن مواعيد التسليم والطاقة وأوقات التحويل والأولويات." } },
-      { title: { en: "Schedule goes live in Arabic", ar: "الجدول يعمل بالعربية" }, body: { en: "Planners see the plan in Arabic, and it re-plans the moment reality changes.", ar: "المخططون يرون الخطة بالعربية، ويُعاد التخطيط لحظة تغيّر الواقع." } },
+      { title: { en: "The engine optimises", ar: "المحرك يُحسّن" }, body: { en: "A constraint solver (Google OR-Tools CP-SAT) balances due dates, capacity, changeovers and priorities.", ar: "محرك OR-Tools CP-SAT يوازن مواعيد التسليم والطاقة وأوقات التحويل والأولويات." } },
+      { title: { en: "The schedule goes live", ar: "الجدول يعمل" }, body: { en: "Planners see the plan in Arabic or English, and it re-plans the moment reality changes.", ar: "المخططون يرون الخطة بالعربية أو الإنجليزية، ويُعاد التخطيط لحظة تغيّر الواقع." } },
     ],
     roi: {
       title: { en: "What changes in the first 8 weeks", ar: "ما الذي يتغير في أول 8 أسابيع" },
